@@ -1,16 +1,39 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "schoolcompass",
+  "title": "SchoolCompass",
+  "description": "Find and compare schools in British Columbia and Ontario by community, school level and published language programs.",
+  "category": "places",
+  "tags": [
+    "schools",
+    "education",
+    "British Columbia",
+    "Ontario",
+    "French immersion"
+  ],
+  "icon": "landmark",
+  "url": "/schoolcompass/",
+  "source": "https://github.com/jsdyer/schoolcompass",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Official schools downloads with source dates, coverage notes and regulator links.",
+    "cadence": "Daily",
+    "probes": [
+      {
+        "label": "Data retrieved",
+        "url": "https://coolcode.ca/schoolcompass/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "schools"
+        }
+      }
+    ]
   }
 }

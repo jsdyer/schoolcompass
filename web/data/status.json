@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-29T14:19:42+00:00",
+  "records": 6868,
+  "sources": [
+    {
+      "id": "bc-schools",
+      "records": 1914,
+      "retrieved_at": "2026-11-29T14:19:42+00:00",
+      "resource_modified": "2026-07-20T21:32:36.113423",
+      "edition": "2025/2026 school year"
+    },
+    {
+      "id": "on-schools",
+      "records": 4954,
+      "retrieved_at": "2026-11-29T14:19:50+00:00",
+      "resource_modified": "2026-11-04T19:53:07.675636",
+      "edition": "2024/2025 dataset"
+    }
+  ]
+}

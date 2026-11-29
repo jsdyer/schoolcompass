@@ -1,0 +1,126 @@
+{
+  "noun": "schools",
+  "accent": "#176253",
+  "eyebrow": "A clearer route to the school office",
+  "task": "Find a school. Ask better questions.",
+  "kind_label": "School level",
+  "tag_label": "Language or program",
+  "default_query": "Langley",
+  "default_province": "BC",
+  "presets": [
+    [
+      "Langley schools",
+      "Langley",
+      "BC"
+    ],
+    [
+      "Ottawa schools",
+      "Ottawa",
+      "ON"
+    ],
+    [
+      "Vancouver schools",
+      "Vancouver",
+      "BC"
+    ],
+    [
+      "Toronto schools",
+      "Toronto",
+      "ON"
+    ]
+  ],
+  "caution": "School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent.",
+  "questions": [
+    "Which address determines eligibility and which board confirms the catchment?",
+    "Is the published grade range or language program offered this school year?",
+    "What registration documents and application dates apply?"
+  ],
+  "sources": [
+    {
+      "id": "bc-schools",
+      "kind": "bc_school",
+      "title": "BC Schools - K-12 with Francophone Indicators",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/bc-schools-k-12-with-francophone-indicators",
+      "api": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-schools-k-12-with-francophone-indicators",
+      "resource_id": "5832eff2-3380-435e-911b-5ada41c1d30b",
+      "licence": "Open Government Licence - British Columbia",
+      "edition": "2025/2026 school year",
+      "note": "BC publishes French-program indicators and school levels, not exact grade ranges or catchment boundaries.",
+      "minimum": 1000
+    },
+    {
+      "id": "on-schools",
+      "kind": "on_school",
+      "title": "School information and student demographics",
+      "page": "https://data.ontario.ca/dataset/school-information-and-student-demographics",
+      "api": "https://data.ontario.ca/api/3/action/package_show?id=school-information-and-student-demographics",
+      "resource_id": "f75540ed-59eb-49ab-ac43-976d563b3a65",
+      "licence": "Open Government Licence – Ontario",
+      "edition": "2024/2025 dataset",
+      "note": "Publisher catalogue labels this resource Preliminary 2024–2025; its filename says final. Preserve that ambiguity. School language does not establish French-immersion availability. No test-score rankings are calculated.",
+      "minimum": 3000
+    }
+  ],
+  "page_size": 24,
+  "chunk_size": 400,
+  "max_shortlist": 6,
+  "minimum_retained_fraction": 0.8,
+  "related": [
+    {
+      "title": "CareCompass",
+      "url": "https://coolcode.ca/carecompass/"
+    },
+    {
+      "title": "CareHomeAtlas",
+      "url": "https://coolcode.ca/carehomeatlas/"
+    },
+    {
+      "title": "TradeLicence",
+      "url": "https://coolcode.ca/tradelicence/"
+    }
+  ],
+  "official_links": [
+    {
+      "title": "BC school information",
+      "url": "https://studentsuccess.gov.bc.ca/all/cities"
+    },
+    {
+      "title": "Ontario school information",
+      "url": "https://www.ontario.ca/page/find-school"
+    }
+  ],
+  "guide_places": [
+    [
+      "BC",
+      "Langley"
+    ],
+    [
+      "BC",
+      "Surrey"
+    ],
+    [
+      "BC",
+      "Vancouver"
+    ],
+    [
+      "BC",
+      "Victoria"
+    ],
+    [
+      "ON",
+      "Toronto"
+    ],
+    [
+      "ON",
+      "Ottawa"
+    ],
+    [
+      "ON",
+      "Hamilton"
+    ],
+    [
+      "ON",
+      "London"
+    ]
+  ]
+}
