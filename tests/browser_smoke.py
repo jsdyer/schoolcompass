@@ -21,7 +21,38 @@ def main():
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
-    page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors;browser.close()
+    page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors
+    page.get_by_role('link',name='Check a catchment').click()
+    page.wait_for_selector('#map path')
+    assert 'Surrey City Centre Library' in page.locator('#selected-place').inner_text()
+    assert page.locator('#matches article').count() >= 2
+    requests=[]
+    def geocoder(route):
+     requests.append(route.request.url)
+     route.fulfill(json={'features':[{'properties':{'fullAddress':'350 W Georgia St, Vancouver, BC','matchPrecision':'CIVIC_NUMBER','civicNumber':350,'localityName':'Vancouver'},'geometry':{'type':'Point','coordinates':[-123.1155571,49.2796992]}}]})
+    page.route('https://geocoder.api.gov.bc.ca/**',geocoder)
+    page.locator('#address').fill('350 W Georgia St, Vancouver')
+    assert not requests
+    page.get_by_role('button',name='Find address').click()
+    page.get_by_role('button',name='350 W Georgia St, Vancouver, BC').click()
+    assert page.locator('#map-district').input_value()=='Vancouver'
+    assert len(requests)==1 and '350' not in page.url
+    page.locator('#coords').fill('44.65, -63.57')
+    page.get_by_role('button',name='Check coordinates').click()
+    assert 'No published catchment' in page.locator('#catch-status').inner_text()
+    page.get_by_role('button',name='Vancouver Central Library').click()
+    assert page.locator('#matches article').count()>=2
+    page.locator('#map').click(position={'x':110,'y':80})
+    assert page.locator('#selected-place').inner_text()=='Selected map point'
+    page.get_by_role('button',name='Vancouver Central Library').click()
+    page.locator('#map-level').select_option('Secondary')
+    assert 'secondary' in page.locator('#map-desc').text_content()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.screenshot(path=str(shots/'catchments-mobile.png'),full_page=True)
+    page.set_viewport_size({'width':1280,'height':900});page.screenshot(path=str(shots/'catchments-desktop.png'),full_page=True)
+    page.get_by_role('link',name='Vancouver Central Library',exact=True).click()
+    assert page.locator('h1').inner_text()=='School catchments at Vancouver Central Library'
+    assert not errors,errors;browser.close()
    print('Passed browser search, shortlist, comparison, CSV, safe rendering and mobile checks')
   finally:server.shutdown()
 if __name__=='__main__':main()

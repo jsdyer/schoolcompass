@@ -5,6 +5,7 @@ from html import escape as h
 from urllib.parse import urlencode
 from collections import Counter
 import base_build
+from build_catchments import write_pages
 from search_metadata import add_search_metadata
 ROOT=Path(__file__).resolve().parents[1]
 def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
@@ -50,6 +51,8 @@ def build(root=ROOT):
   title=config['noun'].capitalize()+' in '+label;url='https://coolcode.ca'+route
   counts=Counter(r['kind'] for r in rows);used=[s for s in sources if any(r['source_id']==s['id'] for r in rows)]
   body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(config['caution'])+'</p><ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records, alphabetically. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']]) for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used)+related
+  if name in ('bc','bc-vancouver','bc-surrey'):
+   body += '<p><a href="../../catchments/">Find the Surrey or Vancouver elementary and secondary catchments for an address</a></p>'
   page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
   page=add_search_metadata(page,dict(tool,url=route,title=title,description=str(len(rows))+' source records in '+label));(folder/'index.html').write_text(page);write_csv(folder/'records.csv',rows,source_map);urls.append(url)
  nav='<ul class="guide-list">'+''.join('<li><a href="'+name+'/">'+h(label)+'</a> · '+str(count)+'</li>' for name,label,count in directory)+'</ul>'
@@ -59,6 +62,7 @@ def build(root=ROOT):
  # Visible initial examples work without JavaScript and are replaced after search loads.
  examples=[r for r in records if r['province']==config['default_province'] and slug(config['default_query']) in slug(r['community'])][:4]
  main=main.replace('<!-- initial-results -->',''.join(record_html(r,source_map[r['source_id']]) for r in examples));(out/'index.html').write_text(main)
+ urls.extend(write_pages(root, out, tool))
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(u)+'</loc></url>' for u in urls)+'</urlset>')
  (out/'data/build.json').write_text(json.dumps({'records':len(records),'community_guides':len(guides),'source_checked_at':capture['checked_at']}))
  print('Built',len(records),'records and',len(guides),'source-backed community guides')

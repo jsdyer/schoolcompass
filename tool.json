@@ -1,14 +1,15 @@
 {
   "id": "schoolcompass",
   "title": "SchoolCompass",
-  "description": "Find and compare schools in British Columbia and Ontario by community, school level and published language programs.",
+  "description": "Find schools in British Columbia and Ontario. Check an address against published Surrey and Vancouver elementary and secondary school catchments.",
   "category": "places",
   "tags": [
     "schools",
     "education",
     "British Columbia",
     "Ontario",
-    "French immersion"
+    "French immersion",
+    "school catchments"
   ],
   "icon": "landmark",
   "url": "/schoolcompass/",
@@ -17,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Official schools downloads with source dates, coverage notes and regulator links.",
+    "detail": "Provincial school directories and four dated Surrey and Vancouver catchment layers.",
     "cadence": "Daily",
     "probes": [
       {
@@ -32,6 +33,20 @@
             "records"
           ],
           "unit": "schools"
+        }
+      },
+      {
+        "label": "Catchment boundaries checked",
+        "url": "https://coolcode.ca/schoolcompass/data/catchment-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "boundary records"
         }
       }
     ]

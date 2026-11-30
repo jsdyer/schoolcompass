@@ -1,0 +1,22 @@
+.catch-main {max-width: 1024px; margin: auto}
+.catch-main h1 {max-width: 22ch}
+.catch-main .lookup-card {padding: clamp(1rem,3vw,2rem); background: #eff6f2; border: 1px solid #b6d3c5; border-radius: .8rem}
+.catch-main .lookup-card h2 {margin-top:0}
+.catch-main .lookup-card input {min-width:0; width:100%}
+.catch-main form .entry {display:flex; align-items:end; flex-wrap:wrap; gap:.6rem; margin-top:.5rem}
+.catch-main .entry label {flex: 1 1 17rem}
+.catch-main button, .catch-main select {min-height:44px}
+.catch-main .lookup-card form {margin-bottom: 1.3rem}
+.catch-main .example-grid,.catch-main .match-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1rem;margin:1rem 0}
+.catch-main .example-grid article,.catch-main .match-list article {border:1px solid #c4d4cb;border-radius:.6rem;padding:1rem;background:white}
+.catch-main article h3 {margin:.2rem 0}
+.catch-main .address-hits {display:grid;gap:.5rem}
+.catch-main .map-panel {margin:1rem 0}
+.catch-main .map-controls {display:flex;flex-wrap:wrap;gap:.7rem}
+.catch-main .map-controls label {display:inline-grid;gap:.25rem}
+.catch-main .map {width:100%;height:auto;max-height:360px;display:block;background:#f3f7f5;border:1px solid #b8c8c0;border-radius:.5rem;cursor:crosshair}
+.catch-main .area {fill:#e1eee7;stroke:#648276;stroke-width:1;vector-effect:non-scaling-stroke}
+.catch-main .area.match {fill:#e7bd74;stroke:#74521b}
+.catch-main .pin {fill:#122f3b;stroke:white;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.catch-main .key {margin:.3rem 0;color:#435e54}
+.catch-main .sources {line-height:1.7}

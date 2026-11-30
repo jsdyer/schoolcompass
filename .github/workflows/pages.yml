@@ -31,7 +31,10 @@ jobs:
           node-version: '24'
       - name: Import and validate official directories
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: python3 scripts/refresh.py
+        run: |
+          if ! command -v ogr2ogr >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y gdal-bin; fi
+          python3 scripts/refresh.py
+          python3 scripts/refresh_catchments.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
