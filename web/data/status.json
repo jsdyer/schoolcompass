@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-11-30T23:24:13+00:00",
+  "checked_at": "2026-12-01T12:23:01+00:00",
   "records": 6868,
   "sources": [
     {
       "id": "bc-schools",
       "records": 1914,
-      "retrieved_at": "2026-11-30T23:24:13+00:00",
+      "retrieved_at": "2026-12-01T12:23:01+00:00",
       "resource_modified": "2026-07-20T21:32:36.113423",
       "edition": "2025/2026 school year"
     },
     {
       "id": "on-schools",
       "records": 4954,
-      "retrieved_at": "2026-11-30T23:24:14+00:00",
+      "retrieved_at": "2026-12-01T12:23:02+00:00",
       "resource_modified": "2026-11-04T19:53:07.675636",
       "edition": "2024/2025 dataset"
     }
