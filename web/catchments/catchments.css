@@ -20,3 +20,5 @@
 .catch-main .pin {fill:#122f3b;stroke:white;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
 .catch-main .key {margin:.3rem 0;color:#435e54}
 .catch-main .sources {line-height:1.7}
+
+.catch-main fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }

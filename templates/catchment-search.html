@@ -2,12 +2,14 @@
 <p class="intro">Find the published elementary and secondary school boundaries for a point in Surrey or Vancouver. The map includes the areas covered by each district’s published files.</p>
 <noscript><p>Browse the two landmark results below, or enable JavaScript to check another address or point.</p></noscript>
 <section class="lookup-card" aria-labelledby="lookup"><h2 id="lookup">Check a location</h2>
+<fieldset id="lookup-controls" aria-labelledby="lookup" disabled>
 <form id="address-form"><div class="entry"><label>Street address and city<input id="address" required placeholder="350 West Georgia Street, Vancouver" autocomplete="off" maxlength="180" aria-describedby="address-privacy"></label><button type="submit">Find address</button></div><p id="address-privacy">Find address sends the text you enter to the Province’s BC Address Geocoder. Choose the returned address to check its point. CoolCode does not save it.</p></form>
 <div id="address-hits" class="address-hits" aria-live="polite"></div>
 <form id="coord-form"><div class="entry"><label>Latitude, longitude<input id="coords" required value="{{coords}}" aria-describedby="coordinate-help" autocomplete="off"></label><button type="submit">Check coordinates</button></div><p id="coordinate-help">Coordinates and map selections stay in this browser.</p></form>
 <p>Try a public place</p><div class="actions">{{buttons}}</div>
-<p id="catch-status" role="status"></p></section>
+</fieldset>
+<p id="catch-status" role="status">Loading the published catchment boundaries…</p></section>
 <section aria-labelledby="selected-place"><h2 id="selected-place">{{default-place}}</h2><div id="matches" class="match-list">{{default-matches}}</div><p id="interpretation">{{interpretation}}</p></section>
-<section class="map-panel" aria-labelledby="map-title"><h2 id="map-title">Pick a point on the catchment map</h2><p>Choose a district and school level to draw. Tap the map for both levels, or enter coordinates above for a more precise check.</p><div class="map-controls"><label>Map district<select id="map-district"></select></label><label>Boundary level<select id="map-level"><option>Elementary</option><option>Secondary</option></select></label></div>
+<section class="map-panel" aria-labelledby="map-title"><h2 id="map-title">Pick a point on the catchment map</h2><p>Choose a district and school level to draw. Tap the map for both levels, or enter coordinates above for a more precise check.</p><fieldset id="map-controls" class="map-controls" aria-labelledby="map-title" disabled><label>Map district<select id="map-district"></select></label><label>Boundary level<select id="map-level"><option>Elementary</option><option>Secondary</option></select></label></fieldset>
 <svg id="map" class="map" viewBox="0 0 700 400" role="img" aria-labelledby="map-desc"><title id="map-desc">Published school catchment boundaries</title></svg>
 <p class="key">Green areas are published catchments. Gold shows a matching area. A dot marks the selected point when it is in view. North is up.</p></section>

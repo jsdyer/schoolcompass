@@ -1,5 +1,6 @@
 """Build static, crawlable examples with the same point lookup the browser uses."""
 import json
+from hashlib import sha256
 import subprocess
 from html import escape as h
 from search_metadata import add_search_metadata
@@ -52,7 +53,8 @@ def write_pages(root, out, tool):
               'default-matches':match_cards(matched[default],data), 'interpretation':NOTE}
     for key, value in values.items():
         content = content.replace('{{'+key+'}}',value)
-    page('', 'Surrey and Vancouver school catchment lookup','Check an address or map point against published elementary and secondary school catchments in Surrey and Vancouver, BC.',content+examples_list+sources+related+'<script type="module" src="lookup.mjs"></script>')
+    script_version = sha256((root/'web/catchments/lookup.mjs').read_bytes()).hexdigest()[:12]
+    page('', 'Surrey and Vancouver school catchment lookup','Check an address or map point against published elementary and secondary school catchments in Surrey and Vancouver, BC.',content+examples_list+sources+related+f'<script type="module" src="lookup.mjs?v={script_version}"></script>')
     for slug, x in examples.items():
         matches = matched[slug]
         if not {r['level'] for r in matches if r['district']==x['district']} >= {'Elementary','Secondary'}:

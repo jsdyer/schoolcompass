@@ -141,6 +141,8 @@ async function start() {
   };
   const key = new URLSearchParams(location.search).get('example');
   showExample(Object.hasOwn(data.examples,key) ? key : Object.keys(data.examples)[0]);
+  $('lookup-controls').disabled = false;
+  $('map-controls').disabled = false;
 }
 
 start().catch(() => { $('catch-status').textContent = 'Boundary files could not load. The published landmark guides below remain available.'; });

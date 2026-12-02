@@ -40,8 +40,15 @@ def main():
     page.get_by_role('link',name='Search these records').click()
     page.wait_for_selector('#results[aria-busy="false"]')
     assert page.locator('#province').input_value()=='PE' and page.locator('#community').input_value()=='Charlottetown'
-    page.get_by_role('link',name='Check a catchment').click()
+    boundary_download=[]
+    page.route('**/data/catchments.json',lambda route: boundary_download.append(route))
+    with page.expect_request('**/data/catchments.json'):
+     page.get_by_role('link',name='Check a catchment').click()
+    assert page.locator('#coords').is_disabled() and page.locator('#address').is_disabled()
+    assert page.get_by_role('button',name='Check coordinates').is_disabled()
+    boundary_download[0].continue_()
     page.wait_for_selector('#map path')
+    assert page.locator('#coords').is_enabled()
     assert 'Surrey City Centre Library' in page.locator('#selected-place').inner_text()
     assert page.locator('#matches article').count() >= 2
     requests=[]
