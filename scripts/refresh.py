@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode,urlsplit
 import xml.etree.ElementTree as ET
+from provincial_schools import alberta, nova_scotia, prince_edward_island, retrieve_nova_scotia, retrieve_pei
 
 ROOT=Path(__file__).resolve().parents[1]
 def fetch(url):
@@ -31,7 +32,7 @@ def csv_rows(b):
  try:s=b.decode('utf-8-sig')
  except UnicodeDecodeError:s=b.decode('cp1252')
  return list(csv.DictReader(io.StringIO(s)))
-def xlsx_rows(b):
+def xlsx_rows(b, header=None):
  ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
  with zipfile.ZipFile(io.BytesIO(b)) as z:
   ss=[''.join(x.itertext()) for x in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('s:si',ns)] if 'xl/sharedStrings.xml' in z.namelist() else []
@@ -42,6 +43,11 @@ def xlsx_rows(b):
     col=re.sub(r'\d','',c.attrib['r']);v=c.findtext('s:v',default='',namespaces=ns)
     d[col]=ss[int(v)] if c.get('t')=='s' else (''.join(c.find('s:is',ns).itertext()) if c.get('t')=='inlineStr' else v)
    rows.append(d)
+  if header:
+   first=next((i for i,row in enumerate(rows) if row.get('A')==header),None)
+   if first is None:raise ValueError("Missing spreadsheet header: "+header)
+   headers=rows[first]
+   return [{name:r.get(col,'') for col,name in headers.items() if name} for r in rows[first+1:] if r.get('A')]
   return [{rows[0][k]:r.get(k,'') for k in rows[0]} for r in rows[1:] if r.get('E')]
 
 def base(s,key,name,province,city,kind,address='',postal='',operator='',phone='',url='',programs=None,details=None,lat=None,lon=None,aliases=''):
@@ -59,6 +65,12 @@ def parse(s,b):
    if not r.get('School Number'):continue
    extract=number(r.get('Extract Date'));extract=(datetime(1899,12,30)+timedelta(days=extract)).date().isoformat() if extract else r.get('Extract Date','')
    out.append(base(s,r['School Number'].zfill(6),r['School Name'],'ON',r.get('City') or r.get('Municipality'),r['School Level'],r['Street'],r['Postal Code'],r['Board Name'],r['Phone Number'],r.get('School Website') or r.get('Board Website'),programs=[r['School Language']+' instruction'] if r['School Language'] else [],details={'School number':r['School Number'].zfill(6),'School year':'2024/2025','Grades':r['Grade Range'],'Language':r['School Language'],'Sector':r['School Type'],'Enrolment (published; not capacity)':r['Enrolment'],'Source extract date':extract,'Board website':safe_url(r['Board Website'])},lat=r.get('Latitude'),lon=r.get('Longitude')))
+ elif kind=='ab_school':
+  out=[base(s,**fields) for fields in alberta(xlsx_rows(b,header="School Code"))]
+ elif kind=='ns_school':
+  out=[base(s,**fields) for fields in nova_scotia(json.loads(b))]
+ elif kind=='pe_school':
+  out=[base(s,**fields) for fields in prince_edward_island(json.loads(b)["features"])]
  elif kind=='bc_care':
   for r in csv_rows(b):
    services=[label for key,label in [('SENIOR_ASSISTED_LIVING','Seniors assisted living'),('MENTAL_HEALTH','Mental health'),('SUPPORTIVE_RECOVERY','Supportive recovery')] if r[key]=='Y']
@@ -83,6 +95,13 @@ def parse(s,b):
 
 def retrieve(s):
  meta=dict(s);meta.pop('minimum',None)
+ if s['kind'] in ('ns_school','pe_school'):
+  get={'ns_school':retrieve_nova_scotia,'pe_school':retrieve_pei}[s['kind']]
+  raw,source_fields=get(s,fetch)
+  meta.update(source_fields)
+  meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds')
+  meta['sha256']=hashlib.sha256(raw).hexdigest()
+  return parse(s,raw),meta
  if s.get('api'):
   d=json.loads(fetch(s['api'])[0])['result'];r=next(x for x in d['resources'] if x['id']==s['resource_id']);url=r['url'];meta['resource_modified']=r.get('last_modified');meta['licence']=d.get('license_title') or s['licence']
  elif s['kind']=='on_care':
@@ -103,7 +122,12 @@ def retrieve(s):
  b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
- return parse(s,b),meta
+ rows=parse(s,b)
+ if s['kind']=='ab_school':
+  dates={r['details']['Source extract date'] for r in rows}
+  if len(dates)!=1:raise ValueError('Multiple or missing Alberta extract dates')
+  meta['edition']='School Information Report extracted '+dates.pop()
+ return rows,meta
 
 def validate(records,sources,config,previous=None):
  ids=[r['id'] for r in records]

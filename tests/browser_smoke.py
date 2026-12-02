@@ -22,6 +22,24 @@ def main():
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors
+    for width,button,province,community in [(1280,'Calgary schools','AB','Calgary'),(360,'Halifax schools','NS','Halifax'),(360,'Charlottetown schools','PE','Charlottetown')]:
+     page.set_viewport_size({'width':width,'height':844})
+     page.get_by_role('button',name=button).click()
+     page.wait_for_selector('#results[aria-busy="false"]')
+     assert page.locator('#province').input_value()==province
+     assert page.locator('#community').input_value()==community
+     assert page.locator('#results article').count()>0
+     assert all(community in value for value in page.locator('#results .eyebrow').all_text_contents())
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.get_by_role('button',name='Halifax schools').click()
+    page.locator('#query').fill('B3H0A4')
+    page.get_by_role('heading',name='Citadel High',exact=True).wait_for()
+    page.locator('#province').select_option('PE')
+    assert page.locator('#community').input_value()=='' and page.locator('#query').input_value()=='B3H0A4'
+    page.goto(f'http://127.0.0.1:{server.server_port}/{name}/communities/pe-charlottetown/')
+    page.get_by_role('link',name='Search these records').click()
+    page.wait_for_selector('#results[aria-busy="false"]')
+    assert page.locator('#province').input_value()=='PE' and page.locator('#community').input_value()=='Charlottetown'
     page.get_by_role('link',name='Check a catchment').click()
     page.wait_for_selector('#map path')
     assert 'Surrey City Centre Library' in page.locator('#selected-place').inner_text()

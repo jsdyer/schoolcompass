@@ -8,8 +8,17 @@ async function getJSON(path){const r=await fetch(new URL(path,base));if(!r.ok)th
 async function detail(row){if(!chunks.has(row.chunk))chunks.set(row.chunk,getJSON('data/chunks/'+row.chunk+'.json').then(rs=>new Map(rs.map(r=>[r.id,r]))).catch(e=>{chunks.delete(row.chunk);throw e}));const r=(await chunks.get(row.chunk)).get(row.id);if(!r)throw Error('The data changed while this page was open. Reload to use the latest capture.');return r}
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
 function link(text,url){const a=node('a',text);a.href=safeLink(url)||'#';a.rel='noopener noreferrer';return a}
-function values(field){return [...new Set(state.rows.flatMap(r=>Array.isArray(r[field])?r[field]:[r[field]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
-function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:x,x)))}
+function values(field,rows=state.rows){return [...new Set(rows.flatMap(r=>Array.isArray(r[field])?r[field]:[r[field]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:selector==='#province'&&config.province_names?.[x]?config.province_names[x]+' ('+x+')':x,x)))}
+function updateFacets(){
+ const province=$('#province').value;
+ const rows=province?state.rows.filter(row=>row.province===province):state.rows;
+ for(const [control,field,label] of [['#community','community','All communities'],['#kind','kind','All types'],['#tag','programs','All programs']]){
+  const previous=$(control).value,available=values(field,rows);
+  options(control,available,label);
+  if(available.includes(previous))$(control).value=previous;
+ }
+}
 function source(r){return state.sources.find(s=>s.id===r.source_id)}
 function card(r){
  const s=source(r),article=node('article',undefined,'record');article.append(node('p',r.province+' · '+r.community,'eyebrow'),node('h3',r.name),node('p',r.kind,'type'));
@@ -32,16 +41,32 @@ async function render(){
  try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(!rows.length)$('#results').append(node('p',config.id==='tradelicence'?'No match in this active-licence snapshot. Try the licence number without spaces, a different legal name, or the official registry. A missing result does not establish licence status.':'No matches in this capture. Try another community or clear the filters.'));}
  catch(e){if(id===state.request)$('#results').replaceChildren(node('p',e.message+' Reload to retry.','warning'))}finally{if(id===state.request)$('#results').setAttribute('aria-busy','false')}
 }
-function reset(){state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
+function reset(){state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
 async function start(){
  try{
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
-  options('#community',values('community'),'All communities');options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#kind',values('kind'),'All types');options('#tag',values('programs'),'All programs');
-  const params=new URLSearchParams(location.search);$('#community').value=params.get('community')||'';$('#query').value=params.get('query')??(params.has('community')?'':config.default_query);$('#province').value=params.get('province')??config.default_province;$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
-  for(const selector of ['#query','#province','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{state.shown=config.page_size;render()});
-  for(const [label,query,province] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
-  $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';$('#kind').value='';$('#tag').value=''}render()};
+  options('#province',values('province'),'All covered provinces');
+  const params=new URLSearchParams(location.search);
+  $('#province').value=params.get('province')??config.default_province;
+  updateFacets();
+  $('#community').value=params.get('community')||'';
+  let presetQuery=!params.has('query')&&!params.has('community')&&!params.has('province');
+  $('#query').value=params.get('query')??(presetQuery?config.default_query:'');
+  $('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
+  for(const selector of ['#query','#province','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
+   if(selector==='#province'){updateFacets();if(presetQuery)$('#query').value='';}
+   if(selector==='#query'||selector==='#province')presetQuery=false;
+   state.shown=config.page_size;render();
+  });
+  for(const [label,query,province,community] of config.presets){
+   const b=node('button',label);b.type='button';b.onclick=()=>{
+    state.onlySaved=false;presetQuery=true;$('#query').value=query;$('#province').value=province;
+    updateFacets();$('#community').value=community||'';$('#kind').value='';$('#tag').value='';
+    state.shown=config.page_size;render();
+   };$('#presets').append(b);
+  }
+  $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value=''}render()};
   $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.scrollIntoView({behavior:'smooth'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};
   $('#print').onclick=()=>window.print();$('#loading').hidden=true;await render();

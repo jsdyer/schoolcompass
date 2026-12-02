@@ -36,9 +36,9 @@ def build(root=ROOT):
  related='<nav aria-label="Related tools">'+''.join('<a href="'+h(x['url'])+'">'+h(x['title'])+'</a>' for x in config['related'])+'<a href="https://coolcode.ca/field-notes/schools-care-homes-and-trade-licences/">How to read these directories</a></nav>'
  links=''.join('<li><a href="'+h(x['url'])+'">'+h(x['title'])+'</a></li>' for x in config['official_links'])
  main=(out/'index.html').read_text();main=main.replace('<!-- summary -->',summary).replace('<!-- caution -->',h(config['caution'])).replace('<!-- sources -->',sources_html(sources)).replace('<!-- official-links -->',links).replace('<!-- related -->',related).replace('<!-- questions -->',''.join('<li>'+h(q)+'</li>' for q in config['questions'])).replace('<!-- app-config -->','<script id="app-config" type="application/json">'+js(config|{'id':tool['id']})+'</script>')
- # Eight editable community examples plus one directory per covered province.
- places=config.get('guide_places',[[p,q] for _,q,p in config['presets']]);guides=[]
- for p in sorted(provinces):guides.append((p.lower(),p,[r for r in records if r['province']==p],{'province':p,'query':''}))
+ # Configured community examples plus one directory per covered province.
+ places=config.get('guide_places',[[preset[2],preset[3] if len(preset)>3 else preset[1]] for preset in config['presets']]);guides=[]
+ for p in sorted(provinces):guides.append((p.lower(),config.get('province_names',{}).get(p,p),[r for r in records if r['province']==p],{'province':p,'query':''}))
  seen=set()
  for p,q in places:
   name=slug(p+'-'+q)

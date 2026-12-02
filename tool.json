@@ -1,7 +1,7 @@
 {
   "id": "schoolcompass",
   "title": "SchoolCompass",
-  "description": "Find schools in British Columbia and Ontario. Check an address against published Surrey and Vancouver elementary and secondary school catchments.",
+  "description": "Find schools in Alberta, British Columbia, Nova Scotia, Ontario and Prince Edward Island. Check published elementary and secondary catchments in Surrey and Vancouver.",
   "category": "places",
   "tags": [
     "schools",
@@ -9,7 +9,10 @@
     "British Columbia",
     "Ontario",
     "French immersion",
-    "school catchments"
+    "school catchments",
+    "Alberta",
+    "Nova Scotia",
+    "Prince Edward Island"
   ],
   "icon": "landmark",
   "url": "/schoolcompass/",

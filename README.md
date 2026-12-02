@@ -1,11 +1,11 @@
 # SchoolCompass
 
-Find schools in British Columbia and Ontario. Check an address against published Surrey and Vancouver elementary and secondary school catchments.
+Find schools in Alberta, British Columbia, Nova Scotia, Ontario and Prince Edward Island. Check an address against published Surrey and Vancouver elementary and secondary school catchments.
 
 Live: https://coolcode.ca/schoolcompass/
 
 <!-- coolcode:guide -->
-Start with Langley, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent. In Surrey and Vancouver, check a residential address, coordinates or a map point against both published catchment levels. Only the optional address search sends the entered address to the BC Address Geocoder. The library examples show the schools, source editions and registration links before you run a search.
+Choose a province to see its communities and published school levels. Search by school name or postal code, compare up to six records and export results with source editions. The Alberta report identifies teaching levels, Nova Scotia supplies grade codes and PEI lists school locations. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
 <!-- /coolcode:guide -->
 
 ## Use the tool
@@ -16,6 +16,10 @@ Search freely within the imported records by name, community, postal code or rec
 
 - **BC Schools - K-12 with Francophone Indicators** — https://catalogue.data.gov.bc.ca/dataset/bc-schools-k-12-with-francophone-indicators — Open Government Licence - British Columbia. 2025/2026 school year. BC publishes French-program indicators and school levels, not exact grade ranges or catchment boundaries.
 - **School information and student demographics** — https://data.ontario.ca/dataset/school-information-and-student-demographics — Open Government Licence – Ontario. 2024/2025 dataset. Publisher catalogue labels this resource Preliminary 2024–2025; its filename says final. Preserve that ambiguity. School language does not establish French-immersion availability. No test-score rankings are calculated.
+
+- **Alberta School Information Report.** The directory includes authority-report entries with at least one of the early childhood, elementary, junior high or senior high teaching indicators set to Y. Rows with no teaching-level indicator set to Y are excluded. Keep school numbers with their leading zeros. The report gives school addresses, which may be mailing addresses, and an extract date. It supplies no coordinates. [Publisher and Open Government Licence – Alberta](https://open.canada.ca/data/en/dataset/3542f7c1-fe9b-4203-aa01-8c859a871bd3)
+- **Nova Scotia Public School Contact Information.** The importer selects the most recent school year published in the open dataset. The edition available at launch is 2025–26. It supplies civic address, grade codes, school number, RCE/CSAP name, phone and sometimes a mapped point. The department separately lists the 2026–27 school year. Use that directory when confirming changes since the open data edition. [Open dataset and licence](https://data.novascotia.ca/d/iyap-ttn5) · [Current directory](https://stats-summary.ednet.ns.ca/directory-public-schools)
+- **Prince Edward Island public school locations.** The location table covers schools of the Public Schools Branch and Commission scolaire de langue française. It supplies the school code, address and coordinates. Its March 2024 data edit is separate from the retrieval date. The department publishes grade and program information in its current directory. [PEI open data and licence](https://data.princeedwardisland.ca/datasets/eba22ec2a7de4c2e86837754c37d3dbb/about) · [Current public schools](https://www.princeedwardisland.ca/en/information/education-and-early-years/public-schools)
 
 The source files are normalized with their provenance. Original raw binaries are not redistributed. The JSON/CSV downloads are derivative public-data products under each source's licence; data licences do not confer rights to third-party names, logos or endorsements. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
 
@@ -44,6 +48,8 @@ The build is offline and uses `web/data/latest.json` and `web/data/catchments.js
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
 
 ## Expand or customize
+
+Directory sources, province names and search presets are configured in `config.json`. A fourth preset value optionally selects an exact community, such as `["Halifax schools", "", "NS", "Halifax"]`. The Alberta importer reads the report’s extract date and teaching indicators. Nova Scotia checks the latest open-data school year and row count. PEI checks the location-table count and date of the last data edit. Add a source adapter in `scripts/refresh.py` and `scripts/provincial_schools.py` when a new publisher uses a different schema.
 
 Edit `config.json`: `presets` accepts `[label, query, province]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
 
