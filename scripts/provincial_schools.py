@@ -95,3 +95,59 @@ def retrieve_pei(source, fetch):
     edited = datetime.fromtimestamp(layer["editingInfo"]["dataLastEditDate"] / 1000, timezone.utc)
     return raw, {"download_url": url, "resource_modified": edited.isoformat(timespec="seconds"),
                  "edition": "School location table edited " + edited.date().isoformat()}
+
+
+def point_coordinates(point):
+    if point is None:
+        return None, None
+    if point.get("type") != "Point" or len(point["coordinates"]) != 2:
+        raise ValueError("Expected a school point")
+    return point["coordinates"]
+
+
+def new_brunswick(rows):
+    def clean(value):
+        return "" if value in (None, "NULL") else value.strip()
+
+    for row in rows:
+        lon, lat = point_coordinates(row.get("point"))
+        language = clean(row.get("strilen"))
+        programs = [s.strip() for s in language.split(",") if s.strip()]
+        yield dict(key=row["strid"], name=row["strnm"], province="NB",
+                   city=clean(row.get("strcm")), kind="Public school",
+                   address=clean(row.get("strad1")), postal=clean(row.get("strpc")),
+                   operator=clean(row.get("strdst")), lat=lat, lon=lon,
+                   url=clean((row.get("strurl") or {}).get("url")), programs=programs,
+                   details={"School number": row["strid"], "Grades": clean(row.get("strgr")),
+                            "Language": language, "Sector": clean(row.get("strsec")),
+                            "Mailing box": clean(row.get("strad2"))})
+
+
+def retrieve_nb(source, fetch):
+    _, _, count = query(source["url"], {"$select": "count(*) AS total"}, fetch)
+    url, raw, rows = query(source["url"], {"$order": "strid", "$limit": "5000"}, fetch)
+    if len(rows) != int(count[0]["total"]):
+        raise ValueError("Incomplete New Brunswick school directory")
+    metadata = json.loads(fetch(source["metadata_url"])[0])
+    edited = datetime.fromtimestamp(metadata["rowsUpdatedAt"], timezone.utc)
+    return raw, {"download_url": url, "resource_modified": edited.isoformat(timespec="seconds"),
+                 "edition": "Public school directory updated " + edited.date().isoformat()}
+
+
+def quebec(features):
+    for feature in features:
+        row = feature["properties"]
+        if row["TYPE_ORGNS"] != "École":
+            continue
+        if row["RESEAU"] != "Public":
+            raise ValueError("Unexpected Québec school network")
+        lon, lat = point_coordinates(feature.get("geometry"))
+        address = ", ".join(filter(None, [row["ADRS_GEO_L1_GDUNO"], row.get("ADRS_GEO_L2_GDUNO")]))
+        yield dict(key=row["CD_ORGNS"], name=row["NOM_OFFCL"], province="QC",
+                   city=row["NOM_MUNCP"], kind=row["ORDRE_ENS"], address=address,
+                   postal=row.get("CD_POSTL_GDUNO"), operator=row["NOM_ORGNS_RESP"],
+                   phone=row.get("NO_TEL"), url=row.get("SITE_WEB"), lat=lat, lon=lon,
+                   aliases=row.get("NOM_COURT"),
+                   details={"School number": row["CD_ORGNS"], "Sector": "Public",
+                            "Address type": "School office. Classes may meet at other sites.",
+                            "School levels": row["ORDRE_ENS"]})

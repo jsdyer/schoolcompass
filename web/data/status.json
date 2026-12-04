@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-04T12:24:45+00:00",
-  "records": 9744,
+  "records": 12482,
   "sources": [
     {
       "id": "bc-schools",
@@ -36,6 +36,20 @@
       "retrieved_at": "2026-12-04T12:24:51+00:00",
       "resource_modified": "2024-03-20T14:09:16+00:00",
       "edition": "School location table edited 2024-03-20"
+    },
+    {
+      "id": "nb-schools",
+      "records": 294,
+      "retrieved_at": "2026-12-04T15:02:53+00:00",
+      "resource_modified": "2026-11-18T17:07:46+00:00",
+      "edition": "Public school directory updated 2026-11-18"
+    },
+    {
+      "id": "qc-schools",
+      "records": 2444,
+      "retrieved_at": "2026-12-04T15:03:01+00:00",
+      "resource_modified": "2026-11-16T16:40:40.604088",
+      "edition": "Public school offices dated 2026-11-16"
     }
   ]
 }

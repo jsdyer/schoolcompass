@@ -1,7 +1,7 @@
 {
   "id": "schoolcompass",
   "title": "SchoolCompass",
-  "description": "Find schools in Alberta, British Columbia, Nova Scotia, Ontario and Prince Edward Island. Check published elementary and secondary catchments in Surrey and Vancouver.",
+  "description": "Find schools in Alberta, BC, New Brunswick, Nova Scotia, Ontario, PEI and Québec. Check attendance boundaries in Surrey and Vancouver.",
   "category": "places",
   "tags": [
     "schools",
@@ -12,7 +12,9 @@
     "school catchments",
     "Alberta",
     "Nova Scotia",
-    "Prince Edward Island"
+    "Prince Edward Island",
+    "New Brunswick",
+    "Québec"
   ],
   "icon": "landmark",
   "url": "/schoolcompass/",
@@ -21,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Provincial school directories and four dated Surrey and Vancouver catchment layers.",
+    "detail": "Seven provincial directories, including New Brunswick public schools and Québec public school offices. Four dated catchment layers cover Surrey and Vancouver.",
     "cadence": "Daily",
     "probes": [
       {

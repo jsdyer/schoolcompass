@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode,urlsplit
 import xml.etree.ElementTree as ET
-from provincial_schools import alberta, nova_scotia, prince_edward_island, retrieve_nova_scotia, retrieve_pei
+from provincial_schools import alberta, nova_scotia, prince_edward_island, retrieve_nova_scotia, retrieve_pei, new_brunswick, retrieve_nb, quebec
 
 ROOT=Path(__file__).resolve().parents[1]
 def fetch(url):
@@ -69,6 +69,10 @@ def parse(s,b):
   out=[base(s,**fields) for fields in alberta(xlsx_rows(b,header="School Code"))]
  elif kind=='ns_school':
   out=[base(s,**fields) for fields in nova_scotia(json.loads(b))]
+ elif kind=='nb_school':
+  out=[base(s,**fields) for fields in new_brunswick(json.loads(b))]
+ elif kind=='qc_school':
+  out=[base(s,**fields) for fields in quebec(json.loads(b)['features'])]
  elif kind=='pe_school':
   out=[base(s,**fields) for fields in prince_edward_island(json.loads(b)["features"])]
  elif kind=='bc_care':
@@ -95,8 +99,8 @@ def parse(s,b):
 
 def retrieve(s):
  meta=dict(s);meta.pop('minimum',None)
- if s['kind'] in ('ns_school','pe_school'):
-  get={'ns_school':retrieve_nova_scotia,'pe_school':retrieve_pei}[s['kind']]
+ if s['kind'] in ('ns_school','pe_school','nb_school'):
+  get={'nb_school':retrieve_nb,'ns_school':retrieve_nova_scotia,'pe_school':retrieve_pei}[s['kind']]
   raw,source_fields=get(s,fetch)
   meta.update(source_fields)
   meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -123,6 +127,10 @@ def retrieve(s):
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
  rows=parse(s,b)
+ if s['kind']=='qc_school':
+  dates={f['properties']['DT_MAJ_GDUNO'] for f in json.loads(b)['features']}
+  if len(dates)!=1:raise ValueError('Multiple or missing Québec directory dates')
+  meta['edition']='Public school offices dated '+datetime.strptime(dates.pop(),'%Y%m%d').date().isoformat()
  if s['kind']=='ab_school':
   dates={r['details']['Source extract date'] for r in rows}
   if len(dates)!=1:raise ValueError('Multiple or missing Alberta extract dates')

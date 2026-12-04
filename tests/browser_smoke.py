@@ -22,7 +22,7 @@ def main():
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors
-    for width,button,province,community in [(1280,'Calgary schools','AB','Calgary'),(360,'Halifax schools','NS','Halifax'),(360,'Charlottetown schools','PE','Charlottetown')]:
+    for width,button,province,community in [(1280,'Calgary schools','AB','Calgary'),(360,'Halifax schools','NS','Halifax'),(360,'Charlottetown schools','PE','Charlottetown'),(360,'Fredericton schools','NB','Fredericton'),(360,'Montréal schools','QC','Montréal')]:
      page.set_viewport_size({'width':width,'height':844})
      page.get_by_role('button',name=button).click()
      page.wait_for_selector('#results[aria-busy="false"]')
