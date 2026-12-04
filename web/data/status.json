@@ -1,53 +1,53 @@
 {
-  "checked_at": "2026-12-04T15:04:41+00:00",
+  "checked_at": "2026-12-04T19:03:11+00:00",
   "records": 12482,
   "sources": [
     {
       "id": "bc-schools",
       "records": 1914,
-      "retrieved_at": "2026-12-04T15:04:41+00:00",
+      "retrieved_at": "2026-12-04T19:03:11+00:00",
       "resource_modified": "2026-07-20T21:32:36.113423",
       "edition": "2025/2026 school year"
     },
     {
       "id": "on-schools",
       "records": 4954,
-      "retrieved_at": "2026-12-04T15:04:42+00:00",
+      "retrieved_at": "2026-12-04T19:03:13+00:00",
       "resource_modified": "2026-11-04T19:53:07.675636",
       "edition": "2024/2025 dataset"
     },
     {
       "id": "ab-schools",
       "records": 2442,
-      "retrieved_at": "2026-12-04T15:04:44+00:00",
+      "retrieved_at": "2026-12-04T19:03:15+00:00",
       "resource_modified": null,
       "edition": "School Information Report extracted 2026-11-17"
     },
     {
       "id": "ns-schools",
       "records": 372,
-      "retrieved_at": "2026-12-04T15:04:55+00:00",
+      "retrieved_at": "2026-12-04T19:03:17+00:00",
       "resource_modified": "2026-07-21T12:01:51+00:00",
       "edition": "2025-2026 public school contact file"
     },
     {
       "id": "pe-schools",
       "records": 62,
-      "retrieved_at": "2026-12-04T15:04:56+00:00",
+      "retrieved_at": "2026-12-04T19:03:18+00:00",
       "resource_modified": "2024-03-20T14:09:16+00:00",
       "edition": "School location table edited 2024-03-20"
     },
     {
       "id": "nb-schools",
       "records": 294,
-      "retrieved_at": "2026-12-04T15:04:57+00:00",
+      "retrieved_at": "2026-12-04T19:03:27+00:00",
       "resource_modified": "2026-11-18T17:07:46+00:00",
       "edition": "Public school directory updated 2026-11-18"
     },
     {
       "id": "qc-schools",
       "records": 2444,
-      "retrieved_at": "2026-12-04T15:04:59+00:00",
+      "retrieved_at": "2026-12-04T19:03:29+00:00",
       "resource_modified": "2026-11-16T16:40:40.604088",
       "edition": "Public school offices dated 2026-11-16"
     }
