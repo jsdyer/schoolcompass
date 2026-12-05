@@ -15,6 +15,18 @@ def main():
    with sync_playwright() as p:
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
+    page.set_viewport_size({'width':320,'height':760})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#query').fill('Citadel High')
+    page.locator('#query').press('Enter')
+    assert page.locator('#result-count').evaluate('el=>document.activeElement===el')
+    page.get_by_role('button',name='Search all covered provinces with this text').click()
+    page.get_by_role('heading',name='Citadel High',exact=True).wait_for()
+    assert page.locator('#query').input_value()=='Citadel High'
+    assert page.locator('#province').input_value()==''
+    page.get_by_role('button',name='Langley schools').click()
+    page.wait_for_selector('#results[aria-busy="false"]')
+    page.set_viewport_size({'width':1280,'height':900})
     page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
     page.locator('#query').fill('no-match-zzzzzzzzz');page.wait_for_selector('#results[aria-busy="false"]');assert '0 matching' in page.locator('#result-count').inner_text()
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0

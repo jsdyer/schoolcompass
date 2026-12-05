@@ -5,7 +5,7 @@ Find schools in Alberta, British Columbia, New Brunswick, Nova Scotia, Ontario, 
 Live: https://coolcode.ca/schoolcompass/
 
 <!-- coolcode:guide -->
-Choose a province to see its communities and published school levels. Search by school name or postal code, compare up to six records and export results with source editions. Try Fredericton for published grades and language programs or Montréal for Québec public school offices. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
+Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces. Search by school name or postal code, compare up to six records and export results with source editions. Try Fredericton for published grades and language programs or Montréal for Québec public school offices. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
 <!-- /coolcode:guide -->
 
 ## Use the tool

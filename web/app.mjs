@@ -24,24 +24,41 @@ function card(r){
  const s=source(r),article=node('article',undefined,'record');article.append(node('p',r.province+' · '+r.community,'eyebrow'),node('h3',r.name),node('p',r.kind,'type'));
  if(r.aliases)article.append(node('p','Also listed as '+r.aliases));
  if(r.address)article.append(node('p',r.address+(r.postal?' · '+r.postal:''),'address'));
- if(r.operator)article.append(node('p',r.operator));
+ if(r.operator)article.append(node('p','Board or operator · '+r.operator));
  if(r.phone)article.append(node('p','Telephone: '+r.phone));
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
  const links=node('div',undefined,'links');links.append(link('Official lookup',r.record_url||s.page));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
  if(r.province==='BC'&&config.id==='carehomeatlas')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
- const foot=node('div',undefined,'links');foot.append(link('Source & licence',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};foot.append(save);article.append(foot);return article;
+ const foot=node('div',undefined,'links');foot.append(link('Source & licence',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};save.dataset.school=r.id;save.setAttribute('aria-description',r.name);article.insertBefore(save,facts);article.append(foot);return article;
 }
 function controls(){return {query:$('#query').value,community:$('#community').value,province:$('#province').value,kind:$('#kind').value,tag:$('#tag').value,saved:state.onlySaved?state.saved:null}}
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
- const id=++state.request,rows=filtered();$('#result-count').textContent=rows.length.toLocaleString()+' matching '+config.noun;$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
+ const id=++state.request,rows=filtered();
+ const focused=document.activeElement?.dataset?.school;
+ $('#jump').disabled=false;
+ $('#jump').textContent='View '+rows.length.toLocaleString()+(rows.length===1?' result ↓':' results ↓');
+ $('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'school':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
  const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(state.onlySaved)params.set('shortlist','1');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
  $('#results').setAttribute('aria-busy','true');
- try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(!rows.length)$('#results').append(node('p',config.id==='tradelicence'?'No match in this active-licence snapshot. Try the licence number without spaces, a different legal name, or the official registry. A missing result does not establish licence status.':'No matches in this capture. Try another community or clear the filters.'));}
+ try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(focused){
+   const next=[...document.querySelectorAll('[data-school]')].find(b=>b.dataset.school===focused);
+   (next||$('#result-count')).focus({preventScroll:Boolean(next)});
+  }
+  if(!rows.length){
+   const empty=node('div',undefined,'empty');
+   empty.append(node('p','No matches in these records. Try a shorter name or change the filters.'));
+   if($('#query').value.trim() && (state.onlySaved || ['#province','#community','#kind','#tag'].some(k=>$(k).value))){
+    const wider=node('button','Search all covered provinces with this text');
+    wider.onclick=()=>{reset(true);$('#result-count').focus()};
+    empty.append(wider);
+   }
+   $('#results').append(empty);
+  }}
  catch(e){if(id===state.request)$('#results').replaceChildren(node('p',e.message+' Reload to retry.','warning'))}finally{if(id===state.request)$('#results').setAttribute('aria-busy','false')}
 }
-function reset(){state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
+function reset(keepQuery=false){state.onlySaved=false;if(!keepQuery)$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
 async function start(){
  try{
@@ -66,8 +83,11 @@ async function start(){
     state.shown=config.page_size;render();
    };$('#presets').append(b);
   }
-  $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value=''}render()};
-  $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.scrollIntoView({behavior:'smooth'})}catch(e){$('#message').textContent=e.message}};
+  const jump=()=>{$('#result-count').focus();$('#result-count').scrollIntoView({block:'start'})};
+  $('#jump').onclick=jump;
+  $('#query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();jump()}};
+  $('#reset').onclick=()=>reset();$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value=''}render()};
+  $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.focus();container.scrollIntoView({block:'start'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};
   $('#print').onclick=()=>window.print();$('#loading').hidden=true;await render();
  }catch(e){$('#loading').textContent='Search could not load. '+e.message+' The community guides and source downloads below remain available.'}

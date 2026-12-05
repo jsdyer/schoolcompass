@@ -1,5 +1,7 @@
 import unittest,json,sys,tempfile,shutil
 from pathlib import Path
+from urllib.parse import urlsplit
+import re
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from refresh import parse,validate,base
@@ -26,6 +28,11 @@ class DirectoryTests(unittest.TestCase):
   ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
   for loc in ET.parse(out/'sitemap.xml').findall('.//s:loc',ns):
    url=loc.text;self.assertNotIn('?',url);p=out/url.split(tool['url'],1)[1]/'index.html';self.assertTrue(p.is_file());self.assertIn('rel="canonical" href="'+url+'"',p.read_text())
+  for page in out.rglob('*.html'):
+   icons=re.findall(r'<link rel="icon" href="([^"]+)"',page.read_text())
+   self.assertEqual(len(icons),1,str(page))
+   self.assertEqual((page.parent/urlsplit(icons[0]).path).resolve(),out/'favicon.svg')
+   self.assertTrue((out/'favicon.svg').is_file())
   for row in index['records'][::max(1,len(index['records'])//10)]:self.assertTrue(any(r['id']==row['id'] for r in json.loads((out/'data/chunks'/(row['chunk']+'.json')).read_text())))
  def test_nullable_licence_fields_preserve_searchable_number(self):
   fixture={'Numéro de licence':'1234-5678-90',"Nom de l'intervenant":None,'Municipalité':'Montréal','Type de licence':'Entrepreneur','Adresse':'1 Test','Numéro de téléphone':None,'Statut de la licence':'Active','Restriction':None,'Date de début de la restriction':None,'Date de fin de la restriction':None,'Date de délivrance':None,'Date du paiement annuel':None,'Catégories et sous-catégories':None,'NEQ':None,'Région administrative':None,'Autre nom':None}

@@ -22,3 +22,7 @@
 .catch-main .sources {line-height:1.7}
 
 .catch-main fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.catch-main .lookup-card {background:#e3ecff;border:1px solid #9db6df;border-top:5px solid var(--accent)}
+.catch-main .lookup-card button {background:var(--accent);color:white;border-color:var(--accent)}
+.catch-main .lookup-card button:enabled:hover {background:#102d69}
+.catch-main .example-grid article,.catch-main .match-list article {border-color:var(--line);border-top:4px solid var(--yellow)}
