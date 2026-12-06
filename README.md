@@ -53,7 +53,7 @@ The build is offline and uses `web/data/latest.json` and `web/data/catchments.js
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
 
-If NLSchools omits its intermediate certificate, the collector retries that host with the SHA-256 checked Thawte TLS RSA CA G1 intermediate from DigiCert. It still requires a chain to a system root, a valid hostname and valid dates. A complete server chain uses ordinary HTTPS. If the issuer changes and the server omits its new intermediate, review the new public chain and fingerprint before updating the fallback.
+If NLSchools omits its intermediate certificate, the collector retries that host with the SHA-256 checked Thawte G5 TLS RSA4096 SHA384 2022 CA1 intermediate from DigiCert. It still requires a chain to a system root, a valid hostname and valid dates. A complete server chain uses ordinary HTTPS. If the issuer changes and the server omits its new intermediate, review the new public chain and fingerprint before updating the fallback.
 
 ## Expand or customize
 

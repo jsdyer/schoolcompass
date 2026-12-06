@@ -20,9 +20,9 @@ def open_directory(request):
       not isinstance(error.reason,ssl.SSLCertVerificationError) or
       error.reason.verify_code not in (20,21)):
    raise
- with urlopen('https://cacerts.digicert.com/ThawteTLSRSACAG1.crt',timeout=30) as response:
+ with urlopen('https://cacerts.digicert.com/ThawteG5TLSRSA4096SHA3842022CA1.crt',timeout=30) as response:
   issuer=response.read(32769)
- if hashlib.sha256(issuer).hexdigest()!='4bcc5e234fe81ede4eaf883aa19c31335b0b26e85e066b9945e4cb6153eb20c2':
+ if hashlib.sha256(issuer).hexdigest()!='48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c':
   raise ValueError('Review the NLSchools intermediate certificate')
  context=ssl.create_default_context()
  context.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
