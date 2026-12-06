@@ -53,6 +53,8 @@ The build is offline and uses `web/data/latest.json` and `web/data/catchments.js
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
 
+If NLSchools omits its intermediate certificate, the collector retries that host with the SHA-256 checked Thawte TLS RSA CA G1 intermediate from DigiCert. It still requires a chain to a system root, a valid hostname and valid dates. A complete server chain uses ordinary HTTPS. If the issuer changes and the server omits its new intermediate, review the new public chain and fingerprint before updating the fallback.
+
 ## Expand or customize
 
 Manitoba publishes one profile per school. Each run checks the full directory index, loads new numbers, drops removed ones and refreshes the oldest 36 retained profiles (set `profiles_per_check` in the Manitoba source). At 969 entries this takes about 27 successful runs for a full pass. Individual check dates travel with the results. Keep `web/data/mb-profiles.json` when refreshing. Deleting that cache requests every profile on the next run and can exceed the CI timeout. The Manitoba source digest covers the index. The normalized profile cache is tracked alongside the capture. Changes are written only after validation. Saskatchewan's edition follows the CSV's HTTP modification date. The two Newfoundland and Labrador parsers validate directory links and retain separate network identifiers. See `scripts/additional_schools.py`.

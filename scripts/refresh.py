@@ -1,5 +1,6 @@
 """Retrieve reviewed public sources, validate complete captures, then replace atomically."""
-import csv,io,json,hashlib,re,time,zipfile
+import csv,io,json,hashlib,re,time,zipfile,ssl
+from urllib.error import URLError
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -9,10 +10,29 @@ from additional_schools import manitoba_names, rotate_profiles, manitoba, saskat
 from provincial_schools import alberta, nova_scotia, prince_edward_island, retrieve_nova_scotia, retrieve_pei, new_brunswick, retrieve_nb, quebec
 
 ROOT=Path(__file__).resolve().parents[1]
+def open_directory(request):
+ try:
+  return urlopen(request,timeout=60)
+ except URLError as error:
+  # NLSchools sometimes omits its public intermediate. Keep full chain and
+  # hostname verification. Never trust a leaf or an intermediate as a root.
+  if (urlsplit(request.full_url).hostname!='nlschools.ca' or
+      not isinstance(error.reason,ssl.SSLCertVerificationError) or
+      error.reason.verify_code not in (20,21)):
+   raise
+ with urlopen('https://cacerts.digicert.com/ThawteTLSRSACAG1.crt',timeout=30) as response:
+  issuer=response.read(32769)
+ if hashlib.sha256(issuer).hexdigest()!='4bcc5e234fe81ede4eaf883aa19c31335b0b26e85e066b9945e4cb6153eb20c2':
+  raise ValueError('Review the NLSchools intermediate certificate')
+ context=ssl.create_default_context()
+ context.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+ context.load_verify_locations(cadata=issuer)
+ return urlopen(request,timeout=60,context=context)
+
 def fetch(url):
  for attempt in range(3):
   try:
-   with urlopen(Request(url,headers={'User-Agent':'CoolCode directory importer (+https://coolcode.ca/)'}),timeout=60) as r:
+   with open_directory(Request(url,headers={'User-Agent':'CoolCode directory importer (+https://coolcode.ca/)'})) as r:
     b=r.read(150_000_001)
     if len(b)>150_000_000:raise ValueError('Source exceeds reviewed size limit')
     return b,dict(r.headers)

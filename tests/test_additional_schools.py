@@ -63,3 +63,20 @@ class Directories(unittest.TestCase):
         self.assertIn('Saint-Jean',row['aliases'])
         self.assertEqual(row['url'],'https://csfp.nl.ca/nord/')
         with self.assertRaises(ValueError):list(francophone(raw.replace(b'/nord/',b'/wrong/link/')))
+
+    def test_tls_retry_is_scoped_and_rejects_unreviewed_issuer(self):
+        import io,ssl
+        from unittest.mock import patch
+        from urllib.error import URLError
+        from urllib.request import Request
+        from refresh import open_directory
+        failure=ssl.SSLCertVerificationError('missing issuer')
+        failure.verify_code=20
+        with patch('refresh.urlopen',side_effect=[URLError(failure),io.BytesIO(b'unknown certificate')]):
+            with self.assertRaisesRegex(ValueError,'intermediate certificate'):
+                open_directory(Request('https://nlschools.ca/schools/schooldirectory.jsp'))
+        for host,code in [('example.org',20),('nlschools.ca',10),('nlschools.ca',62)]:
+            failure.verify_code=code
+            with patch('refresh.urlopen',side_effect=URLError(failure)) as opener:
+                with self.assertRaises(URLError):open_directory(Request('https://'+host+'/'))
+                self.assertEqual(opener.call_count,1)
