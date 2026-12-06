@@ -34,11 +34,12 @@ def main():
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors
-    for width,button,province,community in [(1280,'Calgary schools','AB','Calgary'),(360,'Halifax schools','NS','Halifax'),(360,'Charlottetown schools','PE','Charlottetown'),(360,'Fredericton schools','NB','Fredericton'),(360,'Montréal schools','QC','Montréal')]:
+    for width,button,province,community in [(1280,'Calgary schools','AB','Calgary'),(360,'Halifax schools','NS','Halifax'),(360,'Charlottetown schools','PE','Charlottetown'),(360,'Fredericton schools','NB','Fredericton'),(360,'Montréal schools','QC','Montréal'),(320,'Winnipeg schools','MB','Winnipeg'),(320,'Saskatoon schools','SK','Saskatoon'),(320,"St. John's schools",'NL',"St. John's")]:
      page.set_viewport_size({'width':width,'height':844})
      page.get_by_role('button',name=button).click()
      page.wait_for_selector('#results[aria-busy="false"]')
      assert page.locator('#province').input_value()==province
+     if province in ('MB','SK','NL'):assert page.locator('#coverage-note').is_visible()
      assert page.locator('#community').input_value()==community
      assert page.locator('#results article').count()>0
      assert all(community in value for value in page.locator('#results .eyebrow').all_text_contents())

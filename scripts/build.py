@@ -12,20 +12,22 @@ def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encod
 def js(value):return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def date(s):return s.get('resource_modified') or s.get('http_last_modified') or 'Not published as one dataset date'
 def sources_html(sources):
- return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher and licence</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a></article>' for s in sources)
+ return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher or terms</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a></article>' for s in sources)
 def record_html(r,s):
  facts=''.join('<dt>'+h(k)+'</dt><dd>'+h(v)+'</dd>' for k,v in r['details'].items())
- return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community'])+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(r['address'])+'</p>'+('<p>Board or operator · '+h(r['operator'])+'</p>' if r['operator'] else '')+'<dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">Official lookup</a></article>'
+ return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community'])+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(r['address'])+'</p>'+('<p>Board or operator · '+h(r['operator'])+'</p>' if r['operator'] else '')+'<dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">'+('Provincial registry (CSV)' if r['source_id']=='sk-schools' else 'Official lookup')+'</a></article>'
 def write_csv(path,rows,sources):
- out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details'])
+ out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details','official_lookup','postal','telephone','programs','terms'])
  for r in rows:
-  s=sources[r['source_id']];vals=[r['name'],r['province'],r['community'],r['kind'],r['address'],r['operator'],r['id'],s['page'],s['edition'],s['retrieved_at'],json.dumps(r['details'],ensure_ascii=False)]
+  s=sources[r['source_id']];vals=[r['name'],r['province'],r['community'],r['kind'],r['address'],r['operator'],r['id'],s['page'],s['edition'],s['retrieved_at'],json.dumps(r['details'],ensure_ascii=False),r.get('record_url') or s['page'],r.get('postal'),r.get('phone'),', '.join(r.get('programs',[])),s['licence']]
   w.writerow(["'"+v if re.match(r'^\s*[=+@-]',v) else v for v in vals])
  path.write_text('\ufeff'+out.getvalue())
 def build(root=ROOT):
  tool=base_build.metadata(root);config=json.loads((root/'config.json').read_text());capture=json.loads((root/'web/data/latest.json').read_text());records=sorted(capture['records'],key=lambda r:(r['name'].casefold(),r['id']));sources=capture['sources'];source_map={s['id']:s for s in sources}
  if not records or len({r['id'] for r in records})!=len(records):raise ValueError('Missing or duplicate snapshot records')
- base_build.build(root);out=root/'dist';chunks=out/'data/chunks';chunks.mkdir();index=[]
+ base_build.build(root);out=root/'dist'
+ (out/'data/mb-profiles.json').unlink(missing_ok=True)
+ chunks=out/'data/chunks';chunks.mkdir();index=[]
  for i in range(0,len(records),config['chunk_size']):
   group=records[i:i+config['chunk_size']];payload=js(group);name=hashlib.sha256(payload.encode()).hexdigest()[:20];(chunks/(name+'.json')).write_text(payload)
   for r in group:index.append({k:r[k] for k in ['id','name','province','community','kind','programs','postal','aliases','operator']}|{'chunk':name})

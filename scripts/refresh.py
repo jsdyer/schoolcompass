@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode,urlsplit
 import xml.etree.ElementTree as ET
+from additional_schools import manitoba_names, rotate_profiles, manitoba, saskatchewan, newfoundland, francophone
 from provincial_schools import alberta, nova_scotia, prince_edward_island, retrieve_nova_scotia, retrieve_pei, new_brunswick, retrieve_nb, quebec
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -65,6 +66,12 @@ def parse(s,b):
    if not r.get('School Number'):continue
    extract=number(r.get('Extract Date'));extract=(datetime(1899,12,30)+timedelta(days=extract)).date().isoformat() if extract else r.get('Extract Date','')
    out.append(base(s,r['School Number'].zfill(6),r['School Name'],'ON',r.get('City') or r.get('Municipality'),r['School Level'],r['Street'],r['Postal Code'],r['Board Name'],r['Phone Number'],r.get('School Website') or r.get('Board Website'),programs=[r['School Language']+' instruction'] if r['School Language'] else [],details={'School number':r['School Number'].zfill(6),'School year':'2024/2025','Grades':r['Grade Range'],'Language':r['School Language'],'Sector':r['School Type'],'Enrolment (published; not capacity)':r['Enrolment'],'Source extract date':extract,'Board website':safe_url(r['Board Website'])},lat=r.get('Latitude'),lon=r.get('Longitude')))
+ elif kind=='sk_school':
+  out=[base(s,url=s['url'],**fields) for fields in saskatchewan(csv_rows(b))]
+ elif kind=='fr_school':
+  out=[base(s,**fields) for fields in francophone(b)]
+ elif kind=='nl_school':
+  out=[base(s,**fields) for fields in newfoundland(b)]
  elif kind=='ab_school':
   out=[base(s,**fields) for fields in alberta(xlsx_rows(b,header="School Code"))]
  elif kind=='ns_school':
@@ -97,7 +104,7 @@ def parse(s,b):
  else:raise ValueError('Unreviewed parser: '+kind)
  return out
 
-def retrieve(s):
+def retrieve(s,profiles=None):
  meta=dict(s);meta.pop('minimum',None)
  if s['kind'] in ('ns_school','pe_school','nb_school'):
   get={'nb_school':retrieve_nb,'ns_school':retrieve_nova_scotia,'pe_school':retrieve_pei}[s['kind']]
@@ -126,6 +133,21 @@ def retrieve(s):
  b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
+ if s['kind']=='mb_school':
+  names=manitoba_names(b)
+  if len(names)<s['minimum']:raise ValueError('Incomplete Manitoba index')
+  updated=rotate_profiles(names,profiles or {},s['profiles_per_check'],fetch)
+  if profiles is not None:profiles.clear();profiles.update(updated)
+  rows=[base(s,**fields) for fields in manitoba(names,updated)]
+  dates=sorted(x['checked'][:10] for x in updated.values())
+  meta['edition']='Directory index with profiles checked '+dates[0]+' to '+dates[-1]
+  return rows,meta
+ if s['kind']=='sk_school':
+  from email.utils import parsedate_to_datetime
+  modified=next((v for k,v in h.items() if k.lower()=='last-modified'),None)
+  if not modified:raise ValueError('Missing Saskatchewan file date')
+  day=parsedate_to_datetime(modified).date().isoformat()
+  meta.update(resource_modified=day,edition='Saskatchewan registry file dated '+day+' · check current status')
  rows=parse(s,b)
  if s['kind']=='qc_school':
   dates={f['properties']['DT_MAJ_GDUNO'] for f in json.loads(b)['features']}
@@ -152,12 +174,16 @@ def validate(records,sources,config,previous=None):
   if old and count<old*config['minimum_retained_fraction']:raise ValueError('Unexpected source shrink: '+s['id'])
 def main():
  config=json.loads((ROOT/'config.json').read_text());path=ROOT/'web/data/latest.json';previous=json.loads(path.read_text()) if path.exists() else None
+ profile_path=path.parent/'mb-profiles.json'
+ profiles=json.loads(profile_path.read_text()) if profile_path.exists() else {}
  records=[];sources=[]
  for s in config['sources']:
-  rows,meta=retrieve(s);records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows))
+  rows,meta=retrieve(s,profiles);records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows))
  validate(records,sources,config,previous)
  capture={'schema':1,'checked_at':min(s['retrieved_at'] for s in sources),'sources':sources,'records':records}
  path.parent.mkdir(exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(path)
  (path.parent/'status.json').write_text(json.dumps({'checked_at':capture['checked_at'],'records':len(records),'sources':[{k:s.get(k) for k in ['id','records','retrieved_at','resource_modified','edition']} for s in sources]},ensure_ascii=False,indent=2)+'\n')
+ if profiles:
+  tmp=profile_path.with_suffix('.tmp');tmp.write_text(json.dumps(profiles,ensure_ascii=False,sort_keys=True,indent=2)+'\n');tmp.replace(profile_path)
  print('Validated complete capture:',len(records))
 if __name__=='__main__':main()

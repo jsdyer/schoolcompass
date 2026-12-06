@@ -1,9 +1,9 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find schools in seven Canadian provinces · SchoolCompass</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#173e92"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css"><link rel="icon" href="{{ASSET_PREFIX}}favicon.svg?v=2">{{VISIT_COUNTER}}</head><body class="directory" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#search">Skip to search</a><header><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="catchments/">Check a catchment</a><a href="#sources">Sources &amp; dates</a><a href="communities/">Community guides</a><a href="{{SOURCE_URL}}">Code</a></nav></header><main>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find schools in all ten Canadian provinces · SchoolCompass</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#173e92"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css"><link rel="icon" href="{{ASSET_PREFIX}}favicon.svg?v=2">{{VISIT_COUNTER}}</head><body class="directory" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#search">Skip to search</a><header><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="catchments/">Check a catchment</a><a href="#sources">Sources &amp; dates</a><a href="communities/">Community guides</a><a href="{{SOURCE_URL}}">Code</a></nav></header><main>
 <div class="cover">
   <div class="identity">
     <p class="eyebrow">Canadian school directory</p>
     <h1>{{TITLE}}</h1>
-    <p class="intro">Find and compare schools in Alberta, BC, New Brunswick, Nova Scotia, Ontario, PEI and Québec.</p>
+    <p class="intro">Find and compare schools in all ten provinces. Check the source date and what each directory covers.</p>
     {{COMMITMENTS}}
   </div>
   <a class="boundary" href="catchments/"><strong>Which school serves my address? →</strong>Explore elementary and secondary boundaries in Surrey and Vancouver.</a>
@@ -15,10 +15,11 @@
       <label>School, community, postal code or ID<input id="query" type="search" placeholder="Try Langley" autocomplete="off" enterkeyhint="go"></label>
       <label>Province<select id="province"><option>Loading coverage…</option></select></label>
     </div>
+    <p id="coverage-note" class="tip" hidden></p>
     <div class="jump"><button class="primary" id="jump" disabled>View results ↓</button><button id="reset">Clear filters</button></div>
     <div class="filters">
       <label>Exact community<select id="community"><option>All communities</option></select></label>
-      <label>School level<select id="kind"><option>All types</option></select></label>
+      <label>School type or level<select id="kind"><option>All types</option></select></label>
       <label>Language or program<select id="tag"><option>All programs</option></select></label>
     </div>
     <p class="tip">Searches run in this browser. Accents are optional.</p>

@@ -1,7 +1,7 @@
 {
   "id": "schoolcompass",
   "title": "SchoolCompass",
-  "description": "Find schools in Alberta, BC, New Brunswick, Nova Scotia, Ontario, PEI and Québec. Check attendance boundaries in Surrey and Vancouver.",
+  "description": "Find schools in all ten provinces. Compare directory entries and check attendance boundaries in Surrey and Vancouver.",
   "category": "places",
   "tags": [
     "schools",
@@ -14,7 +14,10 @@
     "Nova Scotia",
     "Prince Edward Island",
     "New Brunswick",
-    "Québec"
+    "Québec",
+    "Manitoba",
+    "Saskatchewan",
+    "Newfoundland and Labrador"
   ],
   "icon": "landmark",
   "url": "/schoolcompass/",
@@ -23,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Seven provincial directories, including New Brunswick public schools and Québec public school offices. Four dated catchment layers cover Surrey and Vancouver.",
+    "detail": "Ten provincial directories with different dates and coverage. Manitoba profiles rotate in batches. Saskatchewan uses a dated registry. Newfoundland and Labrador includes NLSchools and the French-language board. Four dated catchment layers cover Surrey and Vancouver.",
     "cadence": "Daily",
     "probes": [
       {

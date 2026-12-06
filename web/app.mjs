@@ -27,7 +27,7 @@ function card(r){
  if(r.operator)article.append(node('p','Board or operator · '+r.operator));
  if(r.phone)article.append(node('p','Telephone: '+r.phone));
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
- const links=node('div',undefined,'links');links.append(link('Official lookup',r.record_url||s.page));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
+ const links=node('div',undefined,'links');links.append(link(r.source_id==='sk-schools'?'Provincial registry (CSV)':'Official lookup',r.record_url||s.page));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
  if(r.province==='BC'&&config.id==='carehomeatlas')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
  const foot=node('div',undefined,'links');foot.append(link('Source & licence',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};save.dataset.school=r.id;save.setAttribute('aria-description',r.name);article.insertBefore(save,facts);article.append(foot);return article;
@@ -36,6 +36,15 @@ function controls(){return {query:$('#query').value,community:$('#community').va
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
  const id=++state.request,rows=filtered();
+ const province=$('#province').value;
+ const note=$('#coverage-note');
+ const sk=state.sources.find(s=>s.id==='sk-schools');
+ note.textContent=({
+   MB:'The index includes adult learning centres. Each result shows when its grades, programs and address were checked.',
+   SK:sk ? sk.edition+'. Community means mailing location. The registry includes summer and adult programs.' : '',
+   NL:'Search NLSchools and the French-language board together. Saint-Jean appears under St. John’s in the community list.'
+ })[province]||'';
+ note.hidden=!note.textContent;
  const focused=document.activeElement?.dataset?.school;
  $('#jump').disabled=false;
  $('#jump').textContent='View '+rows.length.toLocaleString()+(rows.length===1?' result ↓':' results ↓');
