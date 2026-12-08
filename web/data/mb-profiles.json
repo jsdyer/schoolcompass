@@ -265,7 +265,7 @@
   },
   "1035": {
     "address": "P.O. Box 190",
-    "checked": "2026-12-06T20:20:23+00:00",
+    "checked": "2026-12-08T12:16:26+00:00",
     "city": "St. Malo",
     "grades": "K to 8",
     "name": "École Saint-Malo School",
@@ -430,7 +430,7 @@
   },
   "1058": {
     "address": "Box 10",
-    "checked": "2026-12-06T20:20:20+00:00",
+    "checked": "2026-12-08T12:16:23+00:00",
     "city": "Easterville",
     "grades": "N to 12",
     "name": "Chemawawin School",
@@ -1959,7 +1959,7 @@
   },
   "1268": {
     "address": "Case Postale 182 7 Allarie Street S.",
-    "checked": "2026-12-06T20:20:28+00:00",
+    "checked": "2026-12-08T12:16:30+00:00",
     "city": "St. Eustache",
     "grades": "M to 6",
     "name": "École Saint-Eustache",
@@ -2003,7 +2003,7 @@
   },
   "1272": {
     "address": "300 Carpathia Road",
-    "checked": "2026-12-06T20:19:59+00:00",
+    "checked": "2026-12-08T12:16:12+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Carpathia School",
@@ -2410,7 +2410,7 @@
   },
   "1319": {
     "address": "Case Postale 240 310, Chemin Pembina Trail",
-    "checked": "2026-12-06T20:20:23+00:00",
+    "checked": "2026-12-08T12:16:26+00:00",
     "city": "Sainte-Agathe",
     "grades": "M to 8",
     "name": "École Sainte-Agathe",
@@ -2663,7 +2663,7 @@
   },
   "1350": {
     "address": "Case Postale 70 116, Avenue Chartier Est",
-    "checked": "2026-12-06T20:20:28+00:00",
+    "checked": "2026-12-08T12:16:31+00:00",
     "city": "Saint-Lazare",
     "grades": "N to 12",
     "name": "École Saint-Lazare",
@@ -2740,7 +2740,7 @@
   },
   "1361": {
     "address": "Box 219",
-    "checked": "2026-12-06T20:20:11+00:00",
+    "checked": "2026-12-08T12:16:17+00:00",
     "city": "Lac Du Bonnet",
     "grades": "K to 6",
     "name": "Centennial School",
@@ -3037,7 +3037,7 @@
   },
   "1399": {
     "address": "Case Postale 10 29, Baie Normandeau",
-    "checked": "2026-12-06T20:20:28+00:00",
+    "checked": "2026-12-08T12:16:31+00:00",
     "city": "La Broquerie",
     "grades": "M to 12",
     "name": "École Saint-Joachim",
@@ -3741,7 +3741,7 @@
   },
   "1483": {
     "address": "19 Centennial Avenue",
-    "checked": "2026-12-06T20:20:11+00:00",
+    "checked": "2026-12-08T12:16:17+00:00",
     "city": "Selkirk",
     "grades": "K to 5",
     "name": "Centennial School",
@@ -4753,7 +4753,7 @@
   },
   "1609": {
     "address": "167, Avenue St-Alphonse",
-    "checked": "2026-12-06T20:20:23+00:00",
+    "checked": "2026-12-08T12:16:27+00:00",
     "city": "Ste. Anne",
     "grades": "M to 8",
     "name": "École Sainte-Anne Immersion",
@@ -4841,7 +4841,7 @@
   },
   "1622": {
     "address": "900, Avenue Sainte-Thérèse",
-    "checked": "2026-12-06T20:20:23+00:00",
+    "checked": "2026-12-08T12:16:27+00:00",
     "city": "St. Norbert",
     "grades": "M to 8",
     "name": "École Saint-Norbert Immersion",
@@ -5050,7 +5050,7 @@
   },
   "1646": {
     "address": "1360 Redwood Avenue",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:19+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "École Secondaire Sisler High",
@@ -5952,7 +5952,7 @@
   },
   "1759": {
     "address": "155 Kingsway",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:20+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "École Secondaire Kelvin High School",
@@ -6128,7 +6128,7 @@
   },
   "1783": {
     "address": "795 Prince Rupert Avenue",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:20+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "École Salisbury Morse Place School",
@@ -6260,7 +6260,7 @@
   },
   "1800": {
     "address": "Box 1510",
-    "checked": "2026-12-06T20:19:59+00:00",
+    "checked": "2026-12-08T12:16:12+00:00",
     "city": "Carman",
     "grades": "6 to 12",
     "name": "Carman Collegiate",
@@ -6282,7 +6282,7 @@
   },
   "1805": {
     "address": "1400 Rothesay Street",
-    "checked": "2026-12-06T20:20:26+00:00",
+    "checked": "2026-12-08T12:16:28+00:00",
     "city": "Winnipeg",
     "grades": "6 to 8",
     "name": "Chief Peguis Middle School",
@@ -6645,7 +6645,7 @@
   },
   "1853": {
     "address": "275 Church Avenue",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:21+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Champlain School",
@@ -6821,7 +6821,7 @@
   },
   "1872": {
     "address": "Box 1510 156-2nd Street S.W.",
-    "checked": "2026-12-06T20:19:59+00:00",
+    "checked": "2026-12-08T12:16:13+00:00",
     "city": "Carman",
     "grades": "K to 5",
     "name": "Carman Elementary",
@@ -7162,7 +7162,7 @@
   },
   "1914": {
     "address": "1520 Chancellor Drive",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:21+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Chancellor Elementary",
@@ -7261,7 +7261,7 @@
   },
   "1934": {
     "address": "Box 40",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:22+00:00",
     "city": "Beulah",
     "grades": "N to 12",
     "name": "Chan Kagha Otina Dakota Wayawa Tipi Sch.",
@@ -7294,7 +7294,7 @@
   },
   "1937": {
     "address": "Valley River Reserve",
-    "checked": "2026-12-06T20:20:20+00:00",
+    "checked": "2026-12-08T12:16:24+00:00",
     "city": "Shortdale",
     "grades": "N to 8",
     "name": "Chief Clifford Lynxleg Anishinabe School",
@@ -7338,7 +7338,7 @@
   },
   "1948": {
     "address": "1240 - 10th Street",
-    "checked": "2026-12-06T20:20:26+00:00",
+    "checked": "2026-12-08T12:16:28+00:00",
     "city": "Brandon",
     "grades": "1 to 12",
     "name": "Child & Adolescent Treatment Centre",
@@ -7492,7 +7492,7 @@
   },
   "1965": {
     "address": "77 Chemin John Forsyth",
-    "checked": "2026-12-06T20:20:28+00:00",
+    "checked": "2026-12-08T12:16:32+00:00",
     "city": "Winnipeg",
     "grades": "M to 5",
     "name": "École Saint-Germain",
@@ -7536,7 +7536,7 @@
   },
   "1969": {
     "address": "Box 109",
-    "checked": "2026-12-06T20:20:20+00:00",
+    "checked": "2026-12-08T12:16:24+00:00",
     "city": "Koostatak",
     "grades": "N to 6",
     "name": "Charles Sinclair School",
@@ -7811,7 +7811,7 @@
   },
   "2003": {
     "address": "Box 179",
-    "checked": "2026-12-06T20:20:06+00:00",
+    "checked": "2026-12-08T12:16:14+00:00",
     "city": "Austin",
     "grades": "K to 12",
     "name": "Cascade Colony School",
@@ -7998,7 +7998,7 @@
   },
   "2038": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:20:26+00:00",
+    "checked": "2026-12-08T12:16:29+00:00",
     "city": "Split Lake",
     "grades": "K to 12",
     "name": "Chief Sam Cook Mahmuwee Education Centre",
@@ -8086,7 +8086,7 @@
   },
   "2050": {
     "address": "100 Salter Street",
-    "checked": "2026-12-06T20:20:26+00:00",
+    "checked": "2026-12-08T12:16:30+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Children Of The Earth High School",
@@ -8141,7 +8141,7 @@
   },
   "2055": {
     "address": "Box 419 810 Broadway Street",
-    "checked": "2026-12-06T20:19:59+00:00",
+    "checked": "2026-12-08T12:16:14+00:00",
     "city": "Cartwright",
     "grades": "12 to 12",
     "name": "Cartwright Community Independent Sch.",
@@ -8273,7 +8273,7 @@
   },
   "2072": {
     "address": "P.O. Box 419",
-    "checked": "2026-12-06T20:20:06+00:00",
+    "checked": "2026-12-08T12:16:15+00:00",
     "city": "Cartwright",
     "grades": "K to 11",
     "name": "Cartwright School",
@@ -8427,7 +8427,7 @@
   },
   "2090": {
     "address": "Box 307",
-    "checked": "2026-12-06T20:20:20+00:00",
+    "checked": "2026-12-08T12:16:25+00:00",
     "city": "Birch River",
     "grades": "N to 8",
     "name": "Chief Charles Thomas Audy Memorial Sch.",
@@ -8746,7 +8746,7 @@
   },
   "2126": {
     "address": "800 Salter Street",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:22+00:00",
     "city": "Winnipeg",
     "grades": "6 to 8",
     "name": "École Seven Oaks Middle School",
@@ -9549,7 +9549,7 @@
   },
   "2255": {
     "address": "1095, Chemin St. Anne",
-    "checked": "2026-12-06T20:20:11+00:00",
+    "checked": "2026-12-08T12:16:18+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Centre Scolaire Léo-Rémillard",
@@ -9593,7 +9593,7 @@
   },
   "2262": {
     "address": "585, Rue St- Jean-Baptiste",
-    "checked": "2026-12-06T20:20:11+00:00",
+    "checked": "2026-12-08T12:16:18+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Centre D'Éducation Des Adultes",
@@ -9648,7 +9648,7 @@
   },
   "2268": {
     "address": "1055 Wilkes Avenue",
-    "checked": "2026-12-06T20:20:06+00:00",
+    "checked": "2026-12-08T12:16:16+00:00",
     "city": "Winnipeg",
     "grades": "K to 6",
     "name": "Casa Montessori And Orff School",
@@ -10110,7 +10110,7 @@
   },
   "2318": {
     "address": "32033 Road 32e",
-    "checked": "2026-12-06T20:20:16+00:00",
+    "checked": "2026-12-08T12:16:23+00:00",
     "city": "Mitchell",
     "grades": "K to 12",
     "name": "Cgf Mitchell Academy",
@@ -10605,7 +10605,7 @@
   },
   "2365": {
     "address": "P.O. Box 190",
-    "checked": "2026-12-06T20:20:06+00:00",
+    "checked": "2026-12-08T12:16:16+00:00",
     "city": "Glenboro",
     "grades": "K to 12",
     "name": "Cedar Colony School",
