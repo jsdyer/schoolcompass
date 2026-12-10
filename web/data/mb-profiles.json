@@ -12,7 +12,7 @@
   },
   "1002": {
     "address": "1 Braintree Crescent",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:06+00:00",
     "city": "Winnipeg",
     "grades": "K to 12",
     "name": "Educational Support Services",
@@ -155,7 +155,7 @@
   },
   "1022": {
     "address": "340 Cockburn Street North",
-    "checked": "2026-12-06T20:21:57+00:00",
+    "checked": "2026-12-10T12:16:57+00:00",
     "city": "Winnipeg",
     "grades": "N to 8",
     "name": "Earl Grey School",
@@ -826,7 +826,7 @@
   },
   "1107": {
     "address": "Plum Coulee Unit Box 108",
-    "checked": "2026-12-06T20:22:02+00:00",
+    "checked": "2026-12-10T12:17:01+00:00",
     "city": "Plum Coulee",
     "grades": "K to 12",
     "name": "Edelweiss School",
@@ -1112,7 +1112,7 @@
   },
   "1142": {
     "address": "201 River Road",
-    "checked": "2026-12-06T20:22:14+00:00",
+    "checked": "2026-12-10T12:17:10+00:00",
     "city": "Portage La Prairie",
     "grades": "M to 8",
     "name": "École Arthur Meighen",
@@ -1123,7 +1123,7 @@
   },
   "1144": {
     "address": "604, Rue Day",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:06+00:00",
     "city": "Winnipeg",
     "grades": "M to 5",
     "name": "École Centrale",
@@ -1211,7 +1211,7 @@
   },
   "1157": {
     "address": "Box 1450",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:52+00:00",
     "city": "Carman",
     "grades": "K to 12",
     "name": "Dufferin Christian School",
@@ -1497,7 +1497,7 @@
   },
   "1198": {
     "address": "160 Elmdale Street",
-    "checked": "2026-12-06T20:22:14+00:00",
+    "checked": "2026-12-10T12:17:11+00:00",
     "city": "Steinbach",
     "grades": "K to 4",
     "name": "Elmdale School",
@@ -1794,7 +1794,7 @@
   },
   "1240": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:22:02+00:00",
+    "checked": "2026-12-10T12:17:02+00:00",
     "city": "Ebb And Flow",
     "grades": "N to 12",
     "name": "Ebb And Flow School",
@@ -2146,7 +2146,7 @@
   },
   "1289": {
     "address": "Box 40",
-    "checked": "2026-12-06T20:22:14+00:00",
+    "checked": "2026-12-10T12:17:11+00:00",
     "city": "Elm Creek",
     "grades": "K to 12",
     "name": "Elm Creek School",
@@ -2245,7 +2245,7 @@
   },
   "1300": {
     "address": "Box 1170 53-3rd Avenue",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:53+00:00",
     "city": "Gimli",
     "grades": "K to 6",
     "name": "Dr. George Johnson Middle School",
@@ -2509,7 +2509,7 @@
   },
   "1332": {
     "address": "425 John Forsyth Road",
-    "checked": "2026-12-06T20:22:03+00:00",
+    "checked": "2026-12-10T12:17:04+00:00",
     "city": "Winnipeg",
     "grades": "M to 8",
     "name": "École Christine-Lespérance",
@@ -2784,7 +2784,7 @@
   },
   "1367": {
     "address": "3950 Raleigh Street",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:07+00:00",
     "city": "East St. Paul",
     "grades": "K to 5",
     "name": "École Birds Hill School",
@@ -2828,7 +2828,7 @@
   },
   "1371": {
     "address": "540 - 18th Street",
-    "checked": "2026-12-06T20:21:57+00:00",
+    "checked": "2026-12-10T12:16:57+00:00",
     "city": "Brandon",
     "grades": "K to 8",
     "name": "Earl Oxford School",
@@ -3334,7 +3334,7 @@
   },
   "1432": {
     "address": "175, Chemin Winston",
-    "checked": "2026-12-06T20:22:14+00:00",
+    "checked": "2026-12-10T12:17:12+00:00",
     "city": "Winnipeg",
     "grades": "M to 5",
     "name": "École Assiniboine",
@@ -3686,7 +3686,7 @@
   },
   "1476": {
     "address": "Box 310",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:08+00:00",
     "city": "Elkhorn",
     "grades": "K to 12",
     "name": "Elkhorn School",
@@ -3928,7 +3928,7 @@
   },
   "1511": {
     "address": "530, Chemin Dieppe",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:53+00:00",
     "city": "Winnipeg",
     "grades": "M to 4",
     "name": "École Dieppe",
@@ -4742,7 +4742,7 @@
   },
   "1608": {
     "address": "888, Avenue Crane",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:54+00:00",
     "city": "Winnipeg",
     "grades": "M to 4",
     "name": "École Crane",
@@ -5996,7 +5996,7 @@
   },
   "1767": {
     "address": "545 Alexander Avenue",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:54+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Dufferin School",
@@ -6161,7 +6161,7 @@
   },
   "1788": {
     "address": "Box 123",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:55+00:00",
     "city": "Duck Bay",
     "grades": "N to 9",
     "name": "Duck Bay School",
@@ -6799,7 +6799,7 @@
   },
   "1870": {
     "address": "Case Postale 490 377, Rue Sabourin",
-    "checked": "2026-12-06T20:21:58+00:00",
+    "checked": "2026-12-10T12:17:00+00:00",
     "city": "Saint-Pierre-Jolys",
     "grades": "M to 12",
     "name": "École Communautaire Réal-Bérard",
@@ -7019,7 +7019,7 @@
   },
   "1896": {
     "address": "505 Oakdale Drive",
-    "checked": "2026-12-06T20:22:03+00:00",
+    "checked": "2026-12-10T12:17:04+00:00",
     "city": "Winnipeg",
     "grades": "5 to 8",
     "name": "École Charleswood School",
@@ -7096,7 +7096,7 @@
   },
   "1904": {
     "address": "Box 338",
-    "checked": "2026-12-06T20:21:57+00:00",
+    "checked": "2026-12-10T12:16:58+00:00",
     "city": "Churchill",
     "grades": "N to 12",
     "name": "Duke Of Marlborough School",
@@ -7305,7 +7305,7 @@
   },
   "1940": {
     "address": "525, Avenue Belmont",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:08+00:00",
     "city": "Winnipeg",
     "grades": "M to 5",
     "name": "École Belmont",
@@ -7866,7 +7866,7 @@
   },
   "2019": {
     "address": "25 Anglia Avenue",
-    "checked": "2026-12-06T20:21:58+00:00",
+    "checked": "2026-12-10T12:17:00+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "École Constable Edward Finney School",
@@ -8306,7 +8306,7 @@
   },
   "2078": {
     "address": "Case Postale 900 81, Chem. Des Anc. Combattants",
-    "checked": "2026-12-06T20:22:03+00:00",
+    "checked": "2026-12-10T12:17:05+00:00",
     "city": "Saint-Laurent",
     "grades": "M to 12",
     "name": "École Communautaire Aurèle-Lemoine",
@@ -8361,7 +8361,7 @@
   },
   "2083": {
     "address": "516a, Avenue Stanley",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:09+00:00",
     "city": "Selkirk",
     "grades": "M to 5",
     "name": "École Bonaventure",
@@ -8438,7 +8438,7 @@
   },
   "2091": {
     "address": "Case Postale 159 14, Baie Caron",
-    "checked": "2026-12-06T20:21:57+00:00",
+    "checked": "2026-12-10T12:16:59+00:00",
     "city": "Saint-Georges",
     "grades": "N to 12",
     "name": "École Communautaire Saint-Georges",
@@ -8889,7 +8889,7 @@
   },
   "2147": {
     "address": "Case Postale 147 108, Avenue Bériault",
-    "checked": "2026-12-06T20:22:03+00:00",
+    "checked": "2026-12-10T12:17:05+00:00",
     "city": "Saint-Claude",
     "grades": "N to 12",
     "name": "École Communautaire Gilbert-Rosset",
@@ -8911,7 +8911,7 @@
   },
   "2150": {
     "address": "Box 1 R.R. #1, Grp 15",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:09+00:00",
     "city": "Austin",
     "grades": "K to 12",
     "name": "Edrans Christian School",
@@ -9560,7 +9560,7 @@
   },
   "2256": {
     "address": "Box 310 1140 Strathcona Road",
-    "checked": "2026-12-06T20:22:02+00:00",
+    "checked": "2026-12-10T12:17:03+00:00",
     "city": "East Selkirk",
     "grades": "5 to 8",
     "name": "East Selkirk Middle School",
@@ -9571,7 +9571,7 @@
   },
   "2259": {
     "address": "1874 Main Street",
-    "checked": "2026-12-06T20:22:02+00:00",
+    "checked": "2026-12-10T12:17:03+00:00",
     "city": "Winnipeg",
     "grades": "6 to 8",
     "name": "Edmund Partridge Community School",
@@ -9637,7 +9637,7 @@
   },
   "2267": {
     "address": "Case Postale 1223,Station Main 271, Chemin Weir",
-    "checked": "2026-12-06T20:21:58+00:00",
+    "checked": "2026-12-10T12:17:01+00:00",
     "city": "Thompson",
     "grades": "M to 12",
     "name": "École Communautaire La Voie Du Nord",
@@ -10044,7 +10044,7 @@
   },
   "2312": {
     "address": "Box 56 #3 Pr 248 South",
-    "checked": "2026-12-06T20:21:57+00:00",
+    "checked": "2026-12-10T12:16:59+00:00",
     "city": "Elie",
     "grades": "K to 12",
     "name": "Eagle Creek Colony School",
@@ -10374,7 +10374,7 @@
   },
   "2344": {
     "address": "27149 Rd 52 North",
-    "checked": "2026-12-06T20:22:08+00:00",
+    "checked": "2026-12-10T12:17:10+00:00",
     "city": "Lorette",
     "grades": "K to 8",
     "name": "Education For Life (Efl) Academy",
@@ -10451,7 +10451,7 @@
   },
   "2351": {
     "address": "1079 Parkhill Drive",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:56+00:00",
     "city": "Morden",
     "grades": "K to 8",
     "name": "École Discovery Trails",
@@ -10572,7 +10572,7 @@
   },
   "2362": {
     "address": "1263, Chemin Dawson",
-    "checked": "2026-12-06T20:21:51+00:00",
+    "checked": "2026-12-10T12:16:56+00:00",
     "city": "Lorette",
     "grades": "7 to 8",
     "name": "École Dsfm Saint-Boniface",
