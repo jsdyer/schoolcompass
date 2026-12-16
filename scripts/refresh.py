@@ -1,6 +1,7 @@
 """Retrieve reviewed public sources, validate complete captures, then replace atomically."""
 import csv,io,json,hashlib,re,time,zipfile,ssl
 from urllib.error import URLError
+from http.client import IncompleteRead
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -124,8 +125,36 @@ def parse(s,b):
  else:raise ValueError('Unreviewed parser: '+kind)
  return out
 
+BOARD_PAGE='https://csfp.nl.ca/wp-json/wp/v2/pages/4859'
+
+def retrieve_board(s,meta):
+ # Both views must supply the full map and linked directory independently.
+ def complete(raw):
+  rows=parse(s,raw)
+  if len(rows)<s['minimum']:raise ValueError('Incomplete French school directory')
+  return rows
+ url=s['url']
+ try:
+  raw,headers=fetch(url)
+  rows=complete(raw)
+ except (ValueError,OSError,IncompleteRead) as exc:
+  print(f'::warning::French school directory HTML unavailable or incomplete ({type(exc).__name__}). Checking the board’s published JSON page.')
+  url=BOARD_PAGE
+  raw,headers=fetch(url)
+  page=json.loads(raw)
+  if (page.get('id')!=4859 or page.get('link')!=s['url'] or page.get('slug')!='nos-ecoles'
+      or page.get('status')!='publish' or page.get('type')!='page'
+      or page.get('content',{}).get('protected') is not False):
+   raise ValueError('Unexpected French school board page')
+  rows=complete(page['content']['rendered'].encode('utf-8'))
+ meta.update(download_url=url,http_last_modified=headers.get('Last-Modified'),
+             retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+             sha256=hashlib.sha256(raw).hexdigest())
+ return rows,meta
+
 def retrieve(s,profiles=None):
  meta=dict(s);meta.pop('minimum',None)
+ if s['kind']=='fr_school':return retrieve_board(s,meta)
  if s['kind'] in ('ns_school','pe_school','nb_school'):
   get={'nb_school':retrieve_nb,'ns_school':retrieve_nova_scotia,'pe_school':retrieve_pei}[s['kind']]
   raw,source_fields=get(s,fetch)

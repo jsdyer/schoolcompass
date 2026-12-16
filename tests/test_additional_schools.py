@@ -83,6 +83,36 @@ class Directories(unittest.TestCase):
         self.assertEqual(row['url'],'https://csfp.nl.ca/nord/')
         with self.assertRaises(ValueError):list(francophone(raw.replace(b'/nord/',b'/wrong/link/')))
 
+    def test_french_board_alternate_must_be_the_same_complete_published_page(self):
+        import hashlib, json
+        from unittest.mock import patch
+        from refresh import retrieve, BOARD_PAGE
+        source = dict(id='nl-fr-schools',kind='fr_school',minimum=2,url='https://csfp.nl.ca/nos-ecoles/')
+        one = ('<h3 class="ekit-hotspot-title">École Nord</h3><div><p>Saint-Jean</p><p>M-4e</p></div>'
+               '<h3 class="elementor-heading-title elementor-size-default">École Nord</h3><a href="https://csfp.nl.ca/nord/">Site web</a>')
+        full = one + one.replace('Nord','Sud').replace('/nord/','/sud/')
+        doc = dict(id=4859,link=source['url'],slug='nos-ecoles',type='page',status='publish',
+                   content=dict(protected=False,rendered=full))
+        alternate = json.dumps(doc).encode()
+        with patch('refresh.fetch', return_value=(full.encode(),{})) as get:
+            expected,meta = retrieve(source)
+            get.assert_called_once_with(source['url'])
+            self.assertEqual(meta['download_url'],source['url'])
+        for missing in [(b'<html></html>',{}), (one.encode(),{}), TimeoutError()]:
+            with patch('refresh.fetch',side_effect=[missing,(alternate,{})]):
+                rows,meta=retrieve(source)
+                self.assertEqual(rows,expected)
+                self.assertEqual(meta['download_url'],BOARD_PAGE)
+                self.assertEqual(meta['sha256'],hashlib.sha256(alternate).hexdigest())
+        for change in [dict(id=4),dict(status='draft'),dict(link='https://example.org/'),
+                       dict(content=dict(protected=True,rendered=full)),
+                       dict(content=dict(protected=False,rendered=one)),
+                       dict(content=dict(protected=False,rendered=one+one)),
+                       dict(content=dict(protected=False,rendered=full.replace('M-4e','')))]:
+            bad=json.dumps(doc|change).encode()
+            with patch('refresh.fetch',side_effect=[(b'',{}),(bad,{})]), self.assertRaises(ValueError):
+                retrieve(source)
+
     def test_tls_retry_is_scoped_and_rejects_unreviewed_issuer(self):
         import io,ssl
         from unittest.mock import patch

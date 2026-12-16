@@ -51,6 +51,8 @@ python3 scripts/build.py
 
 The BC CSV and Ontario workbook must match the exact file sizes in their provincial catalogues. The importer rejects a missing or ambiguous source ID and any length mismatch before reading school rows.
 
+If the French-language board’s directory in Newfoundland and Labrador is incomplete or unavailable, the collector checks the [board’s published JSON version of the same directory](https://csfp.nl.ca/wp-json/wp/v2/pages/4859). The URL and file hash identify the response used. Both formats must supply all school names, links, communities and grades. The refresh stops if neither passes.
+
 The build is offline and uses `web/data/latest.json` and `web/data/catchments.json`. `pages.yml` imports daily and on main pushes or manual dispatch, validates completeness and checks count drops before replacing the capture. Any source failure stops publication; the last successful deployment retains its original dates. A successful refresh records the validated normalized snapshot with the GitHub Actions bot identity. Git history retains older captures; builds derive coverage from the chosen capture rather than the present source list.
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.

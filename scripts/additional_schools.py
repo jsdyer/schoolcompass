@@ -118,7 +118,9 @@ def francophone(raw):
     for card in re.split(r'<h3 class="elementor-heading-title elementor-size-default">',page)[1:]:
         name = plain(card.split('</h3>',1)[0])
         match = re.search(r'href="https://csfp\.nl\.ca/([a-z0-9-]+)/"',card)
-        if name.startswith('École ') and match:
+        if name.startswith('École '):
+            if not match or name in links or match[1] in links.values():
+                raise ValueError('Missing or duplicate French school link')
             links[name] = match[1]
     seen = set()
     for card in page.split('<h3 class="ekit-hotspot-title">')[1:]:
@@ -128,11 +130,13 @@ def francophone(raw):
             raise ValueError('Review the French school board directory')
         seen.add(name)
         place, grades = map(plain,parts[:2])
+        if not place or not grades:
+            raise ValueError('Missing French school location or grades')
         city = "St. John's" if place=='Saint-Jean' else place
         yield dict(key=links[name], name=name, province='NL', city=city,
                    kind='French-language school', operator='Conseil scolaire francophone provincial',
                    aliases=name+' · Saint-Jean' if city!=place else '',
                    programs=['French first language'], url='https://csfp.nl.ca/'+links[name]+'/',
                    details={'Community as published':place,'Grades as published':grades})
-    if seen!=set(links):
+    if not seen or seen!=set(links):
         raise ValueError('French school map and directory disagree')
