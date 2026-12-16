@@ -342,7 +342,7 @@
   },
   "1047": {
     "address": "210-720 Broadway Avenue",
-    "checked": "2026-12-06T20:27:13+00:00",
+    "checked": "2026-12-16T23:42:13+00:00",
     "city": "Winnipeg",
     "grades": "00 to 00",
     "name": "M.A.C.L.D.",
@@ -441,7 +441,7 @@
   },
   "1059": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:27:32+00:00",
+    "checked": "2026-12-16T23:42:29+00:00",
     "city": "Sprague",
     "grades": "K to 12",
     "name": "Ross L. Gray School",
@@ -2157,7 +2157,7 @@
   },
   "1290": {
     "address": "Box 56 #3 Pr 248 South",
-    "checked": "2026-12-06T20:27:31+00:00",
+    "checked": "2026-12-16T23:42:27+00:00",
     "city": "Elie",
     "grades": "K to 12",
     "name": "Maple Creek School",
@@ -2432,7 +2432,7 @@
   },
   "1323": {
     "address": "212 - 1st Street N.E.",
-    "checked": "2026-12-06T20:27:17+00:00",
+    "checked": "2026-12-16T23:42:17+00:00",
     "city": "Dauphin",
     "grades": "6 to 8",
     "name": "Mackenzie Middle School",
@@ -2619,7 +2619,7 @@
   },
   "1344": {
     "address": "Box 33",
-    "checked": "2026-12-06T20:27:32+00:00",
+    "checked": "2026-12-16T23:42:30+00:00",
     "city": "Rosenfeld",
     "grades": "K to 6",
     "name": "Rosenfeld Elementary",
@@ -2630,7 +2630,7 @@
   },
   "1346": {
     "address": "28 E Pr 221",
-    "checked": "2026-12-06T20:27:27+00:00",
+    "checked": "2026-12-16T23:42:25+00:00",
     "city": "Rosser",
     "grades": "K to 4",
     "name": "Rosser School",
@@ -2839,7 +2839,7 @@
   },
   "1372": {
     "address": "Box 40",
-    "checked": "2026-12-06T20:27:31+00:00",
+    "checked": "2026-12-16T23:42:28+00:00",
     "city": "Lauder",
     "grades": "K to 8",
     "name": "Maple Grove Colony School",
@@ -3477,7 +3477,7 @@
   },
   "1447": {
     "address": "Box 10 151 Fox Street North",
-    "checked": "2026-12-06T20:27:13+00:00",
+    "checked": "2026-12-16T23:42:13+00:00",
     "city": "Macgregor",
     "grades": "K to 8",
     "name": "Macgregor Elementary",
@@ -3598,7 +3598,7 @@
   },
   "1465": {
     "address": "Box 160 150 Fox Street North",
-    "checked": "2026-12-06T20:27:13+00:00",
+    "checked": "2026-12-16T23:42:14+00:00",
     "city": "Macgregor",
     "grades": "9 to 12",
     "name": "Macgregor Collegiate",
@@ -3664,7 +3664,7 @@
   },
   "1472": {
     "address": "450 Laxdal Road",
-    "checked": "2026-12-06T20:27:27+00:00",
+    "checked": "2026-12-16T23:42:26+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Royal School",
@@ -3884,7 +3884,7 @@
   },
   "1503": {
     "address": "Box 1610",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:19+00:00",
     "city": "Pine Falls",
     "grades": "4 to 8",
     "name": "Sagkeeng Consolidated School",
@@ -4082,7 +4082,7 @@
   },
   "1529": {
     "address": "Box 1610",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:20+00:00",
     "city": "Pine Falls",
     "grades": "9 to 12",
     "name": "Sagkeeng Anicinabe High School",
@@ -4225,7 +4225,7 @@
   },
   "1546": {
     "address": "Box 370",
-    "checked": "2026-12-06T20:27:32+00:00",
+    "checked": "2026-12-16T23:42:30+00:00",
     "city": "Rossburn",
     "grades": "9 to 12",
     "name": "Rossburn Collegiate",
@@ -4434,7 +4434,7 @@
   },
   "1570": {
     "address": "242 Stradford Street",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:20+00:00",
     "city": "Winnipeg",
     "grades": "N to 12",
     "name": "Manitoba School For The Deaf",
@@ -4511,7 +4511,7 @@
   },
   "1579": {
     "address": "Box 70",
-    "checked": "2026-12-06T20:27:32+00:00",
+    "checked": "2026-12-16T23:42:31+00:00",
     "city": "Rosenort",
     "grades": "K to 12",
     "name": "Rosenort School",
@@ -4588,7 +4588,7 @@
   },
   "1591": {
     "address": "Box 66",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:21+00:00",
     "city": "Manitou",
     "grades": "K to 6",
     "name": "Manitou Elementary",
@@ -5028,7 +5028,7 @@
   },
   "1644": {
     "address": "Box 250 Cypress River Colony",
-    "checked": "2026-12-06T20:27:15+00:00",
+    "checked": "2026-12-16T23:42:15+00:00",
     "city": "Cypress River",
     "grades": "K to 12",
     "name": "Sandy Bank School",
@@ -5204,7 +5204,7 @@
   },
   "1668": {
     "address": "Box 103",
-    "checked": "2026-12-06T20:27:26+00:00",
+    "checked": "2026-12-16T23:42:23+00:00",
     "city": "God'S River",
     "grades": "N to 12",
     "name": "Manto Sipi Cree Nation School",
@@ -5677,7 +5677,7 @@
   },
   "1727": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:27:17+00:00",
+    "checked": "2026-12-16T23:42:17+00:00",
     "city": "Russell",
     "grades": "K to 12",
     "name": "Major Pratt School",
@@ -5754,7 +5754,7 @@
   },
   "1736": {
     "address": "9 Terrace Avenue",
-    "checked": "2026-12-06T20:27:27+00:00",
+    "checked": "2026-12-16T23:42:26+00:00",
     "city": "Flin Flon",
     "grades": "K to 8",
     "name": "Ruth Betts Community School",
@@ -5776,7 +5776,7 @@
   },
   "1740": {
     "address": "251 Mcivor Avenue",
-    "checked": "2026-12-06T20:27:31+00:00",
+    "checked": "2026-12-16T23:42:28+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Maple Leaf School",
@@ -6249,7 +6249,7 @@
   },
   "1799": {
     "address": "430 Morris Avenue",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:21+00:00",
     "city": "Selkirk",
     "grades": "K to 5",
     "name": "Ruth Hooker School",
@@ -6403,7 +6403,7 @@
   },
   "1822": {
     "address": "320 Mountain Avenue",
-    "checked": "2026-12-06T20:27:13+00:00",
+    "checked": "2026-12-16T23:42:14+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Machray School",
@@ -6436,7 +6436,7 @@
   },
   "1827": {
     "address": "Box 160",
-    "checked": "2026-12-06T20:27:27+00:00",
+    "checked": "2026-12-16T23:42:27+00:00",
     "city": "Rossburn",
     "grades": "K to 8",
     "name": "Rossburn Elementary",
@@ -7140,7 +7140,7 @@
   },
   "1911": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:27:15+00:00",
+    "checked": "2026-12-16T23:42:15+00:00",
     "city": "Bissett",
     "grades": "N to 2",
     "name": "San Antonio School",
@@ -7184,7 +7184,7 @@
   },
   "1919": {
     "address": "225 - 12th Street",
-    "checked": "2026-12-06T20:27:31+00:00",
+    "checked": "2026-12-16T23:42:29+00:00",
     "city": "Morden",
     "grades": "K to 4",
     "name": "Maple Leaf Elementary School",
@@ -7272,7 +7272,7 @@
   },
   "1935": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:27:17+00:00",
+    "checked": "2026-12-16T23:42:18+00:00",
     "city": "Edwin",
     "grades": "N to 12",
     "name": "Mahpiya Hdega School",
@@ -7404,7 +7404,7 @@
   },
   "1956": {
     "address": "130 Henlow Bay",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:22+00:00",
     "city": "Winnipeg",
     "grades": "11 to 12",
     "name": "Manitoba Institute Of Trades And Tech.",
@@ -7481,7 +7481,7 @@
   },
   "1964": {
     "address": "192 Burland Avenue",
-    "checked": "2026-12-06T20:27:15+00:00",
+    "checked": "2026-12-16T23:42:16+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Samuel Burland School",
@@ -7580,7 +7580,7 @@
   },
   "1973": {
     "address": "Box 319",
-    "checked": "2026-12-06T20:27:15+00:00",
+    "checked": "2026-12-16T23:42:16+00:00",
     "city": "Pukatawagan",
     "grades": "N to 12",
     "name": "Sakastew School",
@@ -8328,7 +8328,7 @@
   },
   "2080": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:27:26+00:00",
+    "checked": "2026-12-16T23:42:23+00:00",
     "city": "God'S Lake Narrows",
     "grades": "N to 12",
     "name": "Mantou Sakahigan Kiskinamakewikamik",
@@ -8383,7 +8383,7 @@
   },
   "2085": {
     "address": "115 Green Street",
-    "checked": "2026-12-06T20:27:26+00:00",
+    "checked": "2026-12-16T23:42:24+00:00",
     "city": "Flin Flon",
     "grades": "9 to 12",
     "name": "Many Faces Education Centre",
@@ -8856,7 +8856,7 @@
   },
   "2143": {
     "address": "Box 7",
-    "checked": "2026-12-06T20:27:17+00:00",
+    "checked": "2026-12-16T23:42:18+00:00",
     "city": "Warren",
     "grades": "K to 12",
     "name": "Mallard School",
@@ -9516,7 +9516,7 @@
   },
   "2249": {
     "address": "115 Green Street",
-    "checked": "2026-12-06T20:27:26+00:00",
+    "checked": "2026-12-16T23:42:25+00:00",
     "city": "Flin Flon",
     "grades": "9 to 12",
     "name": "Many Faces Education Centre Alc",
@@ -10022,7 +10022,7 @@
   },
   "2310": {
     "address": "315 Sage Creek Blvd",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:22+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Sage Creek School",
@@ -10264,7 +10264,7 @@
   },
   "2333": {
     "address": "2574 Portage Avenue",
-    "checked": "2026-12-06T20:27:21+00:00",
+    "checked": "2026-12-16T23:42:23+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Manitoba Remote Learning Support Centre",
