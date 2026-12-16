@@ -8,6 +8,25 @@ from refresh import parse,validate,base
 from build import build,slug
 
 class DirectoryTests(unittest.TestCase):
+ def test_provincial_download_must_match_the_selected_resource(self):
+  from unittest.mock import patch
+  import refresh
+  full=b'ID,School\n001,Alpha\n002,Beta\n'
+  selected={'id':'right','url':'https://example.ca/file','size':len(full)}
+  def run(resources,body):
+   metadata=json.dumps({'result':{'resources':resources}}).encode()
+   with patch.object(refresh,'fetch',side_effect=[(metadata,{}),(body,{})]):
+    return refresh.retrieve(source)
+  for kind in ('bc_school','on_school'):
+   source={'id':'schools','kind':kind,'resource_id':'right','api':'https://example.ca/api','licence':'open'}
+   for resources,body in [([],full),([selected,selected],full),([dict(selected,size=None)],full),
+                          ([selected],full[:-9]),([selected],full+b'X')]:
+    with self.assertRaises(ValueError),patch.object(refresh,'parse',side_effect=AssertionError):
+     run(resources,body)
+   with patch.object(refresh,'parse',return_value=[]) as parser:
+    run([dict(selected,id='other',size=1),selected],full)
+    parser.assert_called_once_with(source,full)
+
  def test_captured_data_has_unique_ids_and_valid_provenance(self):
   c=json.loads((ROOT/'web/data/latest.json').read_text());cfg=json.loads((ROOT/'config.json').read_text());validate(c['records'],c['sources'],cfg);self.assertTrue(all(s['retrieved_at'] for s in c['sources']))
  def test_drop_is_rejected_before_replacement(self):

@@ -134,7 +134,11 @@ def retrieve(s,profiles=None):
   meta['sha256']=hashlib.sha256(raw).hexdigest()
   return parse(s,raw),meta
  if s.get('api'):
-  d=json.loads(fetch(s['api'])[0])['result'];r=next(x for x in d['resources'] if x['id']==s['resource_id']);url=r['url'];meta['resource_modified']=r.get('last_modified');meta['licence']=d.get('license_title') or s['licence']
+  d=json.loads(fetch(s['api'])[0])['result']
+  candidates=[x for x in d['resources'] if x['id']==s['resource_id']]
+  if len(candidates)!=1:raise ValueError('Missing or ambiguous school directory resource')
+  resource=candidates[0]
+  url=resource['url'];meta['resource_modified']=resource.get('last_modified');meta['licence']=d.get('license_title') or s['licence']
  elif s['kind']=='on_care':
   params={'f':'json','where':"SERVICE_TYPE IN ('Long-Term Care Home','Licensed Retirement Home')",'outFields':'*','returnGeometry':'true','outSR':4326,'orderByFields':'OBJECTID','resultRecordCount':1000}
   features=[];offset=0
@@ -150,7 +154,13 @@ def retrieve(s,profiles=None):
   b=json.dumps({'features':features}).encode();meta['download_url']=s['url']+'/query?'+urlencode(dict(params,resultOffset=0));meta['source_modified']=None
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
- b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
+ b,h=fetch(url)
+ if s.get('api') and s['kind'] in ('bc_school','on_school'):
+  # Both CKAN entries specify the byte count of the actual CSV or XLSX.
+  size=resource.get('size')
+  if type(size) is not int or size<=0 or len(b)!=size:
+   raise ValueError('File size differs from the published school directory: '+s['id'])
+ meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
  if s['kind']=='mb_school':
