@@ -166,7 +166,7 @@
   },
   "1023": {
     "address": "Box 148",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:01+00:00",
     "city": "Langruth",
     "grades": "K to 8",
     "name": "Langruth Elementary",
@@ -386,7 +386,7 @@
   },
   "1053": {
     "address": "Box 56 #3 Pr 248 South",
-    "checked": "2026-12-06T20:26:19+00:00",
+    "checked": "2026-12-16T04:44:59+00:00",
     "city": "Elie",
     "grades": "K to 12",
     "name": "Lakeside Colony School",
@@ -496,7 +496,7 @@
   },
   "1066": {
     "address": "Box 149",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:02+00:00",
     "city": "Elgin",
     "grades": "K to 12",
     "name": "Souris River Colony School",
@@ -1024,7 +1024,7 @@
   },
   "1129": {
     "address": "Box 40",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:02+00:00",
     "city": "Landmark",
     "grades": "7 to 12",
     "name": "Landmark Collegiate",
@@ -1585,7 +1585,7 @@
   },
   "1216": {
     "address": "Box 5050",
-    "checked": "2026-12-06T20:26:44+00:00",
+    "checked": "2026-12-16T04:45:15+00:00",
     "city": "Gypsumville",
     "grades": "N to 10",
     "name": "Little Saskatchewan School",
@@ -1849,7 +1849,7 @@
   },
   "1250": {
     "address": "Box 639",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:03+00:00",
     "city": "Souris",
     "grades": "K to 12",
     "name": "Souris School",
@@ -2102,7 +2102,7 @@
   },
   "1283": {
     "address": "Clearwater Colony Box 103",
-    "checked": "2026-12-06T20:26:35+00:00",
+    "checked": "2026-12-16T04:45:09+00:00",
     "city": "Balmoral",
     "grades": "K to 12",
     "name": "Lightly School",
@@ -2278,7 +2278,7 @@
   },
   "1303": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:26:19+00:00",
+    "checked": "2026-12-16T04:44:59+00:00",
     "city": "Crane River",
     "grades": "N to 8",
     "name": "Lakefront School",
@@ -2322,7 +2322,7 @@
   },
   "1307": {
     "address": "3180 Mcbey Avenue",
-    "checked": "2026-12-06T20:26:35+00:00",
+    "checked": "2026-12-16T04:45:10+00:00",
     "city": "Winnipeg",
     "grades": "6 to 8",
     "name": "Lincoln Middle School",
@@ -3191,7 +3191,7 @@
   },
   "1418": {
     "address": "511 Clifton Street",
-    "checked": "2026-12-06T20:26:44+00:00",
+    "checked": "2026-12-16T04:45:16+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Little Bluestem School",
@@ -3499,7 +3499,7 @@
   },
   "1452": {
     "address": "266 Linwood Street",
-    "checked": "2026-12-06T20:26:39+00:00",
+    "checked": "2026-12-16T04:45:11+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Linwood School",
@@ -3763,7 +3763,7 @@
   },
   "1486": {
     "address": "701 First Street S.E.",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:05+00:00",
     "city": "Dauphin",
     "grades": "K to 5",
     "name": "Smith-Jackson School",
@@ -3785,7 +3785,7 @@
   },
   "1489": {
     "address": "Box 99",
-    "checked": "2026-12-06T20:26:40+00:00",
+    "checked": "2026-12-16T04:45:13+00:00",
     "city": "Griswold",
     "grades": "N to 12",
     "name": "Sioux Valley School",
@@ -4445,7 +4445,7 @@
   },
   "1571": {
     "address": "505 St. Anne'S Road",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:06+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Lavallee School",
@@ -4577,7 +4577,7 @@
   },
   "1590": {
     "address": "Box 550",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:03+00:00",
     "city": "Grunthal",
     "grades": "K to 6",
     "name": "South Oaks Elementary",
@@ -4632,7 +4632,7 @@
   },
   "1597": {
     "address": "55 Kay Crescent",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:04+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Lakewood School",
@@ -4896,7 +4896,7 @@
   },
   "1631": {
     "address": "49 Silver Birch Drive",
-    "checked": "2026-12-06T20:26:39+00:00",
+    "checked": "2026-12-16T04:45:12+00:00",
     "city": "Brandon",
     "grades": "K to 8",
     "name": "Linden Lanes School",
@@ -5930,7 +5930,7 @@
   },
   "1757": {
     "address": "Box 69",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:04+00:00",
     "city": "High Bluff",
     "grades": "K to 12",
     "name": "Sommerfeld Colony School",
@@ -6326,7 +6326,7 @@
   },
   "1811": {
     "address": "Box 670",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:06+00:00",
     "city": "Leaf Rapids",
     "grades": "N to 12",
     "name": "Leaf Rapids Education Centre",
@@ -6337,7 +6337,7 @@
   },
   "1812": {
     "address": "960 Wolseley Avenue",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:07+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Laura Secord School",
@@ -7547,7 +7547,7 @@
   },
   "1970": {
     "address": "Box 140",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:07+00:00",
     "city": "Dallas",
     "grades": "N to 12",
     "name": "Lawrence Sinclair Memorial School",
@@ -7646,7 +7646,7 @@
   },
   "1981": {
     "address": "877 Wilkes Avenue",
-    "checked": "2026-12-06T20:26:39+00:00",
+    "checked": "2026-12-16T04:45:12+00:00",
     "city": "Winnipeg",
     "grades": "K to 12",
     "name": "Linden Christian School",
@@ -7767,7 +7767,7 @@
   },
   "1995": {
     "address": "Box 1059",
-    "checked": "2026-12-06T20:26:44+00:00",
+    "checked": "2026-12-16T04:45:16+00:00",
     "city": "Neepawa",
     "grades": "K to 12",
     "name": "Living Hope School",
@@ -7789,7 +7789,7 @@
   },
   "1998": {
     "address": "Box 894 237 Hammond Street",
-    "checked": "2026-12-06T20:26:19+00:00",
+    "checked": "2026-12-16T04:45:00+00:00",
     "city": "Killarney",
     "grades": "K to 12",
     "name": "Lakeside Christian School",
@@ -7855,7 +7855,7 @@
   },
   "2018": {
     "address": "460 Sargent Avenue",
-    "checked": "2026-12-06T20:26:40+00:00",
+    "checked": "2026-12-16T04:45:14+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Sister Macnamara School",
@@ -7899,7 +7899,7 @@
   },
   "2022": {
     "address": "Box 2020",
-    "checked": "2026-12-06T20:26:19+00:00",
+    "checked": "2026-12-16T04:45:00+00:00",
     "city": "Gypsumville",
     "grades": "N to 12",
     "name": "Lake St. Martin School",
@@ -7910,7 +7910,7 @@
   },
   "2023": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:08+00:00",
     "city": "Skownan",
     "grades": "N to 9",
     "name": "Skownan School",
@@ -7943,7 +7943,7 @@
   },
   "2030": {
     "address": "335 Lindenwood Drive East",
-    "checked": "2026-12-06T20:26:39+00:00",
+    "checked": "2026-12-16T04:45:13+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Linden Meadows School",
@@ -8097,7 +8097,7 @@
   },
   "2051": {
     "address": "Po Box 260",
-    "checked": "2026-12-06T20:26:24+00:00",
+    "checked": "2026-12-16T04:45:05+00:00",
     "city": "Landmark",
     "grades": "K to 6",
     "name": "Landmark Elementary School",
@@ -8262,7 +8262,7 @@
   },
   "2071": {
     "address": "Box 56 #3 Pr 248 South",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:08+00:00",
     "city": "Elie",
     "grades": "K to 12",
     "name": "Sky View School",
@@ -8867,7 +8867,7 @@
   },
   "2145": {
     "address": "Box 1360",
-    "checked": "2026-12-06T20:26:35+00:00",
+    "checked": "2026-12-16T04:45:10+00:00",
     "city": "Portage La Prairie",
     "grades": "K to 12",
     "name": "Lighthouse Christian School",
@@ -9285,7 +9285,7 @@
   },
   "2219": {
     "address": "Box 130",
-    "checked": "2026-12-06T20:26:40+00:00",
+    "checked": "2026-12-16T04:45:14+00:00",
     "city": "Sperling",
     "grades": "K to 12",
     "name": "Silverwinds School",
@@ -9692,7 +9692,7 @@
   },
   "2273": {
     "address": "Box 914",
-    "checked": "2026-12-06T20:26:35+00:00",
+    "checked": "2026-12-16T04:45:11+00:00",
     "city": "Altona",
     "grades": "1 to 11",
     "name": "Lightfield Mennonite School",
@@ -9890,7 +9890,7 @@
   },
   "2296": {
     "address": "Box 205 247 Jubilee Road",
-    "checked": "2026-12-06T20:26:44+00:00",
+    "checked": "2026-12-16T04:45:17+00:00",
     "city": "Marquette",
     "grades": "1 to 12",
     "name": "Little Creek School",
@@ -10550,7 +10550,7 @@
   },
   "2360": {
     "address": "Box 473",
-    "checked": "2026-12-06T20:26:30+00:00",
+    "checked": "2026-12-16T04:45:09+00:00",
     "city": "Gretna",
     "grades": "1 to 12",
     "name": "Solid Rock Academy Inc.",
@@ -10638,7 +10638,7 @@
   },
   "2368": {
     "address": "Box 19",
-    "checked": "2026-12-06T20:26:40+00:00",
+    "checked": "2026-12-16T04:45:15+00:00",
     "city": "Silver Ridge",
     "grades": "K to 12",
     "name": "Silver Ridge Christian Academy",
