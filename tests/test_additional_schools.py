@@ -94,14 +94,20 @@ class Directories(unittest.TestCase):
         doc = dict(id=4859,link=source['url'],slug='nos-ecoles',type='page',status='publish',
                    content=dict(protected=False,rendered=full))
         alternate = json.dumps(doc).encode()
+        # Capture simulated warnings so only real download problems annotate the CI run.
+        warning = self.enterContext(patch('refresh.print'))
         with patch('refresh.fetch', return_value=(full.encode(),{})) as get:
             expected,meta = retrieve(source)
             get.assert_called_once_with(source['url'])
+            warning.assert_not_called()
             self.assertEqual(meta['download_url'],source['url'])
         for missing in [(b'<html></html>',{}), (one.encode(),{}), TimeoutError()]:
+            warning.reset_mock()
             with patch('refresh.fetch',side_effect=[missing,(alternate,{})]):
                 rows,meta=retrieve(source)
                 self.assertEqual(rows,expected)
+                warning.assert_called_once()
+                self.assertTrue(warning.call_args.args[0].startswith('::warning::'))
                 self.assertEqual(meta['download_url'],BOARD_PAGE)
                 self.assertEqual(meta['sha256'],hashlib.sha256(alternate).hexdigest())
         for change in [dict(id=4),dict(status='draft'),dict(link='https://example.org/'),
