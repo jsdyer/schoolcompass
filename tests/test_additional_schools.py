@@ -35,6 +35,25 @@ class Directories(unittest.TestCase):
         self.assertEqual((row['city'],row['postal'],row['details']['Grades']),('Winnipeg','R1A 2B3','K to 8'))
         self.assertIn('Early Immersion',row['programs'])
 
+    def test_manitoba_empty_anchor_does_not_split_an_id_or_title(self):
+        index = (b'Your search yielded 1 result(s).'
+                 b'<a href="school?action=singleschool&name=1516">Cynthia Nepinak Memorial School #1516</a>')
+        marker = b'<a href="/40x-page.html"> </a>'
+        for pos in range(len(index) + 1):
+            with self.subTest(pos=pos):
+                self.assertEqual(manitoba_names(index[:pos] + marker + index[pos:]),
+                                 {'1516': 'Cynthia Nepinak Memorial School'})
+        for broken in (index.replace(b'#1516', b'#1517'),
+                       index.replace(b'Memorial', b'Mem<a href="/40x-page.html">X</a>orial'),
+                       index.replace(b'1 result', b'2 result')):
+            with self.assertRaises(ValueError):
+                manitoba_names(marker + broken)
+        raw = profile('7')
+        expected = manitoba_profile(raw, '7', '2026-12-16')
+        for pos in range(len(raw) + 1):
+            with self.subTest(pos=pos):
+                self.assertEqual(manitoba_profile(raw[:pos] + marker + raw[pos:], '7', '2026-12-16'), expected)
+
     def test_saskatchewan_mailing_scope(self):
         r={'School Name':'School','School Number':'010','Mailing Province State':'SK','School Inactive Date':'',
            'Mailing Municipality':'MOOSE JAW','Mailing Address Line':'Box 1','Mailing Postal Code':'','School Primary Phone #':'',

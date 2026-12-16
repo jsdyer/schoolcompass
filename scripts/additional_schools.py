@@ -12,8 +12,14 @@ def plain(fragment):
     return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', fragment)).split())
 
 
+def manitoba_page(raw):
+    # The public HTML sometimes inserts this empty anchor inside a school
+    # name or even inside another tag. Only remove this exact empty marker.
+    return raw.replace(b'<a href="/40x-page.html"> </a>', b'').decode('cp1252')
+
+
 def manitoba_names(raw):
-    page = raw.decode('cp1252')
+    page = manitoba_page(raw)
     total = re.search(r'search yielded (\d+) result', page)
     links = re.findall(r'<a href="school\?action=singleschool&name=(\d+)">(.*?)</a>', page, re.S)
     if not total or int(total[1]) != len(links) or len(dict(links)) != len(links):
@@ -28,7 +34,7 @@ def manitoba_names(raw):
 
 
 def manitoba_profile(raw, key, checked):
-    page = raw.decode('cp1252')
+    page = manitoba_page(raw)
     block = re.search(r'<div class="sc_name">(.*?)</div>\s*<div>(.*?)</div>\s*<div class="sc_div">(.*?)</div>', page, re.S)
     if not block or plain(block[1]).rpartition('#')[2] != key:
         raise ValueError('Unexpected Manitoba school profile ' + key)
