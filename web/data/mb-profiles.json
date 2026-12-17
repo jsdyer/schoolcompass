@@ -188,7 +188,7 @@
   },
   "1025": {
     "address": "765 Pacific Avenue",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:00+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Pinkham School",
@@ -221,7 +221,7 @@
   },
   "1029": {
     "address": "65 - 3rd Street S.W.",
-    "checked": "2026-12-06T20:29:27+00:00",
+    "checked": "2026-12-17T15:28:53+00:00",
     "city": "Portage La Prairie",
     "grades": "9 to 12",
     "name": "Portage Collegiate Institute",
@@ -606,7 +606,7 @@
   },
   "1080": {
     "address": "66 Neville Street",
-    "checked": "2026-12-06T20:29:25+00:00",
+    "checked": "2026-12-17T15:28:51+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "O. V. Jewitt Elementary",
@@ -925,7 +925,7 @@
   },
   "1118": {
     "address": "General Delivery",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:01+00:00",
     "city": "Ochre River",
     "grades": "K to 8",
     "name": "Ochre River School",
@@ -1222,7 +1222,7 @@
   },
   "1158": {
     "address": "Box 89",
-    "checked": "2026-12-06T20:29:35+00:00",
+    "checked": "2026-12-17T15:28:57+00:00",
     "city": "Oak River",
     "grades": "K to 6",
     "name": "Oak River Elementary",
@@ -1442,7 +1442,7 @@
   },
   "1190": {
     "address": "826 Cedar Avenue",
-    "checked": "2026-12-06T20:29:25+00:00",
+    "checked": "2026-12-17T15:28:51+00:00",
     "city": "Oakbank",
     "grades": "K to 5",
     "name": "Oak Bank Elementary",
@@ -1541,7 +1541,7 @@
   },
   "1207": {
     "address": "Box 70",
-    "checked": "2026-12-06T20:29:27+00:00",
+    "checked": "2026-12-17T15:28:53+00:00",
     "city": "Grandview",
     "grades": "1 to 9",
     "name": "Poplar Grove School",
@@ -1684,7 +1684,7 @@
   },
   "1227": {
     "address": "666 Oakenwald Avenue",
-    "checked": "2026-12-06T20:29:35+00:00",
+    "checked": "2026-12-17T15:28:57+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Oakenwald School",
@@ -1761,7 +1761,7 @@
   },
   "1237": {
     "address": "Box 130",
-    "checked": "2026-12-06T20:29:35+00:00",
+    "checked": "2026-12-17T15:28:57+00:00",
     "city": "Oakville",
     "grades": "K to 8",
     "name": "Oakville School",
@@ -2289,7 +2289,7 @@
   },
   "1304": {
     "address": "56 Grey Street",
-    "checked": "2026-12-06T20:29:22+00:00",
+    "checked": "2026-12-17T15:28:49+00:00",
     "city": "Winnipeg",
     "grades": "K to 12",
     "name": "Prairie Central Adventist Academy",
@@ -2366,7 +2366,7 @@
   },
   "1313": {
     "address": "Plainview Colony Box 59",
-    "checked": "2026-12-06T20:29:36+00:00",
+    "checked": "2026-12-17T15:28:58+00:00",
     "city": "Elkhorn",
     "grades": "K to 12",
     "name": "Plainview Colony School",
@@ -2751,7 +2751,7 @@
   },
   "1362": {
     "address": "Box 910",
-    "checked": "2026-12-06T20:29:27+00:00",
+    "checked": "2026-12-17T15:28:54+00:00",
     "city": "Portage La Prairie",
     "grades": "K to 12",
     "name": "Poplar Point Colony School",
@@ -5160,7 +5160,7 @@
   },
   "1662": {
     "address": "491 Munroe Avenue",
-    "checked": "2026-12-06T20:29:36+00:00",
+    "checked": "2026-12-17T15:28:59+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Polson School",
@@ -5391,7 +5391,7 @@
   },
   "1691": {
     "address": "820 Charleswood Road",
-    "checked": "2026-12-06T20:29:29+00:00",
+    "checked": "2026-12-17T15:28:55+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Oak Park High",
@@ -5446,7 +5446,7 @@
   },
   "1698": {
     "address": "Negginan P.O. 120",
-    "checked": "2026-12-06T20:29:27+00:00",
+    "checked": "2026-12-17T15:28:54+00:00",
     "city": "Negginan",
     "grades": "N to 12",
     "name": "Poplar River School",
@@ -5567,7 +5567,7 @@
   },
   "1711": {
     "address": "Box 7",
-    "checked": "2026-12-06T20:29:29+00:00",
+    "checked": "2026-12-17T15:28:55+00:00",
     "city": "Oak Lake",
     "grades": "K to 8",
     "name": "Oak Lake Community School",
@@ -5600,7 +5600,7 @@
   },
   "1717": {
     "address": "Plum Coulee Unit Box 108",
-    "checked": "2026-12-06T20:29:36+00:00",
+    "checked": "2026-12-17T15:28:59+00:00",
     "city": "Plum Coulee",
     "grades": "K to 8",
     "name": "Plum Coulee School",
@@ -5666,7 +5666,7 @@
   },
   "1726": {
     "address": "Box 40",
-    "checked": "2026-12-06T20:29:36+00:00",
+    "checked": "2026-12-17T15:29:00+00:00",
     "city": "Plumas",
     "grades": "K to 8",
     "name": "Plumas Elementary",
@@ -6579,7 +6579,7 @@
   },
   "1845": {
     "address": "P.O. Box 70 C.F.B. Shilo",
-    "checked": "2026-12-06T20:29:25+00:00",
+    "checked": "2026-12-17T15:28:52+00:00",
     "city": "Shilo",
     "grades": "K to 8",
     "name": "O'Kelly School",
@@ -6997,7 +6997,7 @@
   },
   "1893": {
     "address": "155 Bur Oak Boulevard",
-    "checked": "2026-12-06T20:29:29+00:00",
+    "checked": "2026-12-17T15:28:56+00:00",
     "city": "Oak Bluff",
     "grades": "K to 8",
     "name": "Oak Bluff Community School",
@@ -8559,7 +8559,7 @@
   },
   "2105": {
     "address": "Box 990",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:01+00:00",
     "city": "Minnedosa",
     "grades": "K to 12",
     "name": "Odanah Colony School",
@@ -8636,7 +8636,7 @@
   },
   "2113": {
     "address": "Box 936",
-    "checked": "2026-12-06T20:29:22+00:00",
+    "checked": "2026-12-17T15:28:49+00:00",
     "city": "Stonewall",
     "grades": "K to 12",
     "name": "Prairie Blossom School",
@@ -8724,7 +8724,7 @@
   },
   "2122": {
     "address": "Box 39",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:02+00:00",
     "city": "Piney",
     "grades": "K to 12",
     "name": "Pineland Colony School",
@@ -8845,7 +8845,7 @@
   },
   "2139": {
     "address": "Box 38",
-    "checked": "2026-12-06T20:29:29+00:00",
+    "checked": "2026-12-17T15:28:56+00:00",
     "city": "Oak River",
     "grades": "K to 12",
     "name": "Oak River Colony School",
@@ -9164,7 +9164,7 @@
   },
   "2199": {
     "address": "P.O. Box 242",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:02+00:00",
     "city": "Pine River",
     "grades": "1 to 9",
     "name": "Pine River Country School",
@@ -9461,7 +9461,7 @@
   },
   "2243": {
     "address": "619 - 4th Street East Box 1309",
-    "checked": "2026-12-06T20:29:20+00:00",
+    "checked": "2026-12-17T15:28:47+00:00",
     "city": "Stonewall",
     "grades": "3 to 12",
     "name": "Northern Shield Academy",
@@ -9659,7 +9659,7 @@
   },
   "2269": {
     "address": "1181 Portage Avenue",
-    "checked": "2026-12-06T20:29:20+00:00",
+    "checked": "2026-12-17T15:28:47+00:00",
     "city": "Winnipeg",
     "grades": "N to 12",
     "name": "Not Enrolled In A Mb School",
@@ -9714,7 +9714,7 @@
   },
   "2275": {
     "address": "39 Church Street South",
-    "checked": "2026-12-06T20:29:22+00:00",
+    "checked": "2026-12-17T15:28:50+00:00",
     "city": "Schanzenfeld",
     "grades": "4 to 8",
     "name": "Prairie Dale School",
@@ -9802,7 +9802,7 @@
   },
   "2285": {
     "address": "139 Northlands Parkway East",
-    "checked": "2026-12-06T20:29:20+00:00",
+    "checked": "2026-12-17T15:28:48+00:00",
     "city": "Winkler",
     "grades": "9 to 12",
     "name": "Northlands Parkway Collegiate",
@@ -9868,7 +9868,7 @@
   },
   "2293": {
     "address": "C-3311 Pembina Highway",
-    "checked": "2026-12-06T20:29:20+00:00",
+    "checked": "2026-12-17T15:28:48+00:00",
     "city": "Winnipeg",
     "grades": "N to K",
     "name": "Nova Montessori",
@@ -10066,7 +10066,7 @@
   },
   "2314": {
     "address": "Box 24",
-    "checked": "2026-12-06T20:29:35+00:00",
+    "checked": "2026-12-17T15:28:58+00:00",
     "city": "Carroll",
     "grades": "K to 12",
     "name": "Oakland School",
@@ -10088,7 +10088,7 @@
   },
   "2316": {
     "address": "Box 1330 750 Triple E. Blvd",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:03+00:00",
     "city": "Winkler",
     "grades": "K to 8",
     "name": "Pine Ridge Elementary School",
@@ -10165,7 +10165,7 @@
   },
   "2324": {
     "address": "Box 57",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:03+00:00",
     "city": "Giroux",
     "grades": "K to 10",
     "name": "Obadiah Christian School",
@@ -10176,7 +10176,7 @@
   },
   "2325": {
     "address": "C/O Ed. Admin Services Branch 507-1181 Portage Avenue",
-    "checked": "2026-12-06T20:29:25+00:00",
+    "checked": "2026-12-17T15:28:52+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Novopecherska School",
@@ -10242,7 +10242,7 @@
   },
   "2331": {
     "address": "610-B 1st Street",
-    "checked": "2026-12-06T20:29:22+00:00",
+    "checked": "2026-12-17T15:28:50+00:00",
     "city": "Morden",
     "grades": "K to 12",
     "name": "Prairie Crossroads School",
@@ -10649,7 +10649,7 @@
   },
   "2369": {
     "address": "Odessa Colony Box 257",
-    "checked": "2026-12-06T20:29:41+00:00",
+    "checked": "2026-12-17T15:29:04+00:00",
     "city": "Arden",
     "grades": "K to 12",
     "name": "Odessa Colony School",
