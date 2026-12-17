@@ -1,3 +1,4 @@
+import {showTownLink} from './community.mjs';
 import {filterRows,exportCsv,safeLink} from './model.mjs';
 const $=s=>document.querySelector(s),config=JSON.parse($('#app-config').textContent),base=new URL('./',import.meta.url);
 const state={rows:[],sources:[],shown:config.page_size,request:0,saved:new Set(),onlySaved:false};
@@ -36,6 +37,7 @@ function controls(){return {query:$('#query').value,community:$('#community').va
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
  const id=++state.request,rows=filtered();
+ showTownLink($('#care-link'),state.onlySaved ? [] : rows,$('#query').value);
  const province=$('#province').value;
  const note=$('#coverage-note');
  const sk=state.sources.find(s=>s.id==='sk-schools');

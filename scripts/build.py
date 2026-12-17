@@ -27,6 +27,9 @@ def build(root=ROOT):
  if not records or len({r['id'] for r in records})!=len(records):raise ValueError('Missing or duplicate snapshot records')
  base_build.build(root);out=root/'dist'
  (out/'data/mb-profiles.json').unlink(missing_ok=True)
+ # Only public community names. Keep the cross-directory lookup small.
+ towns=sorted({(r['province'],r['community']) for r in records if r.get('community')})
+ (out/'data/communities.json').write_text(js(towns),encoding='utf-8')
  chunks=out/'data/chunks';chunks.mkdir();index=[]
  for i in range(0,len(records),config['chunk_size']):
   group=records[i:i+config['chunk_size']];payload=js(group);name=hashlib.sha256(payload.encode()).hexdigest()[:20];(chunks/(name+'.json')).write_text(payload)

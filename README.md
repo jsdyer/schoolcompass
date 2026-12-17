@@ -6,7 +6,10 @@ Live: https://coolcode.ca/schoolcompass/
 
 <!-- coolcode:guide -->
 Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces. Search by school name or postal code, compare up to six records and export results with source editions. Try Winnipeg for grades and programs, Saskatoon for dated mailing entries or St. John’s for English and French school profiles. Manitoba checks its index daily and rotates individual profiles. Saskatchewan’s file date appears on each result. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
+Choose Halifax in Nova Scotia. For a single matching community or an exact town search, Find child care opens Care Compass with the same province and community. The link leaves out names, postal codes, service filters and saved lists.
 <!-- /coolcode:guide -->
+
+The offline build creates `data/communities.json` alongside the directory. The other directory reads this public list of province and community pairs from CoolCode. Links appear only for an unambiguous shared location. Each directory keeps its own coverage and dates. A shared town does not establish catchment, proximity or availability. No connections appear for private shortlists or imported captures. If either source changes its community format, check the lookup against both town filters and rebuild both directories as needed.
 
 ## Use the tool
 
