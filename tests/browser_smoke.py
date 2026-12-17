@@ -16,6 +16,27 @@ def main():
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[]
     page.route('**/carecompass/data/communities.json',lambda route:route.fulfill(json=[['BC','Langley'],['BC','FORT LANGLEY']]))
+    # Hold the module or its index while a visitor replaces the example.
+    early=browser.new_page(viewport={'width':360,'height':800})
+    early.route('https://**/*',lambda route:route.abort())
+    for asset,params,province in [('app.mjs','',''),('data/search.json','',''),('data/search.json','?province=BC&query=old','BC')]:
+     pending=[]
+     pattern='**/'+asset
+     early.route(pattern,lambda route:pending.append(route))
+     with early.expect_request(pattern):
+      early.goto(f'http://127.0.0.1:{server.server_port}/{name}/'+params,wait_until='commit')
+     early.fill('#query','Iqaluit')
+     assert early.is_visible('#query')
+     pending[0].continue_()
+     early.unroute(pattern)
+     early.wait_for_selector('#loading',state='hidden')
+     early.wait_for_selector('#results[aria-busy="false"]')
+     assert early.input_value('#query')=='Iqaluit' and early.input_value('#province')==province
+     if not province:
+      assert 'Aqsarniit Ilinniarvik' in early.locator('#results').text_content()
+     else:
+      assert early.locator('#results .record').count()==0
+    early.close()
     page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
     page.wait_for_selector('#care-link a')
     assert page.locator('#care-link a').get_attribute('href')=='https://coolcode.ca/carecompass/?province=BC&community=Langley'

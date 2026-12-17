@@ -13,6 +13,8 @@ Incoming community links use exact published spellings first. When the link spec
 
 The offline build creates `data/communities.json` alongside the directory. The other directory reads this public list of province and community pairs from CoolCode. Links appear only for an unambiguous shared location. Each directory keeps its own coverage and dates. A shared town does not establish catchment, proximity or availability. No connections appear for private shortlists or imported captures. If either source changes its community format, check the lookup against both town filters and rebuild both directories as needed.
 
+You can start typing while the directory loads. A search entered before the records arrive takes priority over the example and any search text in the link. A province specified in the link stays selected.
+
 ## Use the tool
 
 Search freely within the imported records by name, community, postal code or record number. Filter by published school level or program. Accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.

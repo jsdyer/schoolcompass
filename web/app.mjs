@@ -92,19 +92,27 @@ function reset(keepQuery=false){state.onlySaved=false;if(!keepQuery)$('#query').
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
 async function start(){
  try{
-  const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
+  // The static form is usable before the module and index arrive. Preserve
+  // text already in the field, including a deliberate clear during loading.
+  const queryInput=$('#query');
+  let edited=false;
+  const onEarlyInput=()=>{edited=true};
+  queryInput.addEventListener('input',onEarlyInput);
+  const data=await getJSON('data/search.json').finally(()=>queryInput.removeEventListener('input',onEarlyInput));
+  const earlySearch=edited || queryInput.value!=='';
+  state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id)));
   options('#province',values('province'),'All covered provinces and territories');
   const params=new URLSearchParams(location.search);
   // The introductory example must not silently restrict the first typed
   // search or a shared search with no province parameter to British Columbia.
-  let example=!['query','community','province','kind','tag'].some(k=>params.has(k));
+  let example=!earlySearch&&!['query','community','province','kind','tag'].some(k=>params.has(k));
   const code=params.get('province')??(example?config.default_province:'');
   $('#province').value=params.has('community') && /^[a-z]{2}$/i.test(code) ? code.toUpperCase() : code;
   updateFacets();
   const town=linkedCommunity(params,state.rows,$('#province').value);
   $('#community').value=town??'';
   let presetQuery=example;
-  $('#query').value=params.get('query')??(presetQuery?config.default_query:'');
+  if(!earlySearch)queryInput.value=params.get('query')??(presetQuery?config.default_query:'');
   $('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
   for(const selector of ['#query','#province','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
    if(example && selector==='#query'){$('#province').value='';updateFacets()}
