@@ -9,6 +9,8 @@ Choose a province to see its communities and published school levels. Press Ente
 Choose Halifax in Nova Scotia. For a single matching community or an exact town search, Find child care opens Care Compass with the same province and community. The link leaves out names, postal codes, service filters and saved lists.
 <!-- /coolcode:guide -->
 
+Incoming community links use exact published spellings first. When the link specifies a province, a difference in letter case is accepted only if it selects one published spelling there. For example, `?province=BC&community=FORT+LANGLEY` selects Fort Langley. Partial names, ambiguous case variants and unknown province and town pairs show a warning with no results. The care link uses public directory names only.
+
 The offline build creates `data/communities.json` alongside the directory. The other directory reads this public list of province and community pairs from CoolCode. Links appear only for an unambiguous shared location. Each directory keeps its own coverage and dates. A shared town does not establish catchment, proximity or availability. No connections appear for private shortlists or imported captures. If either source changes its community format, check the lookup against both town filters and rebuild both directories as needed.
 
 ## Use the tool

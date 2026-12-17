@@ -15,7 +15,7 @@ def main():
    with sync_playwright() as p:
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[]
-    page.route('**/carecompass/data/communities.json',lambda route:route.fulfill(json=[['BC','Langley']]))
+    page.route('**/carecompass/data/communities.json',lambda route:route.fulfill(json=[['BC','Langley'],['BC','FORT LANGLEY']]))
     page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
     page.wait_for_selector('#care-link a')
     assert page.locator('#care-link a').get_attribute('href')=='https://coolcode.ca/carecompass/?province=BC&community=Langley'
@@ -103,6 +103,29 @@ def main():
     page.set_viewport_size({'width':1280,'height':900});page.screenshot(path=str(shots/'catchments-desktop.png'),full_page=True)
     page.get_by_role('link',name='Vancouver Central Library',exact=True).click()
     assert page.locator('h1').inner_text()=='School catchments at Vancouver Central Library'
+    base=f'http://127.0.0.1:{server.server_port}/{name}/'
+    for width in [1280,360]:
+     page.set_viewport_size({'width':width,'height':844})
+     page.goto(base+'?province=BC&community=FORT+LANGLEY&unrelated=private')
+     page.wait_for_selector('#results .record')
+     assert page.input_value('#community')=='Fort Langley'
+     assert page.is_hidden('#town-warning')
+     assert all(v=='BC · Fort Langley' for v in page.locator('#results .eyebrow').all_text_contents())
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+     page.wait_for_selector('#care-link a')
+     assert page.get_attribute('#care-link a','href')=='https://coolcode.ca/carecompass/?province=BC&community=FORT+LANGLEY'
+     assert page.get_attribute('#care-link a','referrerpolicy')=='no-referrer'
+     assert 'private' not in page.url
+    for value in ['BC&community=Fort+Lang','ON&community=FORT+LANGLEY','BC&community=V1A+2B3']:
+     page.goto(base+'?province='+value)
+     page.wait_for_selector('#town-warning')
+     assert not page.input_value('#community') and page.is_hidden('#care-link')
+     assert page.locator('#results .record').count()==0
+     assert page.is_disabled('#export') and page.is_disabled('#share')
+     assert 'V1A' not in page.url
+    page.select_option('#community','Langley')
+    page.wait_for_selector('#results .record')
+    assert page.is_hidden('#town-warning') and page.is_enabled('#export')
     assert not errors,errors;browser.close()
    print('Passed browser search, shortlist, comparison, CSV, safe rendering and mobile checks')
   finally:server.shutdown()

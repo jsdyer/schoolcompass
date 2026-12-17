@@ -1,4 +1,4 @@
-import {showTownLink} from './community.mjs';
+import {showTownLink,linkedCommunity} from './community.mjs';
 import {filterRows,exportCsv,safeLink} from './model.mjs';
 const $=s=>document.querySelector(s),config=JSON.parse($('#app-config').textContent),base=new URL('./',import.meta.url);
 const state={rows:[],sources:[],shown:config.page_size,request:0,saved:new Set(),onlySaved:false};
@@ -35,8 +35,10 @@ function card(r){
 }
 function controls(){return {query:$('#query').value,community:$('#community').value,province:$('#province').value,kind:$('#kind').value,tag:$('#tag').value,saved:state.onlySaved?state.saved:null}}
 function filtered(){return filterRows(state.rows,controls())}
-async function render(){
- const id=++state.request,rows=filtered();
+async function render(unmatchedTown=false){
+ const id=++state.request,rows=unmatchedTown?[]:filtered();
+ $('#share').disabled=$('#export').disabled=unmatchedTown;
+ $('#town-warning').hidden=!unmatchedTown;
  showTownLink($('#care-link'),state.onlySaved ? [] : rows,$('#query').value);
  const province=$('#province').value;
  const note=$('#coverage-note');
@@ -62,7 +64,7 @@ async function render(){
   }
   if(!rows.length){
    const empty=node('div',undefined,'empty');
-   empty.append(node('p','No matches in these records. Try a shorter name or change the filters.'));
+   empty.append(node('p',unmatchedTown?'Choose a community above to see matching schools.':'No matches in these records. Try a shorter name or change the filters.'));
    if($('#query').value.trim() && (state.onlySaved || ['#province','#community','#kind','#tag'].some(k=>$(k).value))){
     const wider=node('button','Search all covered provinces and territories with this text');
     wider.onclick=()=>{reset(true);$('#result-count').focus()};
@@ -79,9 +81,11 @@ async function start(){
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
   options('#province',values('province'),'All covered provinces and territories');
   const params=new URLSearchParams(location.search);
-  $('#province').value=params.get('province')??config.default_province;
+  const code=params.get('province')??config.default_province;
+  $('#province').value=params.has('community') && /^[a-z]{2}$/i.test(code) ? code.toUpperCase() : code;
   updateFacets();
-  $('#community').value=params.get('community')||'';
+  const town=linkedCommunity(params,state.rows,$('#province').value);
+  $('#community').value=town??'';
   let presetQuery=!params.has('query')&&!params.has('community')&&!params.has('province');
   $('#query').value=params.get('query')??(presetQuery?config.default_query:'');
   $('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
@@ -103,7 +107,7 @@ async function start(){
   $('#reset').onclick=()=>reset();$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';updateFacets();$('#kind').value='';$('#tag').value=''}render()};
   $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.focus();container.scrollIntoView({block:'start'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};
-  $('#print').onclick=()=>window.print();$('#loading').hidden=true;await render();
+  $('#print').onclick=()=>window.print();$('#loading').hidden=true;await render(town===null);
  }catch(e){$('#loading').textContent='Search could not load. '+e.message+' The community guides and source downloads below remain available.'}
 }
 start();
