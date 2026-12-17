@@ -34,8 +34,9 @@ export function directoryIndex(pairs) {
     else {
       const previous=index.get(key);
       if(!previous) continue;
-      // Only merge names that the receiving filter treats as equivalent.
-      const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase();
+      // Care Compass groups apostrophe variants under one locality key.
+      // Keep a published spelling in the URL. Incoming school links stay strict.
+      const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[’ʼ]/g,"'");
       if(fold(previous.community)!==fold(city)) index.set(key,null);
       else if(previous.community===previous.community.toUpperCase() && /[a-z]/.test(city)) index.set(key,place);
     }

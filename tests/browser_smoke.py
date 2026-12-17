@@ -15,7 +15,7 @@ def main():
    with sync_playwright() as p:
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[]
-    page.route('**/carecompass/data/communities.json',lambda route:route.fulfill(json=[['BC','Langley'],['BC','FORT LANGLEY']]))
+    page.route('**/carecompass/data/communities.json',lambda route:route.fulfill(json=[['BC','Langley'],['BC','FORT LANGLEY'],['SK',"Fort Qu'Appelle"],['SK','Fort Qu’Appelle'],['SK',"Qu'Appelle"]]))
     # Hold the module or its index while a visitor replaces the example.
     early=browser.new_page(viewport={'width':360,'height':800})
     early.route('https://**/*',lambda route:route.abort())
@@ -155,6 +155,11 @@ def main():
      assert page.get_attribute('#care-link a','href')=='https://coolcode.ca/carecompass/?province=BC&community=FORT+LANGLEY'
      assert page.get_attribute('#care-link a','referrerpolicy')=='no-referrer'
      assert 'private' not in page.url
+     page.goto(base+'?province=SK&community=Fort+Qu%27Appelle')
+     page.wait_for_selector('#results .record')
+     page.wait_for_selector('#care-link a')
+     assert page.get_attribute('#care-link a','href')=='https://coolcode.ca/carecompass/?province=SK&community=Fort+Qu%27Appelle'
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     for value in ['BC&community=Fort+Lang','ON&community=FORT+LANGLEY','BC&community=V1A+2B3']:
      page.goto(base+'?province='+value)
      page.wait_for_selector('#town-warning')

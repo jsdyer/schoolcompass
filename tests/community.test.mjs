@@ -21,6 +21,20 @@ test('A named community can be selected among wider matches without guessing acr
 });
 
 
+test('Care Compass groups apostrophe variants but links use an original published name',()=>{
+  const straight="Fort Qu'Appelle", curly='Fort Qu’Appelle', letter='Fort QuʼAppelle';
+  const key=oneTown([row('SK',straight)]);
+  for(const names of [[straight,curly],[curly,straight],[letter,curly]]) {
+    const index=directoryIndex([...names.map(city=>['SK',city]),['SK',"Qu'Appelle"]]);
+    assert.deepEqual(index.get(key),{province:'SK',community:names[0]});
+    assert.equal(index.get(oneTown([row('SK',"Qu'Appelle")])).community,"Qu'Appelle");
+    assert.equal(index.get(oneTown([row('SK','Fort QuAppelle')])),undefined);
+  }
+  // A different published spelling still blocks a colliding key.
+  assert.equal(directoryIndex([['SK',straight],['SK','Fort  Qu’Appelle'],['SK',curly]]).get(key),null);
+  assert.equal(linkedCommunity(new URLSearchParams({province:'SK',community:curly}),[row('SK',straight)],'SK'),null);
+});
+
 const schools=[row('BC','Fort Langley'),row('BC','Fort Langley'),row('BC','Langley'),
   row('QC','Montréal'),row('ON','North Bay'),row('ON','North BAY')];
 const town=(q,province='BC')=>linkedCommunity(new URLSearchParams(q),schools,province);
