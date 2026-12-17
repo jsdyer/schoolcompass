@@ -1,9 +1,15 @@
 export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+// An FSA is the start of a postal code. Searching all text can mistake
+// the middle of another code, such as L0C 1A0, for C1A.
+export function postalQuery(query) {
+  const code = query.toUpperCase().replace(/[\s-]+/g,'');
+  return /^[ABCEGHJKLMNPRSTVXY]\d[ABCEGHJKLMNPRSTVWXYZ](?:\d[ABCEGHJKLMNPRSTVWXYZ]\d)?$/.test(code) ? code : '';
+}
 export function filterRows(rows, {query='',community='',province='',kind='',tag='',saved=null}={}) {
   const terms=fold(query).trim().split(/\s+/).filter(Boolean);
-  const postal=/^[A-Z]\d[A-Z]\s?\d[A-Z]\d$/i.test(query.trim()) ? query.replace(/\s+/g,'').toUpperCase() : '';
+  const postal=postalQuery(query);
   const numeric=/^[\d\s-]+$/.test(query) ? query.replace(/\D/g,'') : '';
-  return rows.filter(r=>(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(postal ? String(r.postal||'').replace(/\s+/g,'').toUpperCase()===postal : numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>fold([r.name,r.community,r.postal,r.id,r.aliases,r.operator,r.address,...(r.programs||[])].join(' ')).includes(t)))));
+  return rows.filter(r=>(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(postal ? postalQuery(String(r.postal||'')).startsWith(postal) : numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>fold([r.name,r.community,r.postal,r.id,r.aliases,r.operator,r.address,...(r.programs||[])].join(' ')).includes(t)))));
 }
 export function csvCell(value) {
   let s=String(value??'');if (/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;

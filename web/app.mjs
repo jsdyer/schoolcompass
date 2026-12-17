@@ -1,5 +1,5 @@
 import {showTownLink,linkedCommunity} from './community.mjs';
-import {filterRows,exportCsv,safeLink} from './model.mjs';
+import {postalQuery,filterRows,exportCsv,safeLink} from './model.mjs';
 const $=s=>document.querySelector(s),config=JSON.parse($('#app-config').textContent),base=new URL('./',import.meta.url);
 const state={rows:[],sources:[],shown:config.page_size,request:0,saved:new Set(),onlySaved:false};
 const key='coolcode:'+config.id+':shortlist';
@@ -65,6 +65,20 @@ async function render(unmatchedTown=false){
   if(!rows.length){
    const empty=node('div',undefined,'empty');
    empty.append(node('p',unmatchedTown?'Choose a community above to see matching schools.':'No matches in these records. Try a shorter name or change the filters.'));
+   const postal=postalQuery($('#query').value);
+   if(postal && !unmatchedTown){
+    const missing=values('province').filter(code=>(!province||province===code)&&!state.rows.some(r=>r.province===code&&postalQuery(String(r.postal||'')).length>=postal.length));
+    if(missing.length)empty.append(node('p','No usable postal codes for '+new Intl.ListFormat('en-CA').format(missing.map(code=>config.province_names[code]||code))+'. Try searching by community.'));
+    if(postal.length===6){
+     const prefix=postal.slice(0,3);
+     const count=filterRows(state.rows,{...controls(),query:prefix}).length;
+     if(count){
+      const area=node('button','Search postal area '+prefix+' · '+count.toLocaleString());
+      area.onclick=()=>{$('#query').value=prefix;state.shown=config.page_size;render();$('#result-count').focus()};
+      empty.append(area);
+     }
+    }
+   }
    if($('#query').value.trim() && (state.onlySaved || ['#province','#community','#kind','#tag'].some(k=>$(k).value))){
     const wider=node('button','Search all covered provinces and territories with this text');
     wider.onclick=()=>{reset(true);$('#result-count').focus()};
@@ -81,22 +95,27 @@ async function start(){
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
   options('#province',values('province'),'All covered provinces and territories');
   const params=new URLSearchParams(location.search);
-  const code=params.get('province')??config.default_province;
+  // The introductory example must not silently restrict the first typed
+  // search or a shared search with no province parameter to British Columbia.
+  let example=!['query','community','province','kind','tag'].some(k=>params.has(k));
+  const code=params.get('province')??(example?config.default_province:'');
   $('#province').value=params.has('community') && /^[a-z]{2}$/i.test(code) ? code.toUpperCase() : code;
   updateFacets();
   const town=linkedCommunity(params,state.rows,$('#province').value);
   $('#community').value=town??'';
-  let presetQuery=!params.has('query')&&!params.has('community')&&!params.has('province');
+  let presetQuery=example;
   $('#query').value=params.get('query')??(presetQuery?config.default_query:'');
   $('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
   for(const selector of ['#query','#province','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
+   if(example && selector==='#query'){$('#province').value='';updateFacets()}
+   example=false;
    if(selector==='#province'){updateFacets();if(presetQuery)$('#query').value='';}
    if(selector==='#query'||selector==='#province')presetQuery=false;
    state.shown=config.page_size;render();
   });
   for(const [label,query,province,community] of config.presets){
    const b=node('button',label);b.type='button';b.onclick=()=>{
-    state.onlySaved=false;presetQuery=true;$('#query').value=query;$('#province').value=province;
+    example=false;state.onlySaved=false;presetQuery=true;$('#query').value=query;$('#province').value=province;
     updateFacets();$('#community').value=community||'';$('#kind').value='';$('#tag').value='';
     state.shown=config.page_size;render();
    };$('#presets').append(b);

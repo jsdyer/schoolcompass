@@ -22,6 +22,24 @@ def main():
     assert page.locator('#care-link a').get_attribute('referrerpolicy')=='no-referrer'
     page.set_viewport_size({'width':320,'height':760})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    for city,province in [('Iqaluit','NU'),('Yellowknife','NT'),('Whitehorse','YT')]:
+     page.fill('#query',city)
+     page.wait_for_function('(code)=>document.querySelector("#results[aria-busy=false] .eyebrow")?.textContent.startsWith(code)',arg=province+' · ')
+     assert page.input_value('#province')==''
+     assert '202' in page.locator('#results .source-date').first.inner_text()
+    page.fill('#query','C1A')
+    page.wait_for_selector('#results[aria-busy="false"]')
+    assert page.locator('#results .record').count()>0
+    assert all(value.startswith('PE · ') for value in page.locator('#results .eyebrow').all_inner_texts())
+    page.fill('#query','X0A')
+    page.wait_for_selector('#results .empty')
+    assert 'Nunavut' in page.inner_text('#results .empty')
+    page.fill('#query','20 Nisutlin Drive')
+    page.get_by_role('heading',name='Christ the King Elementary School').wait_for()
+    page.goto(f'http://127.0.0.1:{server.server_port}/{name}/?query=Iqaluit')
+    page.wait_for_selector('#results .record')
+    assert page.input_value('#province')==''
+    page.get_by_role('button',name='Langley schools').click()
     page.locator('#query').fill('Citadel High')
     assert page.locator('#care-link').is_hidden()
     page.locator('#query').press('Enter')

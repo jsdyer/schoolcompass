@@ -17,3 +17,11 @@ test('street address search finds the school even without its name',()=>{
  const school={...rows[1],address:'123 Test Avenue'};
  assert.deepEqual(filterRows([school],{query:'123 test avenue'}),[school]);
 });
+test('postal areas match the first three characters only and require a published code',()=>{
+ const town={...rows[0],postal:'C1A 1C1'};
+ const other={...rows[1],postal:'L0C 1A0'};
+ const missing={...rows[1],postal:null,address:'C1A 1C1'};
+ assert.deepEqual(filterRows([town,other,missing],{query:'c1a'}),[town]);
+ assert.deepEqual(filterRows([town,other,missing],{query:'c1a-1c1'}),[town]);
+ assert.deepEqual(filterRows([town,other,missing],{query:'c1a',province:'BC'}),[]);
+});
