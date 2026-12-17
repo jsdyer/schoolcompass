@@ -1,11 +1,11 @@
 # SchoolCompass
 
-Find schools in all ten provinces. Check an address against published Surrey and Vancouver elementary and secondary school catchments.
+Find schools in all Canadian provinces and territories. Check an address against published Surrey and Vancouver elementary and secondary school catchments.
 
 Live: https://coolcode.ca/schoolcompass/
 
 <!-- coolcode:guide -->
-Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces. Search by school name or postal code, compare up to six records and export results with source editions. Try Winnipeg for grades and programs, Saskatoon for dated mailing entries or St. John’s for English and French school profiles. Manitoba checks its index daily and rotates individual profiles. Saskatchewan’s file date appears on each result. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
+Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces and territories. Search by school name, street address or postal code, compare up to six records and export results with source editions. Try Winnipeg for grades and programs, Saskatoon for dated mailing entries or St. John’s for English and French school profiles. Manitoba checks its index daily and rotates individual profiles. Saskatchewan’s file date appears on each result. Yukon, Northwest Territories and Nunavut use the archived Statistics Canada ODEF v3.0.1 school directory records from 2023–2024; official territorial directory links are provided for current status. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup.
 Choose Halifax in Nova Scotia. For a single matching community or an exact town search, Find child care opens Care Compass with the same province and community. The link leaves out names, postal codes, service filters and saved lists.
 <!-- /coolcode:guide -->
 

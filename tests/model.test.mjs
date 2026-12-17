@@ -13,3 +13,7 @@ test('postal codes match either published spacing convention',()=>{
  assert.deepEqual(filterRows([school],{query:'b3h0a4'}),[school]);
  assert.deepEqual(filterRows([{...school,postal:'B3H0A4'}],{query:'b3h 0a4'}).map(r=>r.id),[school.id]);
 });
+test('street address search finds the school even without its name',()=>{
+ const school={...rows[1],address:'123 Test Avenue'};
+ assert.deepEqual(filterRows([school],{query:'123 test avenue'}),[school]);
+});

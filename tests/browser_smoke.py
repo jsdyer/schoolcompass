@@ -26,7 +26,7 @@ def main():
     assert page.locator('#care-link').is_hidden()
     page.locator('#query').press('Enter')
     assert page.locator('#result-count').evaluate('el=>document.activeElement===el')
-    page.get_by_role('button',name='Search all covered provinces with this text').click()
+    page.get_by_role('button',name='Search all covered provinces and territories with this text').click()
     page.get_by_role('heading',name='Citadel High',exact=True).wait_for()
     assert page.locator('#query').input_value()=='Citadel High'
     assert page.locator('#province').input_value()==''
@@ -50,6 +50,13 @@ def main():
      assert page.locator('#results article').count()>0
      assert all(community in value for value in page.locator('#results .eyebrow').all_text_contents())
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    for province,city,school in [('YT','Whitehorse','Christ the King Elementary School'),('NT','Yellowknife','Mildred Hall Elementary School'),('NU','Iqaluit','Inuksuk High School')]:
+     page.get_by_role('button',name=city+' schools').click()
+     page.locator('#query').fill(school)
+     page.get_by_role('heading',name=school,exact=True).wait_for()
+     assert page.locator('#province').input_value()==province
+     assert 'Historical' in page.locator('#coverage-note').inner_text()
+     assert page.get_by_role('link',name='Current territorial directory').count()>=1
     page.get_by_role('button',name='Halifax schools').click()
     page.locator('#query').fill('B3H0A4')
     page.get_by_role('heading',name='Citadel High',exact=True).wait_for()

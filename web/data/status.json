@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-17T12:18:25+00:00",
-  "records": 14778,
+  "records": 14909,
   "sources": [
     {
       "id": "bc-schools",
@@ -78,6 +78,27 @@
       "retrieved_at": "2026-12-17T12:18:57+00:00",
       "resource_modified": null,
       "edition": "French-language school board directory"
+    },
+    {
+      "id": "yt-odef",
+      "records": 37,
+      "retrieved_at": "2026-12-17T15:24:07+00:00",
+      "resource_modified": null,
+      "edition": "Archived directory, 2024-10-21 · ODEF v3.0.1"
+    },
+    {
+      "id": "nt-odef",
+      "records": 49,
+      "retrieved_at": "2026-12-17T15:24:08+00:00",
+      "resource_modified": null,
+      "edition": "Archived directory, 2023-10-17 · ODEF v3.0.1"
+    },
+    {
+      "id": "nu-odef",
+      "records": 45,
+      "retrieved_at": "2026-12-17T15:24:08+00:00",
+      "resource_modified": null,
+      "edition": "Archived directory, 2024-10-08 · ODEF v3.0.1"
     }
   ]
 }

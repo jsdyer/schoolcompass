@@ -28,7 +28,7 @@ function card(r){
  if(r.operator)article.append(node('p','Board or operator · '+r.operator));
  if(r.phone)article.append(node('p','Telephone: '+r.phone));
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
- const links=node('div',undefined,'links');links.append(link(r.source_id==='sk-schools'?'Provincial registry (CSV)':'Official lookup',r.record_url||s.page));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
+ const links=node('div',undefined,'links');links.append(link(r.source_id.endsWith('-odef')?'Current territorial directory':r.source_id==='sk-schools'?'Provincial registry (CSV)':'Official lookup',r.record_url||s.page));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
  if(r.province==='BC'&&config.id==='carehomeatlas')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
  const foot=node('div',undefined,'links');foot.append(link('Source & licence',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};save.dataset.school=r.id;save.setAttribute('aria-description',r.name);article.insertBefore(save,facts);article.append(foot);return article;
@@ -44,6 +44,9 @@ async function render(){
  note.textContent=({
    MB:'The index includes adult learning centres. Each result shows when its grades, programs and address were checked.',
    SK:sk ? sk.edition+'. Community means mailing location. The registry includes summer and adult programs.' : '',
+   YT:'Historical 2024 school directory. Use the official Yukon listing to confirm current details.',
+   NT:'Historical 2023/24 school directory. Use the official NWT listing to confirm current details.',
+   NU:'Historical 2024 school directory. Use the official Nunavut listing to confirm current details.',
    NL:'Search NLSchools and the French-language board together. Saint-Jean appears under St. John’s in the community list.'
  })[province]||'';
  note.hidden=!note.textContent;
@@ -61,7 +64,7 @@ async function render(){
    const empty=node('div',undefined,'empty');
    empty.append(node('p','No matches in these records. Try a shorter name or change the filters.'));
    if($('#query').value.trim() && (state.onlySaved || ['#province','#community','#kind','#tag'].some(k=>$(k).value))){
-    const wider=node('button','Search all covered provinces with this text');
+    const wider=node('button','Search all covered provinces and territories with this text');
     wider.onclick=()=>{reset(true);$('#result-count').focus()};
     empty.append(wider);
    }
@@ -74,7 +77,7 @@ async function download(rows){$('#message').textContent='Preparing '+rows.length
 async function start(){
  try{
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
-  options('#province',values('province'),'All covered provinces');
+  options('#province',values('province'),'All covered provinces and territories');
   const params=new URLSearchParams(location.search);
   $('#province').value=params.get('province')??config.default_province;
   updateFacets();

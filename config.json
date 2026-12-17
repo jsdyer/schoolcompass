@@ -75,6 +75,24 @@
       "",
       "NL",
       "St. John's"
+    ],
+    [
+      "Whitehorse schools",
+      "",
+      "YT",
+      "Whitehorse"
+    ],
+    [
+      "Yellowknife schools",
+      "",
+      "NT",
+      "Yellowknife"
+    ],
+    [
+      "Iqaluit schools",
+      "",
+      "NU",
+      "Iqaluit"
     ]
   ],
   "caution": "Some entries use mailing addresses or describe alternative programs. Check source dates and confirm registration with the school. Saskatchewan uses a dated registry. Newfoundland and Labrador includes NLSchools and the French-language board. Attendance boundaries are available for Surrey and Vancouver only.",
@@ -203,6 +221,48 @@
       "edition": "French-language school board directory",
       "note": "The board lists grades in French. Saint-Jean appears under St. John’s in the community filter. Follow the school link for its current address.",
       "minimum": 6
+    },
+    {
+      "id": "yt-odef",
+      "kind": "odef_school",
+      "province": "YT",
+      "odef_source": "45",
+      "title": "Statistics Canada Open Database of Educational Facilities — Yukon",
+      "page": "https://www.statcan.gc.ca/en/lode/databases/odef",
+      "url": "https://www150.statcan.gc.ca/n1/en/pub/37-26-0001/2022001/ODEF_v3.0.zip",
+      "official": "https://yukon.ca/en/education-and-schools/kindergarten-grade-12/directory",
+      "licence": "Open Government Licence – Canada",
+      "edition": "Archived directory, 2024-10-21 · ODEF v3.0.1",
+      "note": "Historical territorial school directory; verify current operation, location, grades and programs using the territorial directory. Census subdivision used when locality is missing.",
+      "minimum": 37
+    },
+    {
+      "id": "nt-odef",
+      "kind": "odef_school",
+      "province": "NT",
+      "odef_source": "47",
+      "title": "Statistics Canada Open Database of Educational Facilities — Northwest Territories",
+      "page": "https://www.statcan.gc.ca/en/lode/databases/odef",
+      "url": "https://www150.statcan.gc.ca/n1/en/pub/37-26-0001/2022001/ODEF_v3.0.zip",
+      "official": "https://www.ece.gov.nt.ca/en/services/jk-12-school-curriculum/directory-nwt-schools",
+      "licence": "Open Government Licence – Canada",
+      "edition": "Archived directory, 2023-10-17 · ODEF v3.0.1",
+      "note": "Historical territorial school directory; verify current operation, location, grades and programs using the territorial directory. Census subdivision used when locality is missing.",
+      "minimum": 49
+    },
+    {
+      "id": "nu-odef",
+      "kind": "odef_school",
+      "province": "NU",
+      "odef_source": "42",
+      "title": "Statistics Canada Open Database of Educational Facilities — Nunavut",
+      "page": "https://www.statcan.gc.ca/en/lode/databases/odef",
+      "url": "https://www150.statcan.gc.ca/n1/en/pub/37-26-0001/2022001/ODEF_v3.0.zip",
+      "official": "https://www.gov.nu.ca/en/education-and-schools/schools-and-colleges",
+      "licence": "Open Government Licence – Canada",
+      "edition": "Archived directory, 2024-10-08 · ODEF v3.0.1",
+      "note": "Historical territorial school directory; verify current operation, location, grades and programs using the territorial directory. Census subdivision used when locality is missing.",
+      "minimum": 45
     }
   ],
   "page_size": 24,
@@ -417,6 +477,18 @@
     [
       "NL",
       "Mount Pearl"
+    ],
+    [
+      "YT",
+      "Whitehorse"
+    ],
+    [
+      "NT",
+      "Yellowknife"
+    ],
+    [
+      "NU",
+      "Iqaluit"
     ]
   ],
   "province_names": {
@@ -429,6 +501,9 @@
     "ON": "Ontario",
     "PE": "Prince Edward Island",
     "QC": "Québec",
-    "SK": "Saskatchewan"
+    "SK": "Saskatchewan",
+    "YT": "Yukon",
+    "NT": "Northwest Territories",
+    "NU": "Nunavut"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "schoolcompass",
   "title": "SchoolCompass",
-  "description": "Find schools in all ten provinces. Compare directory entries and check attendance boundaries in Surrey and Vancouver.",
+  "description": "Find schools across all provinces and territories, with dated territorial records. Compare schools and check attendance boundaries in Surrey and Vancouver.",
   "category": "places",
   "tags": [
     "schools",
@@ -17,7 +17,10 @@
     "Québec",
     "Manitoba",
     "Saskatchewan",
-    "Newfoundland and Labrador"
+    "Newfoundland and Labrador",
+    "Yukon",
+    "Northwest Territories",
+    "Nunavut"
   ],
   "icon": "landmark",
   "url": "/schoolcompass/",
@@ -26,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Ten provincial directories with different dates and coverage. Manitoba profiles rotate in batches. Saskatchewan uses a dated registry. Newfoundland and Labrador includes NLSchools and the French-language board. Four dated catchment layers cover Surrey and Vancouver.",
+    "detail": "Ten provincial directories with different dates and coverage. Manitoba profiles rotate in batches. Saskatchewan uses a dated registry. Newfoundland and Labrador includes NLSchools and the French-language board. Four dated catchment layers cover Surrey and Vancouver. Archived 2023–2024 Statistics Canada territorial school snapshots with current official directory links.",
     "cadence": "Daily",
     "probes": [
       {

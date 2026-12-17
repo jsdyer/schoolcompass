@@ -15,3 +15,5 @@
 
 The source files are normalized with their provenance. Original raw binaries are not redistributed. The JSON/CSV downloads are derivative public-data products subject to each publisher’s own terms; the MIT licence applies to application code. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
 
+
+- Statistics Canada, [Open Database of Educational Facilities, v3.0.1](https://www.statcan.gc.ca/en/lode/databases/odef), [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Adapted from the school-only directory source IDs 42 (Nunavut, 2024-10-08), 45 (Yukon, 2024-10-21), and 47 (Northwest Territories, 2023-10-17); other ODEF providers and postsecondary records are not included. Source dates are not current school years. Census subdivision is a fallback for missing locality, and missing geometry and grades remain unknown. Each result links to its current territorial school directory. The archive ZIP is fetched once per refresh.

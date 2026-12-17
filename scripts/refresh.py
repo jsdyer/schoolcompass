@@ -1,6 +1,7 @@
 """Retrieve reviewed public sources, validate complete captures, then replace atomically."""
 import csv,io,json,hashlib,re,time,zipfile,ssl
 from urllib.error import URLError
+from functools import lru_cache
 from http.client import IncompleteRead
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
@@ -76,6 +77,10 @@ def base(s,key,name,province,city,kind,address='',postal='',operator='',phone=''
  if not text(key) or not text(name):raise ValueError('Missing source ID or name')
  return dict(id=s['id']+'-'+text(key),name=text(name),province=province,community=text(city) or 'Not reported',kind=text(kind) or 'Not reported',address=text(address),postal=text(postal),operator=text(operator),phone=text(phone),record_url=safe_url(url),programs=programs or [],details={k:text(v) or 'Not reported' for k,v in (details or {}).items()},latitude=number(lat),longitude=number(lon),aliases=text(aliases),source_id=s['id'])
 
+@lru_cache(maxsize=1)
+def fetch_odef(url):
+ return fetch(url)
+
 def parse(s,b):
  kind=s['kind'];out=[]
  if kind=='bc_school':
@@ -87,6 +92,17 @@ def parse(s,b):
    if not r.get('School Number'):continue
    extract=number(r.get('Extract Date'));extract=(datetime(1899,12,30)+timedelta(days=extract)).date().isoformat() if extract else r.get('Extract Date','')
    out.append(base(s,r['School Number'].zfill(6),r['School Name'],'ON',r.get('City') or r.get('Municipality'),r['School Level'],r['Street'],r['Postal Code'],r['Board Name'],r['Phone Number'],r.get('School Website') or r.get('Board Website'),programs=[r['School Language']+' instruction'] if r['School Language'] else [],details={'School number':r['School Number'].zfill(6),'School year':'2024/2025','Grades':r['Grade Range'],'Language':r['School Language'],'Sector':r['School Type'],'Enrolment (published; not capacity)':r['Enrolment'],'Source extract date':extract,'Board website':safe_url(r['Board Website'])},lat=r.get('Latitude'),lon=r.get('Longitude')))
+ elif kind=='odef_school':
+  with zipfile.ZipFile(io.BytesIO(b)) as z:
+   entries=csv_rows(z.read('ODEF_v3.0.1/odef_v3_0_1.csv'))
+  def clean(v):return '' if text(v)=='..' else text(v)
+  for row in entries:
+   if row['source_id']!=s['odef_source'] or row['province_code']!=s['province']:continue
+   r={k:clean(v) for k,v in row.items()}
+   point=re.fullmatch(r'POINT \(([-.0-9]+) ([-.0-9]+)\)',r['geometry'])
+   grades=' – '.join(filter(None,[r['min_grade'],r['max_grade']]))
+   programs=[label for key,label in [('french_immersion','French immersion'),('early_immersion','Early French immersion'),('middle_immersion','Middle French immersion'),('late_immersion','Late French immersion')] if r[key]=='1']
+   out.append(base(s,r['unique_id'],r['facility_name'],s['province'],r['addressLocality'] or r['csdname'],r['facility_type'] or 'School',r['streetAddress'] or r['full_address'],r['postalCode'],r['authority_name'],url=s['official'],programs=programs,details={'Grades (historical)':grades,'Source directory date':r['date_updated'],'School number':r['school_id'],'Community basis':'Published locality' if r['addressLocality'] else 'Census subdivision','Current status':'Check territorial directory'},lat=point[2] if point else None,lon=point[1] if point else None,aliases=r['csdname']))
  elif kind=='sk_school':
   out=[base(s,url=s['url'],**fields) for fields in saskatchewan(csv_rows(b))]
  elif kind=='fr_school':
@@ -183,7 +199,7 @@ def retrieve(s,profiles=None):
   b=json.dumps({'features':features}).encode();meta['download_url']=s['url']+'/query?'+urlencode(dict(params,resultOffset=0));meta['source_modified']=None
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
- b,h=fetch(url)
+ b,h=fetch_odef(url) if s['kind']=='odef_school' else fetch(url)
  if s.get('api') and s['kind'] in ('bc_school','on_school'):
   # Both CKAN entries specify the byte count of the actual CSV or XLSX.
   size=resource.get('size')
