@@ -52,6 +52,9 @@ body:not(.directory) h1 {color:var(--accent); border-bottom:5px solid var(--yell
 #compare:enabled,.record button:not([aria-pressed=true]) {background:#ffdc71; border-color:#c58a00; font-weight:650}
 #compare:enabled:hover,.record button:not([aria-pressed=true]):hover {background:#ffca28}
 #message:empty {display:none}
+#board-name, #powerschool-link {overflow-wrap:anywhere; margin:.4rem 0}
+#board-name {font-weight:650}
+#powerschool-link {font-size:.95rem}
 #message {overflow-wrap:anywhere}
 #result-count,#comparison,#search {scroll-margin-top:1rem}
 #comparison {max-width:100%}

@@ -7,6 +7,10 @@
   "tag_label": "Language or program",
   "default_query": "Langley",
   "default_province": "BC",
+  "powerschool_guides": [
+    {"province": "ON", "operator": "Toronto DSB", "guide": "toronto"},
+    {"province": "NS", "operator": "Cape Breton Victoria Regional Centre for Education", "guide": "cape-breton"}
+  ],
   "presets": [
     [
       "Langley schools",

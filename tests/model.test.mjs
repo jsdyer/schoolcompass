@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {filterRows,csvCell,exportCsv,safeLink} from '../web/model.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {filterRows,csvCell,exportCsv,safeLink,linkedBoard} from '../web/model.mjs';
 const rows=[{id:'qc-trade-1234-5678-90',name:'Électricité Exemple',province:'QC',community:'Montréal',kind:'Entrepreneur',programs:['16'],aliases:'Autre Société',postal:'H1A1A1'},{id:'bc-1',name:'Example School',province:'BC',community:'Langley',kind:'Elementary',programs:['Early French immersion']}];
 test('accent-insensitive multi-term search and nondefault data expansion',()=>{assert.equal(filterRows(rows,{query:'electricite montreal'}).length,1);assert.equal(filterRows(rows,{query:'autre societe'}).length,1);assert.equal(filterRows([...rows,{...rows[1],id:'new',community:'Kelowna'}],{query:'kelowna'}).length,1)});
 test('licence search accepts spacing and punctuation without treating missing hits as status',()=>{assert.equal(filterRows(rows,{query:'1234567890'}).length,1);assert.equal(filterRows(rows,{query:'1234 5678 90'}).length,1);assert.equal(filterRows(rows,{query:'9999999999'}).length,0)});
@@ -7,6 +7,23 @@ test('CSV prevents spreadsheet formulas and preserves quotes and source dates',(
 test('untrusted URLs never become script or credential links',()=>{assert.equal(safeLink('javascript:alert(1)'),'');assert.equal(safeLink('https://person:password@example.org'),'');assert.equal(safeLink('https://example.org'),'https://example.org/')});
 
 test('exact community links exclude similarly named places',()=>{const extra={...rows[1],id:'bc-2',community:'Fort Langley'};assert.equal(filterRows([...rows,extra],{province:'BC',community:'Langley'}).length,1);assert.equal(filterRows([...rows,extra],{query:'Langley'}).length,2)});
+
+test('board, community, province, program, shortlist and query all constrain results',()=>{
+ const first={...rows[1],operator:'Toronto DSB',province:'ON',community:'Toronto'};
+ const second={...first,id:'on-2',operator:'Toronto CDSB'};
+ const sample=[first,second,{...first,id:'on-3',community:'North York'},{...first,id:'on-4',operator:null}];
+ assert.equal(filterRows(sample,{query:'Toronto DSB'}).length,3);
+ assert.deepEqual(filterRows(sample,{board:'Toronto DSB',province:'ON',community:'Toronto',query:'Example',kind:'Elementary',tag:'Early French immersion',saved:new Set([first.id,second.id])}),[first]);
+ assert.deepEqual(filterRows(sample,{board:'Toronto DSB',province:'NS'}),[]);
+ assert.deepEqual(filterRows(sample,{board:'Toronto'}),[]);
+ const board=(search,province='ON')=>linkedBoard(new URLSearchParams(search),sample,province);
+ assert.equal(board('province=on&board=Toronto+DSB'),'Toronto DSB');
+ assert.equal(board('board=Toronto+CDSB',''),'Toronto CDSB');
+ assert.equal(board('province=ON'),'');
+ for(const search of ['board=Toronto','board=Toronto+DSB&board=Toronto+CDSB','province=ON&province=BC&board=Toronto+DSB','province=XX&board=Toronto+DSB'])assert.equal(board(search),null);
+ assert.equal(board('province=NS&board=Toronto+DSB','NS'),null);
+ assert.equal(board('province=XX&board=Toronto+DSB',''),null);
+});
 
 test('postal codes match either published spacing convention',()=>{
  const school={...rows[0],id:'ns-school-1',postal:'B3H 0A4'};

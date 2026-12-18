@@ -19,6 +19,8 @@
     <div class="jump"><button class="primary" id="jump" disabled>View results ↓</button><button id="reset">Clear filters</button></div>
     <div class="filters">
       <label>Exact community<select id="community"><option>All communities</option></select></label><p id="town-warning" class="warning" role="alert" hidden>This link didn’t match a single community in the school directory. Check the province and choose a community, or reset the search.</p>
+      <label>Exact board or operator<select id="board"><option>All boards and operators</option></select></label>
+      <p id="board-warning" class="warning" role="alert" hidden>This board link did not match the directory. Choose the province and board again or clear the filters.</p>
       <label>School type or level<select id="kind"><option>All types</option></select></label>
       <label>Language or program<select id="tag"><option>All programs</option></select></label>
     </div>
@@ -28,6 +30,8 @@
   </section>
   <div class="matches">
     <h2 id="result-count" aria-live="polite" tabindex="-1">Example records</h2>
+    <p id="board-name" hidden></p>
+    <p id="powerschool-link" hidden></p>
     <div class="actions tools"><button id="shortlist" aria-pressed="false">Shortlist (0)</button><button id="compare" disabled>Compare shortlist</button><button id="export">Export results CSV</button><button id="share">Copy search link</button><button id="print">Print</button></div>
     <p id="care-link" hidden></p>
     <p id="message" role="status"></p>

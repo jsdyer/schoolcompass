@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 import tempfile,shutil,threading,json,os
+from urllib.parse import urlencode,parse_qs,urlsplit
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -160,6 +161,37 @@ def main():
      page.wait_for_selector('#care-link a')
      assert page.get_attribute('#care-link a','href')=='https://coolcode.ca/carecompass/?province=SK&community=Fort+Qu%27Appelle'
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    published=json.loads((ROOT/'dist/data/search.json').read_text())['records']
+    for width,code,operator,key in [(1280,'ON','Toronto DSB','toronto'),(320,'NS','Cape Breton Victoria Regional Centre for Education','cape-breton')]:
+     page.set_viewport_size({'width':width,'height':844})
+     page.goto(base+'?'+urlencode({'province':code,'board':operator}))
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     count=sum(r['province']==code and r['operator']==operator for r in published)
+     assert count>0 and page.inner_text('#result-count')==f'{count:,} matching schools'
+     assert page.input_value('#board')==operator and operator in page.inner_text('#board-name')
+     assert page.input_value('#query')==''
+     assert page.get_attribute('#powerschool-link a','href')=='https://coolcode.ca/breachledger/cases/powerschool/?board='+key
+     assert page.get_attribute('#powerschool-link a','referrerpolicy')=='no-referrer'
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+     assert parse_qs(urlsplit(page.url).query)=={'province':[code],'board':[operator]}
+     page.fill('#query','nonmatching-private-example')
+     page.wait_for_selector('#results .empty')
+     assert page.is_hidden('#powerschool-link') and page.input_value('#board')==operator
+     page.fill('#query','')
+     page.wait_for_selector('#powerschool-link a')
+     page.select_option('#board','')
+     assert 'board=' not in page.url and page.is_hidden('#powerschool-link')
+     page.select_option('#board',operator)
+     page.click('#reset')
+     assert page.input_value('#board')=='' and 'board=' not in page.url and page.is_hidden('#board-name')
+    for value in ['ON&board=Toronto','NS&board=Toronto+DSB','ON&board=Toronto+DSB&board=Toronto+CDSB']:
+     page.goto(base+'?province='+value)
+     page.wait_for_selector('#board-warning')
+     page.wait_for_selector('#results .empty')
+     assert page.is_hidden('#powerschool-link') and page.is_disabled('#export') and page.is_disabled('#share')
+    page.select_option('#board','Toronto CDSB')
+    page.wait_for_selector('#results .record')
+    assert page.is_hidden('#board-warning') and page.is_enabled('#export') and page.is_hidden('#powerschool-link')
     for value in ['BC&community=Fort+Lang','ON&community=FORT+LANGLEY','BC&community=V1A+2B3']:
      page.goto(base+'?province='+value)
      page.wait_for_selector('#town-warning')
