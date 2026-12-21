@@ -146,6 +146,19 @@ def main():
     page.get_by_role('link',name='Vancouver Central Library',exact=True).click()
     assert page.locator('h1').inner_text()=='School catchments at Vancouver Central Library'
     base=f'http://127.0.0.1:{server.server_port}/{name}/'
+    for width in (1280, 320):
+     page.set_viewport_size({'width':width,'height':844})
+     for folder in (Path(tmp)/name/'catchments').glob('*-elementary-*'):
+      page.goto(base+'catchments/'+folder.name+'/')
+      assert page.get_by_role('img',name='catchment').count()==1
+      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+      page.screenshot(path=str(shots/(folder.name+'-'+str(width)+'.png')),full_page=True)
+      if width==320:
+       number=page.locator('dl dd').nth(1).inner_text()
+       school=page.locator('h1').inner_text().removesuffix(' catchment map')
+       page.get_by_role('link',name='View in SchoolCompass').click()
+       page.wait_for_selector('#results[aria-busy="false"] .record')
+       assert number in page.url and school in page.locator('#results').inner_text()
     for width in [1280,360]:
      page.set_viewport_size({'width':width,'height':844})
      page.goto(base+'?province=BC&community=FORT+LANGLEY&unrelated=private')

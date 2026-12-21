@@ -4,6 +4,7 @@ from hashlib import sha256
 import subprocess
 from html import escape as h
 from search_metadata import add_search_metadata
+from school_guides import campus_points, school_guides, school_page, school_index
 
 NOTE = ('A point on a boundary can match both neighbours. Overlapping areas can also return multiple names. '
         'The board confirms the applicable school and program for a residential address, enrolment and available space.')
@@ -24,9 +25,11 @@ def match_cards(matches, data):
     return ''.join(cards)
 
 
-def write_pages(root, out, tool):
+def write_pages(root, out, tool, capture, selected, slugify):
     data = json.loads((out/'data/catchments.json').read_text())
-    matched = json.loads(subprocess.check_output(['node',str(root/'scripts/catchment_examples.mjs'),str(out/'data/catchments.json')]))
+    points = campus_points(capture,selected)
+    matched = json.loads(subprocess.check_output(['node',str(root/'scripts/catchment_examples.mjs'),str(out/'data/catchments.json'), json.dumps(points)]))
+    guides = school_guides(capture,data,selected,matched,slugify)
     pages = []
     examples = data['examples']
     default = next(iter(examples))
@@ -54,7 +57,7 @@ def write_pages(root, out, tool):
     for key, value in values.items():
         content = content.replace('{{'+key+'}}',value)
     script_version = sha256((root/'web/catchments/lookup.mjs').read_bytes()).hexdigest()[:12]
-    page('', 'Surrey and Vancouver school catchment lookup','Check an address or map point against published elementary and secondary school catchments in Surrey and Vancouver, BC.',content+examples_list+sources+related+f'<script type="module" src="lookup.mjs?v={script_version}"></script>')
+    page('', 'Surrey and Vancouver school catchment lookup','Check an address or map point against published elementary and secondary school catchments in Surrey and Vancouver, BC.',content+school_index(guides)+examples_list+sources+related+f'<script type="module" src="lookup.mjs?v={script_version}"></script>')
     for slug, x in examples.items():
         matches = matched[slug]
         if not {r['level'] for r in matches if r['district']==x['district']} >= {'Elementary','Secondary'}:
@@ -64,4 +67,6 @@ def write_pages(root, out, tool):
         description = x['address']+', '+x['district']+' is in the published catchments for '+names+'.'
         body = f'<h1>{h(title)}</h1><p class="intro">{h(description)}</p><p>This example uses the civic-address point of a public library. <a href="{h(x["source"])}">Library address and hours</a>.</p><p>Latitude, longitude: {number(x["point"])}. Address point from the BC Address Geocoder.</p><div class="match-list">{match_cards(matches,data)}</div><p>{NOTE}</p><p><a class="button" href="../?example={h(slug)}">Open this point on the map</a> <a href="{h(data["districts"][x["district"]]["locator"])}">Confirm with the district</a></p>'
         page(slug,title,description,body+sources+related)
-    return pages
+    for key, guide in guides.items():
+        page(key, *school_page(guide, data, guides))
+    return pages, guides

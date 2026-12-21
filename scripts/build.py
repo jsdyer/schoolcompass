@@ -50,6 +50,7 @@ def build(root=ROOT):
   if name in seen:continue
   seen.add(name);rows=[r for r in records if r['province']==p and slug(r['community'])==slug(q)]
   if rows:guides.append((name,q+', '+p,rows,{'province':p,'community':rows[0]['community'],'query':''}))
+ catchment_urls,school_maps=write_pages(root,out,tool,capture,config.get("catchment_guides",[]),slug)
  urls=['https://coolcode.ca'+tool['url']];directory=[]
  for name,label,rows,params in guides:
   route=tool['url']+'communities/'+name+'/';directory.append((name,label,len(rows)));folder=out/'communities'/name;folder.mkdir(parents=True)
@@ -57,7 +58,10 @@ def build(root=ROOT):
   counts=Counter(r['kind'] for r in rows);used=[s for s in sources if any(r['source_id']==s['id'] for r in rows)]
   body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(config['caution'])+'</p><ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records, alphabetically. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']]) for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used)+related
   if name in ('bc','bc-vancouver','bc-surrey'):
-   body += '<p><a href="../../catchments/">Find the Surrey or Vancouver elementary and secondary catchments for an address</a></p>'
+   maps=''.join(f'<li><a href="../../catchments/{key}/">{h(school["name"])} catchment map</a></li>' for key,school in school_maps.items() if name=='bc' or name=='bc-'+slug(school['district']))
+   links='<p><a href="../../catchments/">Find the Surrey or Vancouver elementary and secondary catchments for an address</a></p>'
+   if maps:links+='<ul>'+maps+'</ul>'
+   body=body.replace('<div class="actions">',links+'<div class="actions">',1)
   page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg?v=2"><meta name="theme-color" content="#173e92"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
   page=add_search_metadata(page,dict(tool,url=route,title=title,description=str(len(rows))+' source records in '+label));(folder/'index.html').write_text(page);write_csv(folder/'records.csv',rows,source_map);urls.append(url)
  nav='<ul class="guide-list">'+''.join('<li><a href="'+name+'/">'+h(label)+'</a> · '+str(count)+'</li>' for name,label,count in directory)+'</ul>'
@@ -67,7 +71,7 @@ def build(root=ROOT):
  # Visible initial examples work without JavaScript and are replaced after search loads.
  examples=[r for r in records if r['province']==config['default_province'] and slug(config['default_query']) in slug(r['community'])][:4]
  main=main.replace('<!-- initial-results -->',''.join(record_html(r,source_map[r['source_id']]) for r in examples));(out/'index.html').write_text(main)
- urls.extend(write_pages(root, out, tool))
+ urls.extend(catchment_urls)
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(u)+'</loc></url>' for u in urls)+'</urlset>')
  (out/'data/build.json').write_text(json.dumps({'records':len(records),'community_guides':len(guides),'source_checked_at':capture['checked_at']}))
  print('Built',len(records),'records and',len(guides),'source-backed community guides')

@@ -11,6 +11,12 @@
     {"province": "ON", "operator": "Toronto DSB", "guide": "toronto"},
     {"province": "NS", "operator": "Cape Breton Victoria Regional Centre for Education", "guide": "cape-breton"}
   ],
+  "catchment_guides": [
+    {"number": "03636069", "name": "Bear Creek Elementary", "district": "Surrey"},
+    {"number": "03636162", "name": "Bayridge Elementary", "district": "Surrey"},
+    {"number": "03939136", "name": "False Creek Elementary", "district": "Vancouver"},
+    {"number": "03939140", "name": "Elsie Roy Elementary", "district": "Vancouver"}
+  ],
   "presets": [
     [
       "Langley schools",

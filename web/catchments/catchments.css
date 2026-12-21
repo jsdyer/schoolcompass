@@ -26,3 +26,41 @@
 .catch-main .lookup-card button {background:var(--accent);color:white;border-color:var(--accent)}
 .catch-main .lookup-card button:enabled:hover {background:#102d69}
 .catch-main .example-grid article,.catch-main .match-list article {border-color:var(--line);border-top:4px solid var(--yellow)}
+
+/* Public school guides use the directory’s blue ink and yellow tabs. */
+.campus-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));gap:.6rem;list-style:none;padding:0}
+.campus-list li {background:white;padding:.8rem;border-left:4px solid var(--yellow)}
+.campus-guide h1 {max-width:none;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+.campus-guide .intro {margin:.5rem 0}
+.campus-guide [data-coolcode-commitments] {margin:.3rem 0;color:var(--muted);font-size:.9rem}
+.campus-sheet,.campus-details {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.3rem,3vw,2rem);margin:1.35rem 0}
+.campus-sheet {background:white;border:1px solid var(--line);border-radius:.55rem;padding:1rem;box-shadow:0 4px 0 #d4def0;align-items:center}
+.campus-guide section,.campus-guide figure,.campus-guide h2 {margin:0}
+.campus-guide h2 {line-height:1.2}
+.campus-guide p {margin:.75rem 0}
+.campus-sheet section {padding:.5rem 1rem .5rem 0}
+.campus-sheet .button {display:inline-block;font-weight:650}
+.campus-sheet figcaption {font-size:.92rem;margin-top:.55rem}
+.campus-sheet figcaption span {display:block;color:var(--muted)}
+.campus-map {display:block;width:100%;background:#f1f6fc;border-radius:.35rem;overflow:hidden}
+.campus-map .nearby {stroke:#94acd0;fill:#dfe9f8}
+.campus-map .chosen {fill:#ffdc73;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.campus-map circle {fill:var(--accent);stroke:white;stroke-width:2}
+.campus-map .campus {fill:var(--ink);stroke-width:4}
+.campus-map text {font-size:21px;font-weight:750;text-anchor:middle;fill:white}
+.campus-map .reference,.campus-map .reference text {fill:var(--ink);font-size:18px;stroke:#f1f6fc;stroke-width:3;paint-order:stroke}
+.campus-details {grid-template-columns:repeat(2,minmax(0,1fr));margin:2rem 0}
+.campus-details ol {padding-left:1.75rem}
+.campus-details li {padding-left:.35rem}
+.campus-details li::marker {font-weight:750;color:var(--accent)}
+.campus-details dt,.campus-details dd {border-color:var(--line)}
+.campus-sources {padding-top:1.1rem;border-top:1px solid var(--line);font-size:.95rem}
+.campus-sources ul {padding-left:1.25rem}
+.campus-sources li+li {margin-top:.7rem}
+@media(max-width:740px) {
+  .campus-sheet,.campus-details {grid-template-columns:minmax(0,1fr)}
+  .campus-sheet {padding:.6rem;gap:1rem}
+  .campus-sheet section {padding:.6rem}
+  .campus-sheet figcaption {padding:0 .35rem}
+  .campus-guide h1 {text-wrap:balance}
+}
