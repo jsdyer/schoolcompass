@@ -1,6 +1,6 @@
 """Retrieve reviewed public sources, validate complete captures, then replace atomically."""
 import csv,io,json,hashlib,re,time,zipfile,ssl
-from urllib.error import URLError
+from urllib.error import HTTPError,URLError
 from functools import lru_cache
 from http.client import IncompleteRead
 from datetime import datetime,timezone,timedelta
@@ -253,7 +253,12 @@ def main():
  profiles=json.loads(profile_path.read_text()) if profile_path.exists() else {}
  records=[];sources=[]
  for s in config['sources']:
-  rows,meta=retrieve(s,profiles);records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows))
+  try:
+   rows,meta=retrieve(s,profiles)
+  except HTTPError as error:
+   print(f"::error::{s['id']} directory refresh failed with HTTP {error.code}. The saved directory was not replaced.",flush=True)
+   raise
+  records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows),flush=True)
  validate(records,sources,config,previous)
  capture={'schema':1,'checked_at':min(s['retrieved_at'] for s in sources),'sources':sources,'records':records}
  path.parent.mkdir(exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(path)

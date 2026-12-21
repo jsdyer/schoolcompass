@@ -8,6 +8,17 @@ from refresh import parse,validate,base
 from build import build,slug
 
 class DirectoryTests(unittest.TestCase):
+ def test_failed_provider_is_named_and_cannot_replace_the_directory(self):
+  from unittest.mock import patch
+  from urllib.error import HTTPError
+  import refresh
+  snapshot=ROOT/'web/data/latest.json'
+  before=snapshot.read_bytes()
+  failed=json.loads((ROOT/'config.json').read_text())['sources'][0]['id']
+  with patch.object(refresh,'retrieve',side_effect=HTTPError('u',503,'',{},None)),patch('builtins.print') as log:
+   with self.assertRaises(HTTPError):refresh.main()
+   self.assertIn(f'{failed} directory refresh failed with HTTP 503',log.call_args.args[0])
+  self.assertEqual(snapshot.read_bytes(),before)
  def test_provincial_download_must_match_the_selected_resource(self):
   from unittest.mock import patch
   import refresh

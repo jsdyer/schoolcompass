@@ -60,6 +60,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 ```
 
+If a directory download fails with an HTTP error, the job log names the source ID and status code. Match the ID to its publisher in `config.json` before retrying.
+
 The BC CSV and Ontario workbook must match the exact file sizes in their provincial catalogues. The importer rejects a missing or ambiguous source ID and any length mismatch before reading school rows.
 
 If the French-language board’s directory in Newfoundland and Labrador is incomplete or unavailable, the collector checks the [board’s published JSON version of the same directory](https://csfp.nl.ca/wp-json/wp/v2/pages/4859). The URL and file hash identify the response used. Both formats must supply all school names, links, communities and grades. The refresh stops if neither passes.

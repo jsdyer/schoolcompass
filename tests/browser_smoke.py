@@ -59,7 +59,9 @@ def main():
     page.fill('#query','20 Nisutlin Drive')
     page.get_by_role('heading',name='Christ the King Elementary School').wait_for()
     page.goto(f'http://127.0.0.1:{server.server_port}/{name}/?query=Iqaluit')
-    page.wait_for_selector('#results .record')
+    # Server-rendered Langley cards can be present before the shared query loads.
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'Aqsarniit Ilinniarvik' in page.locator('#results').text_content()
     assert page.input_value('#province')==''
     page.get_by_role('button',name='Langley schools').click()
     page.locator('#query').fill('Citadel High')
@@ -147,7 +149,7 @@ def main():
     for width in [1280,360]:
      page.set_viewport_size({'width':width,'height':844})
      page.goto(base+'?province=BC&community=FORT+LANGLEY&unrelated=private')
-     page.wait_for_selector('#results .record')
+     page.wait_for_selector('#results[aria-busy="false"] .record')
      assert page.input_value('#community')=='Fort Langley'
      assert page.is_hidden('#town-warning')
      assert all(v=='BC · Fort Langley' for v in page.locator('#results .eyebrow').all_text_contents())
@@ -157,7 +159,7 @@ def main():
      assert page.get_attribute('#care-link a','referrerpolicy')=='no-referrer'
      assert 'private' not in page.url
      page.goto(base+'?province=SK&community=Fort+Qu%27Appelle')
-     page.wait_for_selector('#results .record')
+     page.wait_for_selector('#results[aria-busy="false"] .record')
      page.wait_for_selector('#care-link a')
      assert page.get_attribute('#care-link a','href')=='https://coolcode.ca/carecompass/?province=SK&community=Fort+Qu%27Appelle'
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
