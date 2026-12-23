@@ -21,6 +21,10 @@ def check(config, directory, status, maps, map_status):
             raise ValueError('Source identity or record count mismatch')
         if not datetime.fromisoformat(s['retrieved_at']).tzinfo:
             raise ValueError('Missing source time zone')
+        if 'independent_checked_at' in s and (
+                s['id'] != 'ab-schools' or s['independent_checked_at'] != s['retrieved_at']
+                or s['download_url'] != required[s['id']]['url']):
+            raise ValueError('Invalid independent directory date')
         if 'retained' in s:
             outage = s['retained']
             if (s['id'] != 'ab-schools' or outage['http_status'] != 503
@@ -28,7 +32,7 @@ def check(config, directory, status, maps, map_status):
                     or datetime.fromisoformat(outage['attempted_at']) <= datetime.fromisoformat(s['retrieved_at'])):
                 raise ValueError('Invalid evidence for a retained directory')
     expected = [source_summary(s) for s in sources]
-    oldest = min(s['retrieved_at'] for s in sources)
+    oldest = min((s['retrieved_at'] for s in sources), key=datetime.fromisoformat)
     if (status != dict(checked_at=oldest,records=len(records),sources=expected)
             or directory['checked_at'] != oldest):
         raise ValueError('Directory summary mismatch')
@@ -43,8 +47,8 @@ def check(config, directory, status, maps, map_status):
         raise ValueError('Boundary summary mismatch')
 
 
-def load():
-    return [json.loads((ROOT/path).read_text(encoding='utf-8')) for path in
+def load(root=ROOT):
+    return [json.loads((root/path).read_text(encoding='utf-8')) for path in
             ('config.json','web/data/latest.json','web/data/status.json',
              'web/data/catchments.json','web/data/catchment-status.json')]
 

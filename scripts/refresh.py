@@ -269,7 +269,12 @@ def retain_alberta(source,previous,error):
 def source_summary(source):
  summary={k:source.get(k) for k in ('id','records','retrieved_at','resource_modified','edition')}
  if 'retained' in source:summary['retained']=source['retained']
+ if 'independent_checked_at' in source:summary['independent_checked_at']=source['independent_checked_at']
  return summary
+
+def write_directory(path,capture):
+ path.parent.mkdir(exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(path)
+ (path.parent/'status.json').write_text(json.dumps({'checked_at':capture['checked_at'],'records':len(capture['records']),'sources':[source_summary(s) for s in capture['sources']]},ensure_ascii=False,indent=2)+'\n')
 
 def main():
  config=json.loads((ROOT/'config.json').read_text());path=ROOT/'web/data/latest.json';previous=json.loads(path.read_text()) if path.exists() else None
@@ -287,9 +292,8 @@ def main():
     raise
   records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows),flush=True)
  validate(records,sources,config,previous)
- capture={'schema':1,'checked_at':min(s['retrieved_at'] for s in sources),'sources':sources,'records':records}
- path.parent.mkdir(exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(path)
- (path.parent/'status.json').write_text(json.dumps({'checked_at':capture['checked_at'],'records':len(records),'sources':[source_summary(s) for s in sources]},ensure_ascii=False,indent=2)+'\n')
+ capture={'schema':1,'checked_at':min((s['retrieved_at'] for s in sources),key=datetime.fromisoformat),'sources':sources,'records':records}
+ write_directory(path,capture)
  if profiles:
   tmp=profile_path.with_suffix('.tmp');tmp.write_text(json.dumps(profiles,ensure_ascii=False,sort_keys=True,indent=2)+'\n');tmp.replace(profile_path)
  print('Validated',len(records),'records. Retained directories:',[s['id'] for s in sources if 'retained' in s])
