@@ -247,6 +247,30 @@ def validate(records,sources,config,previous=None):
   if count<s['minimum']:raise ValueError('Incomplete source: '+s['id'])
   old=sum(r['source_id']==s['id'] for r in (previous or {}).get('records',[]))
   if old and count<old*config['minimum_retained_fraction']:raise ValueError('Unexpected source shrink: '+s['id'])
+def retain_alberta(source,previous,error):
+ """Keep one intact workbook edition during the province's HTTP 503 outage."""
+ if (source['id']!='ab-schools' or source['kind']!='ab_school' or
+     error.code!=503 or error.url!=source['url'] or not previous):
+  raise error
+ saved,=[s for s in previous['sources'] if s['id']==source['id']]
+ rows=[r for r in previous['records'] if r['source_id']==source['id']]
+ attempted_at=datetime.now(timezone.utc).isoformat(timespec='seconds')
+ if (any(saved.get(k)!=v for k,v in source.items() if k!='minimum')
+    or saved['download_url']!=error.url or saved['records']!=len(rows)
+    or len(rows)<source['minimum'] or not re.fullmatch('[0-9a-f]{64}',saved['sha256'])
+    or datetime.fromisoformat(saved['retrieved_at'])>=datetime.fromisoformat(attempted_at)
+    or any(r['province']!='AB' or not r['id'].startswith('ab-schools-')
+           or saved['edition']!='School Information Report extracted '+r['details']['Source extract date']
+           for r in rows)):
+  raise ValueError('Cannot confirm the retained Alberta directory') from error
+ print(f"::warning::ab-schools HTTP 503. Keeping {len(rows)} records retrieved {saved['retrieved_at']}. All-source freshness remains limited by this check.",flush=True)
+ return rows,dict(saved,retained={'attempted_at':attempted_at,'http_status':503})
+
+def source_summary(source):
+ summary={k:source.get(k) for k in ('id','records','retrieved_at','resource_modified','edition')}
+ if 'retained' in source:summary['retained']=source['retained']
+ return summary
+
 def main():
  config=json.loads((ROOT/'config.json').read_text());path=ROOT/'web/data/latest.json';previous=json.loads(path.read_text()) if path.exists() else None
  profile_path=path.parent/'mb-profiles.json'
@@ -256,14 +280,17 @@ def main():
   try:
    rows,meta=retrieve(s,profiles)
   except HTTPError as error:
-   print(f"::error::{s['id']} directory refresh failed with HTTP {error.code}. The saved directory was not replaced.",flush=True)
-   raise
+   try:
+    rows,meta=retain_alberta(s,previous,error)
+   except HTTPError:
+    print(f"::error::{s['id']} directory refresh failed with HTTP {error.code}. The saved directory was not replaced.",flush=True)
+    raise
   records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows),flush=True)
  validate(records,sources,config,previous)
  capture={'schema':1,'checked_at':min(s['retrieved_at'] for s in sources),'sources':sources,'records':records}
  path.parent.mkdir(exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(capture,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(path)
- (path.parent/'status.json').write_text(json.dumps({'checked_at':capture['checked_at'],'records':len(records),'sources':[{k:s.get(k) for k in ['id','records','retrieved_at','resource_modified','edition']} for s in sources]},ensure_ascii=False,indent=2)+'\n')
+ (path.parent/'status.json').write_text(json.dumps({'checked_at':capture['checked_at'],'records':len(records),'sources':[source_summary(s) for s in sources]},ensure_ascii=False,indent=2)+'\n')
  if profiles:
   tmp=profile_path.with_suffix('.tmp');tmp.write_text(json.dumps(profiles,ensure_ascii=False,sort_keys=True,indent=2)+'\n');tmp.replace(profile_path)
- print('Validated complete capture:',len(records))
+ print('Validated',len(records),'records. Retained directories:',[s['id'] for s in sources if 'retained' in s])
 if __name__=='__main__':main()

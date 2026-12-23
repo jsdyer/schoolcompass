@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import datetime
 import json
 from pathlib import Path
-from refresh import validate
+from refresh import validate, source_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,7 +21,13 @@ def check(config, directory, status, maps, map_status):
             raise ValueError('Source identity or record count mismatch')
         if not datetime.fromisoformat(s['retrieved_at']).tzinfo:
             raise ValueError('Missing source time zone')
-    expected = [{k:s.get(k) for k in ('id','records','retrieved_at','resource_modified','edition')} for s in sources]
+        if 'retained' in s:
+            outage = s['retained']
+            if (s['id'] != 'ab-schools' or outage['http_status'] != 503
+                    or s['download_url'] != required[s['id']]['url']
+                    or datetime.fromisoformat(outage['attempted_at']) <= datetime.fromisoformat(s['retrieved_at'])):
+                raise ValueError('Invalid evidence for a retained directory')
+    expected = [source_summary(s) for s in sources]
     oldest = min(s['retrieved_at'] for s in sources)
     if (status != dict(checked_at=oldest,records=len(records),sources=expected)
             or directory['checked_at'] != oldest):
