@@ -22,8 +22,11 @@ def open_directory(request):
       not isinstance(error.reason,ssl.SSLCertVerificationError) or
       error.reason.verify_code not in (20,21)):
    raise
- with urlopen('https://cacerts.digicert.com/ThawteG5TLSRSA4096SHA3842022CA1.crt',timeout=30) as response:
-  issuer=response.read(32769)
+ try:
+  with urlopen('https://cacerts.digicert.com/ThawteG5TLSRSA4096SHA3842022CA1.crt',timeout=30) as response:
+   issuer=response.read(32769)
+ except (TimeoutError,URLError) as error:
+  raise ValueError('Could not check the NLSchools intermediate certificate') from error
  if hashlib.sha256(issuer).hexdigest()!='48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c':
   raise ValueError('Review the NLSchools intermediate certificate')
  context=ssl.create_default_context()
@@ -31,15 +34,26 @@ def open_directory(request):
  context.load_verify_locations(cadata=issuer)
  return urlopen(request,timeout=60,context=context)
 
+NL_URL='https://nlschools.ca/schools/schooldirectory.jsp'
+
+def nl_timeout(error):
+ return isinstance(error,TimeoutError) or (isinstance(error,URLError) and
+        not isinstance(error,HTTPError) and isinstance(error.reason,TimeoutError))
+
 def fetch(url):
+ first_failure=None
  for attempt in range(3):
   try:
    with open_directory(Request(url,headers={'User-Agent':'CoolCode directory importer (+https://coolcode.ca/)'})) as r:
     b=r.read(150_000_001)
     if len(b)>150_000_000:raise ValueError('Source exceeds reviewed size limit')
     return b,dict(r.headers)
-  except Exception:
-   if attempt==2:raise
+  except Exception as error:
+   # A later timeout must not conceal a directory error on an earlier attempt.
+   if url==NL_URL and not nl_timeout(error) and first_failure is None:first_failure=error
+   if attempt==2:
+    if first_failure is not None and nl_timeout(error):raise first_failure
+    raise
    time.sleep(attempt+1)
 
 def text(x):return '' if x is None else str(x).strip()
@@ -224,6 +238,7 @@ def retrieve(s,profiles=None):
   day=parsedate_to_datetime(modified).date().isoformat()
   meta.update(resource_modified=day,edition='Saskatchewan registry file dated '+day+' · check current status')
  rows=parse(s,b)
+ if s['kind']=='nl_school':meta['archive_sha256']=nl_seal(meta,rows)
  if s['kind']=='qc_school':
   dates={f['properties']['DT_MAJ_GDUNO'] for f in json.loads(b)['features']}
   if len(dates)!=1:raise ValueError('Multiple or missing Québec directory dates')
@@ -266,6 +281,51 @@ def retain_alberta(source,previous,error):
  print(f"::warning::ab-schools HTTP 503. Keeping {len(rows)} records retrieved {saved['retrieved_at']}. All-source freshness remains limited by this check.",flush=True)
  return rows,dict(saved,retained={'attempted_at':attempted_at,'http_status':503})
 
+# The last pre-seal capture was checked against all 250 NLSchools rows.
+# Its original file hash, retrieval time and every parsed field are covered.
+NL_LEGACY_SEAL='1b2020f7ba34462c192d1e01ea6e4d38ea459b21beb27da284b0abbe15b0bea2'
+
+def nl_seal(saved,rows):
+ fields={k:v for k,v in saved.items() if k not in ('records','retained','archive_sha256')}
+ return hashlib.sha256(json.dumps([fields,rows],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def check_nl(source,saved,rows):
+ now=datetime.now(timezone.utc)
+ retrieved=datetime.fromisoformat(saved['retrieved_at'])
+ if (source['id']!='nl-schools' or source['kind']!='nl_school' or source['url']!=NL_URL
+    or any(saved.get(k)!=v for k,v in source.items() if k!='minimum')
+    or saved['download_url']!=NL_URL or saved.get('independent_checked_at') is not None
+    or type(saved['records']) is not int or saved['records']!=len(rows) or len(rows)<source['minimum']
+    or not retrieved.tzinfo or retrieved>now or not re.fullmatch('[0-9a-f]{64}',saved['sha256'])
+    or len({r['id'] for r in rows})!=len(rows) or len({r['record_url'] for r in rows})!=len(rows)
+    or any(r['province']!='NL' or r['source_id']!='nl-schools' or r['kind']!='NLSchools'
+           or not re.fullmatch(r'nl-schools-[0-9]+',r['id'])
+           or r['id']!='nl-schools-'+r['details']['Department ID']
+           or not re.fullmatch(r'https://nlschools[.]ca/schools/schoolprofile[.]jsp[?]id=[0-9]+',r['record_url'])
+           for r in rows)
+    or saved.get('archive_sha256',NL_LEGACY_SEAL)!=nl_seal(saved,rows)):
+  raise ValueError('Cannot confirm the NLSchools directory')
+ if 'retained' in saved:
+  outage=saved['retained']
+  if not isinstance(outage,dict) or set(outage)!={'reason','attempted_at'} or outage['reason']!='timeout':
+   raise ValueError('Unexpected NLSchools retention reason')
+  attempted=datetime.fromisoformat(outage['attempted_at'])
+  if not attempted.tzinfo or not retrieved<attempted<=now:
+   raise ValueError('Invalid NLSchools timeout date')
+
+def retain_nl(source,previous,error):
+ if (source['id']!='nl-schools' or source['kind']!='nl_school' or source['url']!=NL_URL
+    or source.get('api') or not previous or not nl_timeout(error)):
+  raise error
+ saved,=[s for s in previous['sources'] if s['id']==source['id']]
+ rows=[r for r in previous['records'] if r['source_id']==source['id']]
+ check_nl(source,saved,rows)
+ attempted_at=datetime.now(timezone.utc).isoformat(timespec='seconds')
+ meta=dict(saved,retained={'attempted_at':attempted_at,'reason':'timeout'})
+ check_nl(source,meta,rows)
+ print(f"::warning::nl-schools timed out. Keeping {len(rows)} records retrieved {saved['retrieved_at']}.",flush=True)
+ return rows,meta
+
 def source_summary(source):
  summary={k:source.get(k) for k in ('id','records','retrieved_at','resource_modified','edition')}
  if 'retained' in source:summary['retained']=source['retained']
@@ -290,6 +350,8 @@ def main():
    except HTTPError:
     print(f"::error::{s['id']} directory refresh failed with HTTP {error.code}. The saved directory was not replaced.",flush=True)
     raise
+  except (URLError,TimeoutError) as error:
+   rows,meta=retain_nl(s,previous,error)
   records.extend(rows);sources.append(dict(meta,records=len(rows)));print(s['id'],len(rows),flush=True)
  validate(records,sources,config,previous)
  capture={'schema':1,'checked_at':min((s['retrieved_at'] for s in sources),key=datetime.fromisoformat),'sources':sources,'records':records}

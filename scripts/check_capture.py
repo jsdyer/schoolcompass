@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import datetime
 import json
 from pathlib import Path
-from refresh import validate, source_summary
+from refresh import validate, source_summary, check_nl
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,7 +25,9 @@ def check(config, directory, status, maps, map_status):
                 s['id'] != 'ab-schools' or s['independent_checked_at'] != s['retrieved_at']
                 or s['download_url'] != required[s['id']]['url']):
             raise ValueError('Invalid independent directory date')
-        if 'retained' in s:
+        if s['id']=='nl-schools':
+            check_nl(required[s['id']],s,[r for r in records if r['source_id']==s['id']])
+        elif 'retained' in s:
             outage = s['retained']
             if (s['id'] != 'ab-schools' or outage['http_status'] != 503
                     or s['download_url'] != required[s['id']]['url']
