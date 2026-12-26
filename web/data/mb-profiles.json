@@ -1,7 +1,7 @@
 {
   "1001": {
     "address": "550 Harrow Street",
-    "checked": "2026-12-13T18:18:20+00:00",
+    "checked": "2026-12-26T16:21:03+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Harrow School",
@@ -100,7 +100,7 @@
   },
   "1017": {
     "address": "50 Hastings Boulevard",
-    "checked": "2026-12-13T18:18:25+00:00",
+    "checked": "2026-12-26T16:21:07+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Hastings School",
@@ -243,7 +243,7 @@
   },
   "1032": {
     "address": "General Delivery",
-    "checked": "2026-12-13T18:18:34+00:00",
+    "checked": "2026-12-26T16:21:16+00:00",
     "city": "South Indian Lake",
     "grades": "N to 10",
     "name": "Thunderbird School",
@@ -617,7 +617,7 @@
   },
   "1081": {
     "address": "1305 Winona Street",
-    "checked": "2026-12-13T18:18:35+00:00",
+    "checked": "2026-12-26T16:21:17+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Transcona Collegiate",
@@ -771,7 +771,7 @@
   },
   "1098": {
     "address": "Holmfield Colony Box 927",
-    "checked": "2026-12-14T01:54:35+00:00",
+    "checked": "2026-12-26T16:21:20+00:00",
     "city": "Killarney",
     "grades": "K to 12",
     "name": "Holmfield Colony School",
@@ -1178,7 +1178,7 @@
   },
   "1153": {
     "address": "Box 130",
-    "checked": "2026-12-13T18:18:21+00:00",
+    "checked": "2026-12-26T16:21:04+00:00",
     "city": "Hartney",
     "grades": "K to 12",
     "name": "Hartney School",
@@ -1464,7 +1464,7 @@
   },
   "1193": {
     "address": "Box 1000",
-    "checked": "2026-12-13T18:18:32+00:00",
+    "checked": "2026-12-26T16:21:14+00:00",
     "city": "Swan River",
     "grades": "3 to 5",
     "name": "Heyes Elementary",
@@ -1629,7 +1629,7 @@
   },
   "1220": {
     "address": "Hidden Valley Colony Box 179",
-    "checked": "2026-12-13T18:18:37+00:00",
+    "checked": "2026-12-26T16:21:18+00:00",
     "city": "Austin",
     "grades": "K to 12",
     "name": "Hidden Valley School",
@@ -1662,7 +1662,7 @@
   },
   "1223": {
     "address": "911 Bond Street",
-    "checked": "2026-12-13T18:18:30+00:00",
+    "checked": "2026-12-26T16:21:12+00:00",
     "city": "Dauphin",
     "grades": "K to 5",
     "name": "Henderson Elementary",
@@ -1772,7 +1772,7 @@
   },
   "1238": {
     "address": "Box 110",
-    "checked": "2026-12-13T18:18:35+00:00",
+    "checked": "2026-12-26T16:21:17+00:00",
     "city": "Treherne",
     "grades": "K to 6",
     "name": "Treherne Elementary",
@@ -2168,7 +2168,7 @@
   },
   "1292": {
     "address": "Box 696",
-    "checked": "2026-12-13T18:18:26+00:00",
+    "checked": "2026-12-26T16:21:09+00:00",
     "city": "Neepawa",
     "grades": "K to 3",
     "name": "Hazel M. Kellington School",
@@ -2421,7 +2421,7 @@
   },
   "1322": {
     "address": "Box 10",
-    "checked": "2026-12-14T01:54:35+00:00",
+    "checked": "2026-12-26T16:21:21+00:00",
     "city": "Holland",
     "grades": "K to 8",
     "name": "Holland Elementary",
@@ -2564,7 +2564,7 @@
   },
   "1339": {
     "address": "C/O Southwood Unit 224 Hespeler Avenue E.",
-    "checked": "2026-12-13T18:18:37+00:00",
+    "checked": "2026-12-26T16:21:19+00:00",
     "city": "Schanzenfeld",
     "grades": "1 to 6",
     "name": "Hochfeld School",
@@ -3983,7 +3983,7 @@
   },
   "1517": {
     "address": "369 Fairlane Avenue",
-    "checked": "2026-12-13T18:18:30+00:00",
+    "checked": "2026-12-26T16:21:13+00:00",
     "city": "Winnipeg",
     "grades": "6 to 8",
     "name": "Hedges Middle School",
@@ -4104,7 +4104,7 @@
   },
   "1531": {
     "address": "38 Myrtle Street",
-    "checked": "2026-12-13T18:18:26+00:00",
+    "checked": "2026-12-26T16:21:09+00:00",
     "city": "Cooks Creek",
     "grades": "K to 5",
     "name": "Hazelridge School",
@@ -4258,7 +4258,7 @@
   },
   "1549": {
     "address": "300 Dubuc Street",
-    "checked": "2026-12-14T01:54:36+00:00",
+    "checked": "2026-12-26T16:21:21+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Holy Cross School",
@@ -5105,7 +5105,7 @@
   },
   "1654": {
     "address": "2221 King Edward Street",
-    "checked": "2026-12-13T18:18:23+00:00",
+    "checked": "2026-12-26T16:21:06+00:00",
     "city": "Winnipeg",
     "grades": "N to 6",
     "name": "Tyndall Park Community School",
@@ -5963,7 +5963,7 @@
   },
   "1760": {
     "address": "47 Heritage Boulevard",
-    "checked": "2026-12-13T18:18:33+00:00",
+    "checked": "2026-12-26T16:21:15+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Heritage School",
@@ -6062,7 +6062,7 @@
   },
   "1776": {
     "address": "500 Redonda Street",
-    "checked": "2026-12-13T18:18:22+00:00",
+    "checked": "2026-12-26T16:21:05+00:00",
     "city": "Winnipeg",
     "grades": "K to 5",
     "name": "Harold Hatcher School",
@@ -6315,7 +6315,7 @@
   },
   "1809": {
     "address": "Box 3140 R. R. #3",
-    "checked": "2026-12-13T18:18:38+00:00",
+    "checked": "2026-12-26T16:21:19+00:00",
     "city": "Beausejour",
     "grades": "K to 12",
     "name": "Hofer School",
@@ -6832,7 +6832,7 @@
   },
   "1873": {
     "address": "Box 269",
-    "checked": "2026-12-13T18:18:36+00:00",
+    "checked": "2026-12-26T16:21:18+00:00",
     "city": "Treherne",
     "grades": "7 to 12",
     "name": "Treherne Collegiate",
@@ -7833,7 +7833,7 @@
   },
   "2011": {
     "address": "2w04-515 Portage Avenue",
-    "checked": "2026-12-13T18:18:23+00:00",
+    "checked": "2026-12-26T16:21:06+00:00",
     "city": "Winnipeg",
     "grades": "10 to 12",
     "name": "Univ. Of Winnipeg Coll. Summer School",
@@ -8185,7 +8185,7 @@
   },
   "2062": {
     "address": "99 Highbury Road",
-    "checked": "2026-12-13T18:18:38+00:00",
+    "checked": "2026-12-26T16:21:20+00:00",
     "city": "Winnipeg",
     "grades": "K to 8",
     "name": "Highbury School",
@@ -8570,7 +8570,7 @@
   },
   "2106": {
     "address": "C/O Box 1206, 75-5th Street",
-    "checked": "2026-12-13T18:18:31+00:00",
+    "checked": "2026-12-26T16:21:13+00:00",
     "city": "Beausejour",
     "grades": "K to 12",
     "name": "Heartland Colony School",
@@ -8757,7 +8757,7 @@
   },
   "2127": {
     "address": "Box 2380",
-    "checked": "2026-12-13T18:18:27+00:00",
+    "checked": "2026-12-26T16:21:10+00:00",
     "city": "Neepawa",
     "grades": "K to 12",
     "name": "Twilight Colony School",
@@ -8779,7 +8779,7 @@
   },
   "2132": {
     "address": "960 Scurfield Blvd.",
-    "checked": "2026-12-13T18:18:33+00:00",
+    "checked": "2026-12-26T16:21:15+00:00",
     "city": "Winnipeg",
     "grades": "5 to 8",
     "name": "Henry G. Izatt Middle School",
@@ -8878,7 +8878,7 @@
   },
   "2146": {
     "address": "Box 30",
-    "checked": "2026-12-13T18:18:24+00:00",
+    "checked": "2026-12-26T16:21:07+00:00",
     "city": "Elma",
     "grades": "1 to 9",
     "name": "Twin Rivers Country School",
@@ -8999,7 +8999,7 @@
   },
   "2166": {
     "address": "55 Ucn Drive",
-    "checked": "2026-12-13T18:18:25+00:00",
+    "checked": "2026-12-26T16:21:08+00:00",
     "city": "Thompson",
     "grades": "9 to 12",
     "name": "Ucn Adult Learning Centre",
@@ -9109,7 +9109,7 @@
   },
   "2192": {
     "address": "Box 1556 510 Finlay Street",
-    "checked": "2026-12-13T18:18:28+00:00",
+    "checked": "2026-12-26T16:21:11+00:00",
     "city": "Killarney",
     "grades": "9 to 12",
     "name": "Turtle Mountain Adult Educ. Centre",
@@ -9120,7 +9120,7 @@
   },
   "2195": {
     "address": "519 Selkirk Avenue",
-    "checked": "2026-12-13T18:18:20+00:00",
+    "checked": "2026-12-26T16:21:04+00:00",
     "city": "Winnipeg",
     "grades": "9 to 12",
     "name": "Urban Circle Training Centre Inc.",
@@ -9384,7 +9384,7 @@
   },
   "2232": {
     "address": "Box 790",
-    "checked": "2026-12-13T18:18:31+00:00",
+    "checked": "2026-12-26T16:21:14+00:00",
     "city": "Norway House",
     "grades": "N to 12",
     "name": "Helen Betty Osborne Ininiw Edu. Res. Ctr",
@@ -9494,7 +9494,7 @@
   },
   "2247": {
     "address": "90 East Gate",
-    "checked": "2026-12-13T18:18:29+00:00",
+    "checked": "2026-12-26T16:21:11+00:00",
     "city": "Winnipeg",
     "grades": "1 to 12",
     "name": "Twelve Tribes Community Training Program",
@@ -9527,7 +9527,7 @@
   },
   "2253": {
     "address": "C/O Education Admin. Services 507 - 1181 Portage Avenue",
-    "checked": "2026-12-13T18:18:34+00:00",
+    "checked": "2026-12-26T16:21:16+00:00",
     "city": "Winnipeg",
     "grades": "K to 12",
     "name": "Heritage International School",
@@ -9747,7 +9747,7 @@
   },
   "2278": {
     "address": "Box 171",
-    "checked": "2026-12-13T18:18:22+00:00",
+    "checked": "2026-12-26T16:21:05+00:00",
     "city": "Rathwell",
     "grades": "K to 12",
     "name": "Harmony Colony School",
@@ -10495,7 +10495,7 @@
   },
   "2355": {
     "address": "P.O. Box 1",
-    "checked": "2026-12-13T18:18:29+00:00",
+    "checked": "2026-12-26T16:21:12+00:00",
     "city": "Tootinaowaziibeeng",
     "grades": "9 to 12",
     "name": "Ttr Alc",
@@ -10594,7 +10594,7 @@
   },
   "2364": {
     "address": "Box 359",
-    "checked": "2026-12-13T18:18:27+00:00",
+    "checked": "2026-12-26T16:21:10+00:00",
     "city": "Roblin",
     "grades": "K to 12",
     "name": "Harvest Hill Christian Academy",

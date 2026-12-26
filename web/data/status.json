@@ -5,14 +5,14 @@
     {
       "id": "bc-schools",
       "records": 1914,
-      "retrieved_at": "2026-12-26T12:18:17+00:00",
+      "retrieved_at": "2026-12-26T16:20:53+00:00",
       "resource_modified": "2026-07-20T21:32:36.113423",
       "edition": "2025/2026 school year"
     },
     {
       "id": "on-schools",
       "records": 4965,
-      "retrieved_at": "2026-12-26T12:18:20+00:00",
+      "retrieved_at": "2026-12-26T16:20:54+00:00",
       "resource_modified": "2026-12-23T14:57:33.060810",
       "edition": "2024/2025 dataset"
     },
@@ -23,49 +23,49 @@
       "resource_modified": null,
       "edition": "School Information Report extracted 2026-11-17",
       "retained": {
-        "attempted_at": "2026-12-26T12:18:25+00:00",
+        "attempted_at": "2026-12-26T16:20:59+00:00",
         "http_status": 503
       }
     },
     {
       "id": "ns-schools",
       "records": 372,
-      "retrieved_at": "2026-12-26T12:18:27+00:00",
+      "retrieved_at": "2026-12-26T16:21:00+00:00",
       "resource_modified": "2026-07-21T12:01:51+00:00",
       "edition": "2025-2026 public school contact file"
     },
     {
       "id": "pe-schools",
       "records": 62,
-      "retrieved_at": "2026-12-26T12:18:28+00:00",
+      "retrieved_at": "2026-12-26T16:21:00+00:00",
       "resource_modified": "2024-03-20T14:09:16+00:00",
       "edition": "School location table edited 2024-03-20"
     },
     {
       "id": "nb-schools",
       "records": 294,
-      "retrieved_at": "2026-12-26T12:18:30+00:00",
+      "retrieved_at": "2026-12-26T16:21:01+00:00",
       "resource_modified": "2026-11-18T17:07:46+00:00",
       "edition": "Public school directory updated 2026-11-18"
     },
     {
       "id": "qc-schools",
       "records": 2444,
-      "retrieved_at": "2026-12-26T12:18:32+00:00",
+      "retrieved_at": "2026-12-26T16:21:02+00:00",
       "resource_modified": "2026-11-16T16:40:40.604088",
       "edition": "Public school offices dated 2026-11-16"
     },
     {
       "id": "mb-schools",
       "records": 969,
-      "retrieved_at": "2026-12-26T12:18:32+00:00",
+      "retrieved_at": "2026-12-26T16:21:03+00:00",
       "resource_modified": null,
-      "edition": "Directory index with profiles checked 2026-12-13 to 2026-12-26"
+      "edition": "Directory index with profiles checked 2026-12-14 to 2026-12-26"
     },
     {
       "id": "sk-schools",
       "records": 1071,
-      "retrieved_at": "2026-12-26T12:18:54+00:00",
+      "retrieved_at": "2026-12-26T16:21:22+00:00",
       "resource_modified": "2025-04-14",
       "edition": "Saskatchewan registry file dated 2025-04-14 · check current status"
     },
@@ -76,35 +76,35 @@
       "resource_modified": null,
       "edition": "NLSchools English-language directory · check retrieval date",
       "retained": {
-        "attempted_at": "2026-12-26T12:21:58+00:00",
+        "attempted_at": "2026-12-26T16:24:25+00:00",
         "reason": "timeout"
       }
     },
     {
       "id": "nl-fr-schools",
       "records": 6,
-      "retrieved_at": "2026-12-26T12:22:00+00:00",
+      "retrieved_at": "2026-12-26T16:24:27+00:00",
       "resource_modified": null,
       "edition": "French-language school board directory"
     },
     {
       "id": "yt-odef",
       "records": 37,
-      "retrieved_at": "2026-12-26T12:22:01+00:00",
+      "retrieved_at": "2026-12-26T16:24:28+00:00",
       "resource_modified": null,
       "edition": "Archived directory, 2024-10-21 · ODEF v3.0.1"
     },
     {
       "id": "nt-odef",
       "records": 49,
-      "retrieved_at": "2026-12-26T12:22:01+00:00",
+      "retrieved_at": "2026-12-26T16:24:28+00:00",
       "resource_modified": null,
       "edition": "Archived directory, 2023-10-17 · ODEF v3.0.1"
     },
     {
       "id": "nu-odef",
       "records": 45,
-      "retrieved_at": "2026-12-26T12:22:02+00:00",
+      "retrieved_at": "2026-12-26T16:24:28+00:00",
       "resource_modified": null,
       "edition": "Archived directory, 2024-10-08 · ODEF v3.0.1"
     }
