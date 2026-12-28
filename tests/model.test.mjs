@@ -42,3 +42,11 @@ test('postal areas match the first three characters only and require a published
  assert.deepEqual(filterRows([town,other,missing],{query:'c1a-1c1'}),[town]);
  assert.deepEqual(filterRows([town,other,missing],{query:'c1a',province:'BC'}),[]);
 });
+
+test('permalinks resolve one full school ID without changing partial search',()=>{
+ const campuses=[{id:'nl-schools-40'},{id:'nl-schools-4'},{id:'nl-schools-406'}];
+ const query='nl-schools-4';
+ assert.deepEqual(filterRows(campuses,{query,exact:'1'}),[campuses[1]]);
+ assert.equal(filterRows(campuses,{query}).length,3);
+ assert.equal(filterRows(campuses.slice(2),{query,exact:'1'}).length,0);
+});

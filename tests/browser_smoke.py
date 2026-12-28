@@ -20,7 +20,7 @@ def main():
     # Hold the module or its index while a visitor replaces the example.
     early=browser.new_page(viewport={'width':360,'height':800})
     early.route('https://**/*',lambda route:route.abort())
-    for asset,params,province in [('app.mjs?v=answers','',''),('data/search.json','',''),('data/search.json','?province=BC&query=old','BC')]:
+    for asset,params,province in [('app.mjs?v=answers2','',''),('data/search.json','',''),('data/search.json','?province=BC&query=old','BC')]:
      pending=[]
      pattern='**/'+asset
      early.route(pattern,lambda route:pending.append(route))
@@ -236,6 +236,14 @@ def main():
      page.locator('#results summary').first.click()
      assert page.locator('#results details dl').first.is_visible()
      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    short=next(r for r in published if r['id']=='nl-schools-4')
+    for flag in ('','&exact=1'):
+     page.goto(base+'?province=NL&query=nl-schools-4'+flag+'#results')
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     assert page.locator('#results h3').all_inner_texts()==[short['name']]
+     page.fill('#query','nl-schools-40')
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     assert 'exact=' not in page.evaluate('location.search')
     assert not errors,errors;browser.close()
    print('Passed browser search, shortlist, comparison, CSV, safe rendering and mobile checks')
   finally:server.shutdown()

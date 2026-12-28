@@ -18,7 +18,7 @@ def retention_notice(s):
          '. Confirm current details with the school.</p>')
 def sources_html(sources):
  return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3>'+retention_notice(s)+'<p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+(' · Independent download matched the complete reviewed workbook.' if s.get('independent_checked_at') else '')+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher or terms</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a></article>' for s in sources)
-def record_html(r,s):
+def record_html(r,s,prefix=''):
  def fact(k,v):return '<dt>'+h(k)+'</dt><dd>'+h(v)+'</dd>'
  main,other=[],[]
  for k,v in r['details'].items():
@@ -26,11 +26,13 @@ def record_html(r,s):
   target.append(fact(k,v))
  lead='<dl class="lead-facts">'+''.join(main)+'</dl>' if main else ''
  operator='<p>Board or operator · '+h(r['operator'])+'</p>' if r['operator'] else ''
+ direct=h(prefix+'?'+urlencode({'province':r['province'],'query':r['id'],'exact':'1'})+'#results')
  official='Provincial registry (CSV)' if r['source_id']=='sk-schools' else 'Official lookup'
  return (f'<article class="record"><p class="eyebrow">{h(r["province"]+" · "+r["community"])}</p>'
          f'<h3>{h(r["name"])}</h3><p class="type">{h(r["kind"])}</p>{lead}<p>{h(r["address"])}</p>'
          f'<p class="source-date">{h(s["edition"])} · Retrieved {h(s["retrieved_at"][:10])}</p>'
          f'<a href="{h(r["record_url"] or s["page"],quote=True)}">{official}</a>'
+         f' · <a href="{direct}">Link to school</a>'
          f'<details><summary>School details</summary>{operator}<dl>{"".join(other)}</dl></details></article>')
 def write_csv(path,rows,sources):
  out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details','official_lookup','postal','telephone','programs','terms'])
@@ -73,7 +75,7 @@ def build(root=ROOT):
   route=tool['url']+'communities/'+name+'/';directory.append((name,label,len(rows)));folder=out/'communities'/name;folder.mkdir(parents=True)
   title=config['noun'].capitalize()+' in '+label;url='https://coolcode.ca'+route
   counts=Counter(r['kind'] for r in rows);used=[s for s in sources if any(r['source_id']==s['id'] for r in rows)]
-  body='<h1>'+h(title)+'</h1>'+''.join(retention_notice(s) for s in used)+'<p>'+h(str(len(rows))+' '+config['noun']+' in the saved directory.')+'</p><details><summary>School types and coverage</summary><p class="notice">'+h(config['caution'])+'</p><ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul></details><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records, alphabetically. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']]) for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used)+related
+  body='<h1>'+h(title)+'</h1>'+''.join(retention_notice(s) for s in used)+'<p>'+h(str(len(rows))+' '+config['noun']+' in the saved directory.')+'</p><details><summary>School types and coverage</summary><p class="notice">'+h(config['caution'])+'</p><ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul></details><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records, alphabetically. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used)+related
   if name in ('bc','bc-vancouver','bc-surrey'):
    maps=''.join(f'<li><a href="../../catchments/{key}/">{h(school["name"])} catchment map</a></li>' for key,school in school_maps.items() if name=='bc' or name=='bc-'+slug(school['district']))
    links='<p><a href="../../catchments/">Find the Surrey or Vancouver elementary and secondary catchments for an address</a></p>'
