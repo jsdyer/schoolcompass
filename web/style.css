@@ -101,3 +101,65 @@ body:not(.directory) h1 {color:var(--accent); border-bottom:5px solid var(--yell
   .boundary,.search-panel {display:none}
   #comparison {overflow:visible}
 }
+
+/* Put the typed question and its first matching school together. */
+header{padding-block:.6rem;font-size:.91rem}
+main{padding-top:.8rem}
+.cover{grid-template-columns:1fr;padding:.7rem 1rem}
+.identity{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .85rem;background-size:2.6rem;background-position:left center;padding-left:3.2rem}
+.identity h1{font-size:1.65rem;margin:0}
+.identity .intro,.identity [data-coolcode-commitments]{margin:0}
+.identity [data-coolcode-commitments]{font-size:.92rem}
+.desk{margin-top:.85rem;grid-template-columns:minmax(18rem,32%) minmax(0,1fr);gap:1rem}
+.search-panel{padding:1rem;min-width:0}
+#search-heading{font-size:.92rem;font-weight:650;display:block;margin-bottom:.35rem}
+.lookup{display:flex;gap:.45rem}
+.lookup input{min-width:0}
+.lookup button{background:var(--yellow);color:var(--ink);font-weight:750}
+#reset{float:right;background:none;padding:.25rem .1rem .25rem .6rem;border:0;color:white;text-decoration:underline;font-size:.9rem}
+summary{cursor:pointer;min-height:40px;padding:.5rem 0;font-weight:650;color:var(--accent);overflow-wrap:anywhere}
+#refine summary{color:white;min-height:44px}
+#refine .filters{clear:both}
+#applied{font-weight:450}
+#refine[open]{margin-bottom:.6rem}
+#result-count{font-size:1.15rem;margin:0}
+#comparison:empty{display:none}
+#send{flex:1;min-width:8rem}
+#send[open]{flex-basis:100%}
+#results{scroll-margin-top:1rem}
+.tools{gap:.35rem;margin:.35rem 0 .6rem;font-size:.9rem}
+.tools button{min-height:40px;padding:.32rem .45rem}
+.tools #compare:disabled{display:none}
+.record{min-width:0;align-self:start}
+.record .eyebrow{margin:0}
+.record dl.lead-facts{margin:.4rem 0;background:var(--pale);padding:.2rem .65rem;grid-template-columns:1fr 1.25fr}
+.lead-facts :is(dt,dd){border:0;padding:.2rem 0;font-weight:650}
+.lead-facts dd{color:var(--accent);padding-left:.55rem}
+.record .links{margin:.4rem 0}
+.directory-notes{margin:1rem 0}
+#loading,#coverage-note{clear:both}
+@media(max-width:840px){
+  .desk{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  header{flex-direction:row;flex-wrap:wrap;font-size:.85rem;align-items:center;gap:.4rem .75rem;padding:.55rem .8rem}
+  header nav{gap:.3rem .7rem}
+  main{padding:.55rem .85rem}
+  .directory header nav{display:contents}
+  .cover{padding:.5rem .7rem}
+  .identity{background-size:2rem;padding-left:2.5rem;gap:0 .68rem}
+  .identity h1{font-size:1.35rem}
+  .identity [data-coolcode-commitments]{font-size:.84rem}
+  .identity .intro{font-size:.9rem}
+  .search-panel{padding:.7rem .8rem .15rem}
+  .lookup input{padding:.5rem}
+  .record{padding:.8rem}
+  .record p{margin:.3rem 0}
+  .record h3{font-size:1.24rem}
+  .tools,.tools button{font-size:.82rem}
+  .tools button{padding:.35rem .42rem}
+  .tools summary{font-size:.82rem}
+}
+@media print{
+  .record details>*{display:block}
+  .record details summary{display:none}
+  .record details::details-content{content-visibility:visible}
+}

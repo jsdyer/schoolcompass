@@ -15,11 +15,12 @@ export function linkedBoard(params, rows, province) {
   if(codes.length && (!province || codes[0].toUpperCase()!==province))return null;
   return rows.some(r=>(!province || r.province===province) && r.operator===names[0]) ? names[0] : null;
 }
+export function schoolText(r){return fold([r.name,r.community,r.postal,r.id,r.aliases,r.operator,r.address,...(r.programs||[])].join(' '))}
 export function filterRows(rows, {query='',community='',board='',province='',kind='',tag='',saved=null}={}) {
   const terms=fold(query).trim().split(/\s+/).filter(Boolean);
   const postal=postalQuery(query);
   const numeric=/^[\d\s-]+$/.test(query) ? query.replace(/\D/g,'') : '';
-  return rows.filter(r=>(!board||r.operator===board)&&(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(postal ? postalQuery(String(r.postal||'')).startsWith(postal) : numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>fold([r.name,r.community,r.postal,r.id,r.aliases,r.operator,r.address,...(r.programs||[])].join(' ')).includes(t)))));
+  return rows.filter(r=>(!board||r.operator===board)&&(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(postal ? postalQuery(String(r.postal||'')).startsWith(postal) : numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>(r.searchText??schoolText(r)).includes(t)))));
 }
 export function csvCell(value) {
   let s=String(value??'');if (/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;

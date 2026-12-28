@@ -181,11 +181,11 @@ def school_page(guide, data, guides):
     body = f'''<article class="campus-guide">
     <div class="eyebrow"><a href="../">School catchments</a> / {h(district)}, BC</div>
     <h1>{h(name)} catchment map</h1>
-    <p class="intro">{span} A nearby street can fall in a different catchment.</p>
+    <p class="intro">{h(program)} · {h(row['details']['School year'])} · <a href="#check-block">Check your block ↓</a></p>
     <div class="campus-sheet">
-      <figure>{svg}<figcaption>The dot marks {h(name)} inside its gold catchment. Numbers mark shared edges.
+      <figure>{svg}<figcaption>The dot marks {h(name)} inside its gold catchment. {span} A nearby street can fall in a different catchment. Numbers mark shared edges.
       <span>{h(board['publisher'])} · {h(layer['edition'])}</span></figcaption></figure>
-      <section><h2>Check your block</h2><p>{advice}</p>
+      <section id="check-block"><h2>Check your block</h2><p>{advice}</p>
       <a class="button primary" href="{h(LOCATORS[district])}" referrerpolicy="no-referrer">Open {h(district)} school locator</a>
       <p>The district confirms the boundary for your school year. A map match cannot guarantee admission or a place in a program.</p>
       <a href="{h(board['registration'])}">{h(district)} registration and requirements</a>

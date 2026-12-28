@@ -1,44 +1,49 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find schools in all Canadian provinces and territories · SchoolCompass</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#173e92"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css"><link rel="icon" href="{{ASSET_PREFIX}}favicon.svg?v=2">{{VISIT_COUNTER}}</head><body class="directory" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#search">Skip to search</a><header><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="catchments/">Check a catchment</a><a href="#sources">Sources &amp; dates</a><a href="communities/">Community guides</a><a href="{{SOURCE_URL}}">Code</a></nav></header><main>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find schools in all Canadian provinces and territories · SchoolCompass</title><meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#173e92"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css?v=answers"><link rel="icon" href="{{ASSET_PREFIX}}favicon.svg?v=2">{{VISIT_COUNTER}}</head><body class="directory" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#search">Skip to search</a><header><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="catchments/">Check a catchment</a><a href="#sources">Sources &amp; dates</a><a href="communities/">Community guides</a><a href="{{SOURCE_URL}}">Code</a></nav></header><main>
 <div class="cover">
   <div class="identity">
-    <p class="eyebrow">Canadian school directory</p>
     <h1>{{TITLE}}</h1>
-    <p class="intro">Find and compare schools in all Canadian provinces and territories. Territorial records are dated 2023–2024 snapshots; check current details with the official directory.</p>
+    <p class="intro">Find a school in Canada.</p>
     {{COMMITMENTS}}
   </div>
-  <a class="boundary" href="catchments/"><strong>Which school serves my address? →</strong>Explore elementary and secondary boundaries in Surrey and Vancouver.</a>
 </div>
 <div class="desk">
   <section class="search-panel" id="search" aria-labelledby="search-heading">
-    <h2 id="search-heading">Find a school</h2>
-    <div class="filters">
-      <label>School, community, address, postal code or ID<input id="query" type="search" placeholder="Try Langley" autocomplete="off" enterkeyhint="go"></label>
-      <label>Province or territory<select id="province"><option>Loading coverage…</option></select></label>
+    <label id="search-heading" for="query">School, community, address, postal code or ID</label>
+    <div class="lookup">
+      <input id="query" type="search" placeholder="Try a school or place" autocomplete="off" enterkeyhint="go">
+      <button class="primary" id="jump" disabled>Find</button>
     </div>
-    <p id="coverage-note" class="tip" hidden></p>
-    <div class="jump"><button class="primary" id="jump" disabled>View results ↓</button><button id="reset">Clear filters</button></div>
-    <div class="filters">
+    <button id="reset">Clear filters</button>
+    <details id="refine">
+      <summary>Filters<span id="applied"></span></summary>
+      <div class="filters">
+        <label>Province or territory<select id="province"><option>Loading coverage…</option></select></label>
       <label>Exact community<select id="community"><option>All communities</option></select></label><p id="town-warning" class="warning" role="alert" hidden>This link didn’t match a single community in the school directory. Check the province and choose a community, or reset the search.</p>
       <label>Exact board or operator<select id="board"><option>All boards and operators</option></select></label>
       <p id="board-warning" class="warning" role="alert" hidden>This board link did not match the directory. Choose the province and board again or clear the filters.</p>
       <label>School type or level<select id="kind"><option>All types</option></select></label>
       <label>Language or program<select id="tag"><option>All programs</option></select></label>
     </div>
-    <p class="tip">Searches run in this browser. Accents are optional.</p>
-    <h3>Try another community</h3><div id="presets"></div>
+      <p class="tip">Searches run in this browser. Accents are optional.</p>
+      <h3>Try a community</h3><div id="presets"></div>
+    </details>
+    <p id="coverage-note" class="tip" hidden></p>
     <p id="loading" role="status">Loading searchable directory…</p>
   </section>
   <div class="matches">
     <h2 id="result-count" aria-live="polite" tabindex="-1">Example records</h2>
     <p id="board-name" hidden></p>
     <p id="powerschool-link" hidden></p>
-    <div class="actions tools"><button id="shortlist" aria-pressed="false">Shortlist (0)</button><button id="compare" disabled>Compare shortlist</button><button id="export">Export results CSV</button><button id="share">Copy search link</button><button id="print">Print</button></div>
-    <p id="care-link" hidden></p>
+    <div class="actions tools"><button id="shortlist" aria-pressed="false">Shortlist (0)</button><button id="compare" disabled>Compare shortlist</button><details id="send"><summary>Share &amp; export</summary><div class="actions"><button id="export">Export results CSV</button><button id="share">Copy search link</button><button id="print">Print</button></div></details></div>
     <p id="message" role="status"></p>
     <section id="comparison" hidden tabindex="-1"></section>
-    <p class="notice"><!-- caution --></p>
     <div id="results" class="results"><!-- initial-results --></div>
+    <p id="care-link" hidden></p>
     <div class="actions"><button id="more" hidden>Show more results</button><a href="#search">Change filters ↑</a></div>
   </div>
 </div>
-<section><h2>Questions to take to the source</h2><ul><!-- questions --></ul><h3>Official directories</h3><ul><!-- official-links --></ul><p>External links open the named publisher. They receive the usual web request when followed; map links contain only the source’s published coordinates.</p></section><section><h2>Browse published community results</h2><!-- guide-links --></section><section id="sources"><h2>Sources, coverage and dates</h2><!-- summary --><p>These are saved source downloads, not live availability checks. Retrieval dates describe when files were fetched; editions describe the publisher’s data. Unknown fields remain unknown.</p><!-- sources --><p><a href="data/records.csv" download>Download the complete normalized CSV</a> · <a href="data/latest.json" download>Download records and provenance JSON</a></p></section><section><h2>Privacy and interpretation</h2><p>Searches run locally against public snapshots. Shortlist IDs are saved on this device only when you add a record; remove them with the same button. Sharing a search link includes the search terms. CoolCode counts aggregate tool opens, excluding your search terms. Directory presence is not a recommendation, quality rating or guarantee.</p><!-- related --></section></main><footer>{{ISSUE_LINK}} · <a href="https://coolcode.ca/">All CoolCode tools</a></footer><!-- app-config --><script type="module" src="{{ASSET_PREFIX}}app.mjs"></script></body></html>
+<aside class="directory-notes">
+  <a class="boundary" href="catchments/"><strong>Which school serves my address? →</strong>Explore elementary and secondary boundaries in Surrey and Vancouver.</a>
+  <p class="notice"><!-- caution --> Territorial records are 2023–2024 snapshots. Check the current directory.</p>
+</aside>
+<section><h2>Questions to take to the source</h2><ul><!-- questions --></ul><h3>Official directories</h3><ul><!-- official-links --></ul><p>External links open the named publisher. They receive the usual web request when followed; map links contain only the source’s published coordinates.</p></section><section><h2>Browse published community results</h2><!-- guide-links --></section><section id="sources"><h2>Sources, coverage and dates</h2><!-- summary --><p>These are saved source downloads, not live availability checks. Retrieval dates describe when files were fetched; editions describe the publisher’s data. Unknown fields remain unknown.</p><!-- sources --><p><a href="data/records.csv" download>Download the complete normalized CSV</a> · <a href="data/latest.json" download>Download records and provenance JSON</a></p></section><section><h2>Privacy and interpretation</h2><p>Searches run locally against public snapshots. Shortlist IDs are saved on this device only when you add a record; remove them with the same button. Sharing a search link includes the search terms. CoolCode counts aggregate tool opens, excluding your search terms. Directory presence is not a recommendation, quality rating or guarantee.</p><!-- related --></section></main><footer>{{ISSUE_LINK}} · <a href="https://coolcode.ca/">All CoolCode tools</a></footer><!-- app-config --><script type="module" src="{{ASSET_PREFIX}}app.mjs?v=answers"></script></body></html>

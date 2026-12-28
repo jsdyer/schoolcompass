@@ -20,7 +20,7 @@ def main():
     # Hold the module or its index while a visitor replaces the example.
     early=browser.new_page(viewport={'width':360,'height':800})
     early.route('https://**/*',lambda route:route.abort())
-    for asset,params,province in [('app.mjs','',''),('data/search.json','',''),('data/search.json','?province=BC&query=old','BC')]:
+    for asset,params,province in [('app.mjs?v=answers','',''),('data/search.json','',''),('data/search.json','?province=BC&query=old','BC')]:
      pending=[]
      pattern='**/'+asset
      early.route(pattern,lambda route:pending.append(route))
@@ -63,6 +63,7 @@ def main():
     page.wait_for_selector('#results[aria-busy="false"] .record')
     assert 'Aqsarniit Ilinniarvik' in page.locator('#results').text_content()
     assert page.input_value('#province')==''
+    if not page.locator('#refine').evaluate('el=>el.open'):page.click('#refine summary')
     page.get_by_role('button',name='Langley schools').click()
     page.locator('#query').fill('Citadel High')
     assert page.locator('#care-link').is_hidden()
@@ -72,12 +73,14 @@ def main():
     page.get_by_role('heading',name='Citadel High',exact=True).wait_for()
     assert page.locator('#query').input_value()=='Citadel High'
     assert page.locator('#province').input_value()==''
+    if not page.locator('#refine').evaluate('el=>el.open'):page.click('#refine summary')
     page.get_by_role('button',name='Langley schools').click()
     page.wait_for_selector('#results[aria-busy="false"]')
     page.set_viewport_size({'width':1280,'height':900})
     page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
     page.locator('#query').fill('no-match-zzzzzzzzz');page.wait_for_selector('#results[aria-busy="false"]');assert '0 matching' in page.locator('#result-count').inner_text()
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
+    page.click('#send summary')
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
@@ -194,6 +197,7 @@ def main():
      assert page.is_hidden('#powerschool-link') and page.input_value('#board')==operator
      page.fill('#query','')
      page.wait_for_selector('#powerschool-link a')
+     page.click('#refine summary')
      page.select_option('#board','')
      assert 'board=' not in page.url and page.is_hidden('#powerschool-link')
      page.select_option('#board',operator)
@@ -217,6 +221,21 @@ def main():
     page.select_option('#community','Langley')
     page.wait_for_selector('#results .record')
     assert page.is_hidden('#town-warning') and page.is_enabled('#export')
+    for width in [320,390,1366]:
+     page.set_viewport_size({'width':width,'height':844})
+     page.goto(base)
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     page.fill('#query','A B Lucas Secondary School')
+     grade=page.locator('#results .record .lead-facts dd').first
+     page.locator('#results .record:has-text("A B Lucas Secondary School")').first.wait_for()
+     assert grade.is_visible() and grade.bounding_box()['y']<750
+     page.get_by_role('link',name='Link to school').first.click()
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     assert 'A B Lucas Secondary School' in page.inner_text('#results')
+     assert page.locator('#results h3').first.bounding_box()['y']<280
+     page.locator('#results summary').first.click()
+     assert page.locator('#results details dl').first.is_visible()
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,errors;browser.close()
    print('Passed browser search, shortlist, comparison, CSV, safe rendering and mobile checks')
   finally:server.shutdown()
