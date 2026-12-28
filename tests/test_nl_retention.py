@@ -78,3 +78,28 @@ class NewfoundlandRetention(unittest.TestCase):
             with self.assertRaises(URLError):
                 fetch(NL_URL)
             self.assertEqual(read.call_count,3)
+
+
+class SingleDirectoryRecovery(unittest.TestCase):
+    def test_equal_directory_updates_only_nlschools_and_rejects_a_changed_row(self):
+        from recheck_nl import recheck
+        files = load()
+        previous = files[1]
+        saved = next(s for s in previous['sources'] if s['id']=='nl-schools')
+        rows = [r for r in previous['records'] if r['source_id']==saved['id']]
+        with patch('recheck_nl.retrieve', return_value=(rows, saved)):
+            with self.assertRaisesRegex(ValueError, 'did not advance'):
+                recheck(*files)
+        with patch('refresh.fetch', return_value=(b'test', {})), patch('refresh.parse', return_value=rows):
+            result = recheck(*files)
+            self.assertEqual(result['records'], previous['records'])
+            for before, after in zip(previous['sources'], result['sources']):
+                if before['id']=='nl-schools':
+                    self.assertNotIn('retained', after)
+                    self.assertGreater(after['retrieved_at'], before['retrieved_at'])
+                else:
+                    self.assertEqual(before, after)
+        changed = [dict(rows[0],name='Changed'), *rows[1:]]
+        with patch('refresh.fetch',return_value=(b'changed', {})), patch('refresh.parse',return_value=changed):
+            with self.assertRaisesRegex(ValueError, 'records changed'):
+                recheck(*files)

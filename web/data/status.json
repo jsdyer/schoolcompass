@@ -72,13 +72,9 @@
     {
       "id": "nl-schools",
       "records": 250,
-      "retrieved_at": "2026-12-23T17:15:55+00:00",
+      "retrieved_at": "2026-12-28T12:38:30+00:00",
       "resource_modified": null,
-      "edition": "NLSchools English-language directory · check retrieval date",
-      "retained": {
-        "attempted_at": "2026-12-28T12:23:02+00:00",
-        "reason": "timeout"
-      }
+      "edition": "NLSchools English-language directory · check retrieval date"
     },
     {
       "id": "nl-fr-schools",
