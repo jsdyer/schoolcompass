@@ -40,6 +40,17 @@ def nl_timeout(error):
  return isinstance(error,TimeoutError) or (isinstance(error,URLError) and
         not isinstance(error,HTTPError) and isinstance(error.reason,TimeoutError))
 
+def publisher_restriction(error):
+ return isinstance(error,HTTPError) and (error.code in (401,403,429,451)
+        or any(key.lower()=='retry-after' for key in (error.headers or {})))
+
+def retryable_download(error):
+ if isinstance(error,HTTPError):
+  # Defer to a future refresh when the publisher specifies a wait.
+  return error.code in (408,500,502,503,504) and not publisher_restriction(error)
+ cause=error.reason if isinstance(error,URLError) else error
+ return isinstance(cause,(TimeoutError,ConnectionError,IncompleteRead))
+
 def fetch(url):
  first_failure=None
  for attempt in range(3):
@@ -48,13 +59,14 @@ def fetch(url):
     b=r.read(150_000_001)
     if len(b)>150_000_000:raise ValueError('Source exceeds reviewed size limit')
     return b,dict(r.headers)
-  except Exception as error:
+  except (URLError,TimeoutError,ConnectionError,IncompleteRead) as error:
+   if not retryable_download(error):raise
    # A later timeout must not conceal a directory error on an earlier attempt.
    if url==NL_URL and not nl_timeout(error) and first_failure is None:first_failure=error
    if attempt==2:
     if first_failure is not None and nl_timeout(error):raise first_failure
     raise
-   time.sleep(attempt+1)
+   time.sleep(2**(attempt+1))
 
 def text(x):return '' if x is None else str(x).strip()
 def number(x):
@@ -168,6 +180,7 @@ def retrieve_board(s,meta):
   raw,headers=fetch(url)
   rows=complete(raw)
  except (ValueError,OSError,IncompleteRead) as exc:
+  if publisher_restriction(exc):raise  # The alternate page uses the same host.
   print(f'::warning::French school directory HTML unavailable or incomplete ({type(exc).__name__}). Checking the board’s published JSON page.')
   url=BOARD_PAGE
   raw,headers=fetch(url)
